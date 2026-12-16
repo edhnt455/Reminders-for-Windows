@@ -2099,4 +2099,38 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewSync" xml:space="preserve">
     <value>Aplikasi mencoba lagi unduhan yang terputus dan menghilangkan peringatan koneksi setelah sinkronisasi berhasil.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Widget desktop</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>Baki sistem</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Sembunyikan ke baki saat jendela utama ditutup</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Mulai di latar belakang saat masuk ke Windows</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Tampilkan widget desktop</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Sembunyikan widget desktop</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Mode jendela</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>Sematkan ke desktop</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Selalu di atas</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Mode kunci</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Tidak terkunci</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Kunci posisi dan ukuran</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Teruskan klik</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Buka kunci widget</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Gunakan menu baki untuk membuka kunci widget yang meneruskan klik.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Gaya widget</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Kartu Apple</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimalis</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Opasitas latar belakang</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Ukuran teks</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Bingkai</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Bayangan</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Buka Pengingat</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Keluar</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Tindakan widget</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Edit pengingat</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>Buka di Pengingat</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>Widget tidak dapat disematkan ke desktop. Coba lagi dari baki atau pilih Selalu di atas di Pengaturan.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Buat daftar sebelum menambahkan pengingat.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>Widget sedang sibuk atau tidak tersedia. Coba lagi sebentar.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Simpan atau buang perubahan pada pengingat ini di jendela utama terlebih dahulu.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Lihat daftar serta tambahkan atau selesaikan pengingat langsung dari desktop.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Saat jendela utama ditutup, sinkronisasi dan notifikasi dapat tetap berjalan di baki sistem.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Kelola pengaktifan Pengingat di Pengaturan Windows.</value></data>
 </root>

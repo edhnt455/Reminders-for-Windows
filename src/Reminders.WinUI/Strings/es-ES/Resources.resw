@@ -2098,4 +2098,38 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="WhatsNewSync" xml:space="preserve">
     <value>La aplicación reintenta las descargas interrumpidas y quita el aviso de conexión cuando la sincronización se completa correctamente.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Widget de escritorio</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>Bandeja del sistema</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Ocultar en la bandeja al cerrar la ventana principal</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Iniciar en segundo plano al entrar en Windows</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Mostrar widget de escritorio</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Ocultar widget de escritorio</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Modo de ventana</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>Fijar al escritorio</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Siempre visible</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Modo de bloqueo</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Desbloqueado</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Bloquear posición y tamaño</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Dejar pasar los clics</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Desbloquear widget</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Usa el menú de la bandeja para desbloquear el widget cuando deje pasar los clics.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Estilo del widget</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Tarjeta Apple</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimalista</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Opacidad del fondo</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Tamaño del texto</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Borde</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Sombra</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Abrir Recordatorios</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Salir</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Acciones del widget</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Editar recordatorio</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>Abrir en Recordatorios</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>No se pudo fijar el widget al escritorio. Reinténtalo desde la bandeja o elige Siempre visible en Ajustes.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Crea una lista antes de añadir un recordatorio.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>El widget está ocupado o no está disponible. Inténtalo de nuevo en breve.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Guarda o descarta primero los cambios de este recordatorio en la ventana principal.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Consulta tus listas y añade o completa recordatorios desde el escritorio.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Al cerrar la ventana principal, la sincronización y los avisos pueden continuar desde la bandeja.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestiona el inicio de Recordatorios en la configuración de Windows.</value></data>
 </root>

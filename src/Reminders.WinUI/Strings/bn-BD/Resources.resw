@@ -2099,4 +2099,38 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>ডাউনলোডে বাধা এলে অ্যাপটি আবার চেষ্টা করে। সিঙ্ক সফল হলে সংযোগের সতর্কবার্তা চলে যায়।</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>ডেস্কটপ উইজেট</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>সিস্টেম ট্রে</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>মূল উইন্ডো বন্ধ করলে ট্রেতে লুকান</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Windows-এ সাইন ইন করলে পটভূমিতে চালু করুন</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>ডেস্কটপ উইজেট দেখান</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>ডেস্কটপ উইজেট লুকান</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>উইন্ডো মোড</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>ডেস্কটপে পিন করুন</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>সব সময় উপরে</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>লক মোড</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>আনলক করা</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>অবস্থান ও আকার লক করুন</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>ক্লিক নিচে যেতে দিন</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>উইজেট আনলক করুন</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>ক্লিক নিচে যেতে দিলে ট্রে মেনু থেকে উইজেট আনলক করুন।</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>উইজেটের ধরন</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Apple কার্ড</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>সরল</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>পটভূমির অস্বচ্ছতা</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>লেখার আকার</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>সীমানা</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>ছায়া</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>রিমাইন্ডার খুলুন</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>প্রস্থান</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>উইজেটের কাজ</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>রিমাইন্ডার সম্পাদনা করুন</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>রিমাইন্ডারে খুলুন</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>উইজেট ডেস্কটপে পিন করা যায়নি। ট্রে থেকে আবার চেষ্টা করুন অথবা সেটিংসে সব সময় উপরে নির্বাচন করুন।</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>রিমাইন্ডার যোগ করার আগে একটি তালিকা তৈরি করুন।</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>উইজেট ব্যস্ত বা অনুপলব্ধ। কিছুক্ষণ পর আবার চেষ্টা করুন।</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>আগে মূল উইন্ডোতে রিমাইন্ডারের পরিবর্তনগুলো সংরক্ষণ বা বাতিল করুন।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>ডেস্কটপে তালিকা দেখুন এবং রিমাইন্ডার যোগ বা সম্পন্ন করুন।</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>মূল উইন্ডো বন্ধ করার পরও সিস্টেম ট্রেতে সিঙ্ক ও বিজ্ঞপ্তি চালু থাকতে পারে।</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Windows সেটিংস থেকে রিমাইন্ডারের স্বয়ংক্রিয় চালু হওয়া নিয়ন্ত্রণ করুন।</value></data>
 </root>

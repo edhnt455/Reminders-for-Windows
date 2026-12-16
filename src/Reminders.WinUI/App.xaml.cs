@@ -1,10 +1,13 @@
+using Microsoft.Windows.AppLifecycle;
+using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
 
 namespace Reminders.Windows;
 
 public partial class App : Application
 {
-    private Window? _window;
+    private MainWindow? _window;
+    private AppInstance? _instance;
     public App()
     {
         UnhandledException += (_, args) => Services.AppLog.Error("Unhandled UI exception", args.Exception);
@@ -23,19 +26,43 @@ public partial class App : Application
             throw;
         }
     }
-    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         try
         {
+            var instanceKey = "RemindersForWindows";
+#if DEBUG
+            // Development sessions may intentionally use an isolated data directory.
+            if (Environment.GetEnvironmentVariable("REMINDERS_DATA_DIR") is { Length: > 0 } developmentData)
+            {
+                var bytes = System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(developmentData).ToUpperInvariant());
+                instanceKey += "-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+            }
+#endif
+            _instance = AppInstance.FindOrRegisterForKey(instanceKey);
+            var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
+            var background = activation.Kind == ExtendedActivationKind.StartupTask || Environment.GetCommandLineArgs().Contains("--background", StringComparer.OrdinalIgnoreCase);
+            if (!_instance.IsCurrent)
+            {
+                if (!background)
+                {
+                    AllowSetForegroundWindow(_instance.ProcessId);
+                    await _instance.RedirectActivationToAsync(activation);
+                }
+                Exit();
+                return;
+            }
+
             _window = new MainWindow();
+            _instance.Activated += Instance_Activated;
+            _window.Closed += (_, _) => _instance.Activated -= Instance_Activated;
 #if DEBUG
             if (Environment.GetCommandLineArgs().Contains("--preview-editor", StringComparer.OrdinalIgnoreCase))
                 _window.Title = Services.L10n.Get("EditorPreviewWindowTitle");
             if (Environment.GetCommandLineArgs().Contains("--test-apple-sign-in", StringComparer.OrdinalIgnoreCase))
                 _window.Title = Services.L10n.Get("SignInTestWindowTitle");
 #endif
-            _window.Activate();
-            Services.AppLog.Info("Main window activated");
+            await _window.LaunchAsync(background);
         }
         catch (Exception error)
         {
@@ -43,4 +70,12 @@ public partial class App : Application
             throw;
         }
     }
+    private void Instance_Activated(object? sender, AppActivationArguments args)
+    {
+        var window = _window;
+        window?.DispatcherQueue.TryEnqueue(window.ShowMainWindow);
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool AllowSetForegroundWindow(uint processId);
 }

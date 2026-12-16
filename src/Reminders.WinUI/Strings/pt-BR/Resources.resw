@@ -2099,4 +2099,38 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewSync" xml:space="preserve">
     <value>O aplicativo tenta baixar de novo os dados se houver uma interrupção. O aviso de conexão desaparece após a sincronização bem-sucedida.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Widget da área de trabalho</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>Bandeja do sistema</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Ocultar na bandeja ao fechar a janela principal</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Iniciar em segundo plano ao entrar no Windows</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Mostrar widget da área de trabalho</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Ocultar widget da área de trabalho</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Modo da janela</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>Fixar na área de trabalho</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Sempre no topo</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Modo de bloqueio</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Desbloqueado</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Bloquear posição e tamanho</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Deixar os cliques passarem</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Desbloquear widget</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Use o menu da bandeja para desbloquear um widget que deixa os cliques passarem.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Estilo do widget</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Cartão Apple</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimalista</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Opacidade do fundo</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Tamanho do texto</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Borda</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Sombra</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Abrir Lembretes</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Sair</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Ações do widget</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Editar lembrete</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>Abrir em Lembretes</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>Não foi possível fixar o widget na área de trabalho. Tente novamente pela bandeja ou escolha Sempre no topo nos ajustes.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Crie uma lista antes de adicionar um lembrete.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>O widget está ocupado ou indisponível. Tente de novo em instantes.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Primeiro, salve ou descarte as alterações deste lembrete na janela principal.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Veja suas listas e adicione ou conclua lembretes pela área de trabalho.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>A sincronização e as notificações podem continuar na bandeja após fechar a janela principal.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gerencie a inicialização do Lembretes nas configurações do Windows.</value></data>
 </root>

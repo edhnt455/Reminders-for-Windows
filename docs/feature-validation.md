@@ -180,3 +180,38 @@ Use disposable reminders/accounts where mutation or data loss is possible:
 7. Disconnect during a background sync, then reconnect and return to the app.
    Check that a successful automatic or manual sync clears the network error
    and leaves unrelated notices visible.
+
+## Desktop widget and tray validation
+
+Use Settings → Desktop widget to enable the widget. The tray icon opens the
+main window and its menu can show, hide or unlock the widget and quit the app.
+Settings also offers optional startup at Windows sign-in. The desktop mode
+attaches the window to Explorer's desktop view. Always on top can be selected
+in Settings or from the widget menu. If attachment fails, the tray menu can
+retry it.
+
+On Windows 10 and 11, use a test profile with local reminders to verify the
+following paths.
+
+1. Close the main window with clean and unsaved edits. Check Save, Discard and
+   Cancel. With the window hidden, add and complete a reminder in the widget.
+   Let a reminder become due and confirm the Windows notification appears while
+   the main window is hidden. Open the app from the tray and from its shortcut
+   and verify that both
+   actions restore the same window. Check that tray Exit closes both windows.
+2. Switch between Today and a named list. Check title-only quick add, schedule
+   and priority edits, collapsible date groups and opening the task in the main
+   window. Repeat with a disconnected test account to verify queued changes.
+3. In desktop mode, cover the widget with another app and return to the desktop.
+   Check visibility after Win+D and after clicking the desktop. Restart Explorer
+   and verify the tray icon and widget return. Test deliberate Always on top
+   separately, including switching back to the desktop.
+4. Drag and resize the widget on monitors with different scales, then disconnect
+   the second monitor and reopen the app. Verify placement on the primary
+   monitor, fixed opacity, both styles, and the three lock modes. Verify that
+   the tray menu can unlock the click-through mode.
+5. Test Windows sign-in with startup enabled in both the installer and MSIX
+   editions. Verify that the tray and previously visible widget appear quietly,
+   and that an explicitly opened shortcut brings the main window forward.
+   Verify that a previous-release profile sees What's new once and that a fresh
+   profile starts with welcome.

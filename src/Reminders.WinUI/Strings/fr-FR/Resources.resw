@@ -2098,4 +2098,38 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="WhatsNewSync" xml:space="preserve">
     <value>L’application relance les téléchargements interrompus. L’alerte de connexion disparaît dès que la synchronisation réussit.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Widget de bureau</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>Zone de notification</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Masquer dans la zone de notification à la fermeture</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Démarrer en arrière-plan à la connexion à Windows</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Afficher le widget de bureau</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Masquer le widget de bureau</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Mode de fenêtre</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>Épingler au bureau</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Toujours au premier plan</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Mode de verrouillage</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Déverrouillé</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Verrouiller la position et la taille</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Laisser passer les clics</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Déverrouiller le widget</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Utilisez le menu de la zone de notification pour déverrouiller un widget qui laisse passer les clics.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Style du widget</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Carte Apple</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimaliste</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Opacité de l’arrière-plan</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Taille du texte</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Bordure</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Ombre</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Ouvrir Rappels</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Actions du widget</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Modifier le rappel</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>Ouvrir dans Rappels</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>Impossible d’épingler le widget au bureau. Réessayez depuis la zone de notification ou choisissez Toujours au premier plan dans les paramètres.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Créez une liste avant d’ajouter un rappel.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>Le widget est occupé ou indisponible. Réessayez dans un instant.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Enregistrez ou annulez d’abord les modifications de ce rappel dans la fenêtre principale.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Consultez vos listes et ajoutez ou terminez vos rappels directement sur le bureau.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>La synchronisation et les notifications peuvent continuer dans la zone de notification après la fermeture de la fenêtre principale.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gérez le démarrage de Rappels dans les paramètres de Windows.</value></data>
 </root>

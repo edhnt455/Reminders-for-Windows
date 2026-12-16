@@ -64,10 +64,10 @@ public sealed partial class MainWindow
 
     private void TryShowFirstAppTour()
     {
-        if (!_firstTourPending || _windowClosed) return;
+        if (!_firstTourPending || _windowClosed || !AppWindow.IsVisible) return;
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
-            if (!_firstTourPending || _uiPreferences.AppTourCompleted || _windowClosed || AppTourActive
+            if (!_firstTourPending || _uiPreferences.AppTourCompleted || _windowClosed || !AppWindow.IsVisible || AppTourActive
                 || _whatsNewPending || _dialogOpen || _verificationBusy || _accountBusy || _accountLoads > 0 || AuthGate.Visibility != Visibility.Collapsed
                 || SetupGuide.Visibility == Visibility.Visible || WelcomeScreen.Visibility == Visibility.Visible) return;
             _firstTourPending = false;

@@ -6,7 +6,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int WhatsNewRevision = 5;
+    private const int WhatsNewRevision = 6;
     private bool _whatsNewPending;
 
     private void PrepareWhatsNew()
@@ -26,16 +26,16 @@ public sealed partial class MainWindow
     private async Task ShowWhatsNewAsync()
     {
         if (!_whatsNewPending) return;
-        _whatsNewPending = false;
-        if (_windowClosed || _dialogOpen || AppTourActive || _accountBusy || _verificationBusy || Root.XamlRoot is null) return;
+        if (_windowClosed || !AppWindow.IsVisible || _dialogOpen || AppTourActive || _accountBusy || _verificationBusy || Root.XamlRoot is null) return;
 
+        _whatsNewPending = false;
         _dialogOpen = true;
         var openSettings = false;
         try
         {
             var content = new StackPanel { Spacing = 12 };
-            content.Children.Add(SettingsCard(L10n.Get("WhatsNewDueTimeTitle"), SettingsDescription(L10n.Get("WhatsNewDueTime"))));
-            content.Children.Add(SettingsCard(L10n.Get("WhatsNewSyncTitle"), SettingsDescription(L10n.Get("WhatsNewSync"))));
+            content.Children.Add(SettingsCard(L10n.Get("DesktopWidget"), SettingsDescription(L10n.Get("WhatsNewDesktopWidget"))));
+            content.Children.Add(SettingsCard(L10n.Get("DesktopRunInTray"), SettingsDescription(L10n.Get("WhatsNewDesktopTray"))));
             var dialog = new ContentDialog
             {
                 XamlRoot = Root.XamlRoot,
@@ -67,6 +67,6 @@ public sealed partial class MainWindow
         }
         finally { _dialogOpen = false; }
 
-        if (openSettings) await ShowSettingsAsync();
+        if (openSettings) await ShowSettingsAsync(DesktopSettingsCategory);
     }
 }

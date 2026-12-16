@@ -124,6 +124,8 @@ internal sealed class UiPreferenceData
     public bool ICloudSetupCompleted { get; set; }
     public bool WelcomeCompleted { get; set; }
     public bool AppTourCompleted { get; set; }
+    public bool CloseToTray { get; set; } = true;
+    public DesktopWidgetPreferences DesktopWidget { get; set; } = new();
     public int LastSeenWhatsNewRevision { get; set; }
 
     // Existing installations have already passed setup and should go straight

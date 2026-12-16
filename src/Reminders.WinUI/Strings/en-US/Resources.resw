@@ -2099,4 +2099,38 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="WhatsNewSync" xml:space="preserve">
     <value>The app retries interrupted downloads and clears the connection warning when sync succeeds.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Desktop widget</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>System tray</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Hide to the tray when closing the main window</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Start quietly when I sign in to Windows</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Show desktop widget</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Hide desktop widget</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Window mode</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>Pin to desktop</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Always on top</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Lock mode</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Unlocked</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Lock position and size</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Click through</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Unlock widget</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Use the tray menu to unlock a click-through widget.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Widget style</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Apple card</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimal</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Background opacity</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Border</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Shadow</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Open Reminders</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Widget actions</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Edit reminder</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>Open in Reminders</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>Couldn't attach the widget to the desktop. Retry from the tray menu or choose Always on top in Settings.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Create a list before adding a reminder.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>The widget is busy or unavailable. Try again shortly.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Save or discard the edits to this reminder in the main window first.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>See your lists and add or complete reminders from your desktop.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Closing the main window can keep sync and notifications running in the system tray.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Manage startup for Reminders in Windows Settings.</value></data>
 </root>

@@ -2099,4 +2099,38 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="WhatsNewSync" xml:space="preserve">
     <value>L’app riprova a scaricare i dati in caso di interruzione. L’avviso di connessione scompare quando la sincronizzazione va a buon fine.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Widget del desktop</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>Area di notifica</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Nascondi nell’area di notifica alla chiusura della finestra principale</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Avvia in background all’accesso a Windows</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Mostra widget del desktop</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Nascondi widget del desktop</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Modalità finestra</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>Fissa al desktop</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Sempre in primo piano</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Modalità di blocco</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Sbloccato</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Blocca posizione e dimensioni</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Lascia passare i clic</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Sblocca widget</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Usa il menu dell’area di notifica per sbloccare il widget quando lascia passare i clic.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Stile del widget</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Scheda Apple</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimalista</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Opacità dello sfondo</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Dimensioni del testo</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Bordo</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Ombra</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Apri Promemoria</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Esci</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Azioni del widget</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Modifica promemoria</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>Apri in Promemoria</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>Impossibile fissare il widget al desktop. Riprova dall’area di notifica oppure scegli Sempre in primo piano nelle impostazioni.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Crea un elenco prima di aggiungere un promemoria.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>Il widget è occupato o non disponibile. Riprova tra poco.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Prima salva o annulla nella finestra principale le modifiche a questo promemoria.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Visualizza gli elenchi e aggiungi o completa promemoria dal desktop.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>La sincronizzazione e le notifiche possono continuare nell’area di notifica dopo la chiusura della finestra principale.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestisci l’avvio di Promemoria nelle impostazioni di Windows.</value></data>
 </root>

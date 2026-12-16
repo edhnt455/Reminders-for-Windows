@@ -108,7 +108,7 @@ Type: files; Name: "{userstartup}\iCloud Reminders.lnk"
 Name: "{group}\Reminders for Windows"; Filename: "{app}\Reminders.exe"
 Name: "{group}\{cm:UninstallProgram,Reminders for Windows}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\Reminders for Windows"; Filename: "{app}\Reminders.exe"; Tasks: desktopicon
-Name: "{userstartup}\Reminders for Windows"; Filename: "{app}\Reminders.exe"; Tasks: startup
+Name: "{userstartup}\Reminders for Windows"; Filename: "{app}\Reminders.exe"; Parameters: "--background"; Tasks: startup
 
 [Run]
 Filename: "{app}\Reminders.exe"; Description: "{cm:LaunchProgram,Reminders for Windows}"; Flags: nowait postinstall skipifsilent
@@ -182,6 +182,7 @@ begin
 end;
 
 [UninstallDelete]
+Type: files; Name: "{userstartup}\Reminders for Windows.lnk"
 Type: files; Name: "{app}\installer-installation.txt"
 ; Log files the app writes next to its data. Reminder content, settings and the
 ; sync cache are deliberately left in place so reinstalling does not lose them;

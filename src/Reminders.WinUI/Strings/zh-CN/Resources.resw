@@ -2099,4 +2099,38 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>下载中断后，应用会自动重试。同步成功后，连接警告会自动消失。</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>桌面小组件</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>系统托盘</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>关闭主窗口时隐藏到托盘</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>登录 Windows 时静默启动</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>显示桌面小组件</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>隐藏桌面小组件</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>显示模式</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>嵌入桌面</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>始终置顶</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>锁定方式</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>不锁定</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>锁定位置和尺寸</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>鼠标穿透</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>解锁小组件</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>开启鼠标穿透后，可从托盘菜单解锁。</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>小组件风格</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Apple 卡片</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>极简</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>背景不透明度</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>字体大小</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>边框</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>阴影</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>打开提醒事项</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>退出</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>小组件操作</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>编辑提醒事项</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>在提醒事项中打开</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>无法将小组件嵌入桌面。可以从托盘菜单重试，或在设置中选择始终置顶。</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>请先创建一个清单，再添加提醒事项。</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>小组件正忙或暂时不可用，请稍后重试。</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>请先在主窗口中保存或放弃此提醒事项的修改。</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>在桌面查看清单，直接添加或完成提醒事项。</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>关闭主窗口后，应用可留在托盘继续同步并发送提醒。</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>请在 Windows 设置中管理提醒事项的自启动。</value></data>
 </root>

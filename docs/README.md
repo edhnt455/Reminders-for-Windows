@@ -1,6 +1,6 @@
 # Documentation
 
-Current for Reminders for Windows v1.4.1.
+Current for Reminders for Windows v1.4.2.
 
 ## Using the app
 
@@ -9,7 +9,7 @@ Current for Reminders for Windows v1.4.1.
 | [Getting started](getting-started.md) | Requirements, setup, sync, Settings and recovery |
 | [Sign-in options](authentication.md) | Apple-hosted verification, native SMS, remembered sessions and app-specific-password limits |
 | [Local test account](demo-account.md) | Persistent sample data without an Apple Account |
-| [v1.4.1 release notes](releases/v1.4.1.md) | Changes, downloads, updates and compatibility |
+| [v1.4.2 release notes](releases/v1.4.2.md) | Changes, downloads, updates and compatibility |
 | [Privacy policy](../PRIVACY.md) | Data access, local storage and removal choices |
 
 Install from the Microsoft Store listing or use the GitHub release's matching

@@ -15,6 +15,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\Reminders.WinUI\Services\SignInTroubleshooting.cs" Link="SignInTroubleshooting.cs" />
     <Compile Include="..\..\src\Reminders.WinUI\Services\AppleSignInPolicy.cs" Link="AppleSignInPolicy.cs" />
+    <Compile Include="..\..\src\Reminders.WinUI\Services\DesktopWidgetPreferences.cs" Link="DesktopWidgetPreferences.cs" />
     <Compile Include="..\..\src\Reminders.WinUI\Services\UiPreferences.cs" Link="UiPreferences.cs" />
     <Compile Include="..\..\src\Reminders.WinUI\Services\UiLanguages.cs" Link="UiLanguages.cs" />
     <Compile Include="..\..\src\Reminders.WinUI\Services\AppLog.cs" Link="AppLog.cs" />

@@ -112,7 +112,11 @@ public sealed partial class MainWindow : Window
             foreach (var reminder in _reminders) reminder.RefreshTimeMetadata();
             if (_completing.Count == 0)
             {
-                if (_reminderDate != DateTime.Today) await LoadRemindersAsync();
+                if (_reminderDate != DateTime.Today)
+                {
+                    await LoadRemindersAsync();
+                    await RefreshDesktopWidgetAsync();
+                }
                 else RebuildReminderSections();
             }
             await RefreshStatusAsync();
@@ -128,6 +132,9 @@ public sealed partial class MainWindow : Window
         SetPanePinned(UiPreferences.LoadNavigationPaneOpen(), persist: false);
         ApplyInterfaceStyle();
         _initializingPane = false;
+        AuthGate.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, (_, _) => UpdateDesktopWidget());
+        SetupGuide.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, (_, _) => UpdateDesktopWidget());
+        WelcomeScreen.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, (_, _) => UpdateDesktopWidget());
         Activated += MainWindow_Activated;
         Closed += MainWindow_Closed;
         try { AppNotificationManager.Default.Register(); _notificationsRegistered = true; } catch { }
@@ -151,10 +158,21 @@ public sealed partial class MainWindow : Window
         if (_bootStarted)
         {
             if (SetupGuide.Visibility == Visibility.Visible || WelcomeScreen.Visibility == Visibility.Visible) return;
+            if (_accountLoads == 0)
+            {
+                await ShowWhatsNewAsync();
+                TryShowFirstAppTour();
+            }
             if (AuthGate.Visibility == Visibility.Collapsed && DateTimeOffset.UtcNow - _lastSyncRequest >= TimeSpan.FromSeconds(30))
                 await RequestSyncAsync(automatic: true);
             return;
         }
+        await InitializeSessionAsync();
+    }
+
+    private async Task InitializeSessionAsync()
+    {
+        if (_bootStarted) return;
         _bootStarted = true;
 #if DEBUG
         if (Environment.GetCommandLineArgs().Contains("--preview-welcome", StringComparer.OrdinalIgnoreCase))
@@ -337,6 +355,7 @@ public sealed partial class MainWindow : Window
         await LoadNavigationAsync();
         await LoadRemindersAsync();
         await RefreshStatusAsync();
+        await RefreshDesktopWidgetAsync();
     }
 
     private async Task LoadNavigationAsync()
@@ -795,6 +814,7 @@ public sealed partial class MainWindow : Window
         _demoRows.Clear(); _demoRows.AddRange(DemoData.CreateReminders());
         LoadDemoRows();
         RestoreNavigationSelection();
+        UpdateDesktopWidget();
         ShowInfo(L10n.Get("DemoMode"), L10n.Get("DemoModeDescription"), InfoBarSeverity.Informational);
     }
 
@@ -951,7 +971,7 @@ public sealed partial class MainWindow : Window
             saved = true;
             if (completed) await AnimateCompletionAsync(reminder);
             _completing.Remove(reminder.Id);
-            if (_demo) LoadDemoRows(); else await RefreshAllAsync();
+            if (_demo) { LoadDemoRows(); await RefreshDesktopWidgetAsync(); } else await RefreshAllAsync();
         }
         catch (Exception error) { if (!saved) reminder.Completed = !completed; ShowInfo(saved ? L10n.Get("ReminderSavedRefreshFailed") : L10n.Get("CouldntUpdateReminder"), L10n.Error(error), InfoBarSeverity.Error); }
         finally { checkbox.IsEnabled = true; _completing.Remove(reminder.Id); }
@@ -1146,7 +1166,7 @@ public sealed partial class MainWindow : Window
 
     private async Task InstallUpdateAsync()
     {
-        if (_updateBusy || _dialogOpen || _savingDetail || _availableUpdate is null) return;
+        if (_updateBusy || _dialogOpen || _savingDetail || _widgetWritePending || _availableUpdate is null) return;
         if (!AppUpdater.CanInstall)
         {
             await global::Windows.System.Launcher.LaunchUriAsync(new Uri($"https://github.com/{AppUpdater.Repository}/releases/latest"));
@@ -1172,6 +1192,7 @@ public sealed partial class MainWindow : Window
             Navigation.IsEnabled = false;
             _statusTimer.Stop(); _notificationTimer.Stop(); _syncTimer.Stop();
             _syncDisposedForUpdate = true;
+            UpdateDesktopWidget();
             await _sync.DisposeAsync();
             _updateLifetime.Token.ThrowIfCancellationRequested();
             AppUpdater.LaunchInstaller(installer);
@@ -1312,7 +1333,9 @@ public sealed partial class MainWindow : Window
     });
     private async void MainWindow_Closed(object sender, WindowEventArgs args)
     {
-        _windowClosed = true; _accountEpoch++; _searchTimer.Stop(); _reminderLoads.Invalidate(); _navigationLoads.Invalidate();
+        _windowClosed = true;
+        DisposeDesktopFeatures();
+        _accountEpoch++; _searchTimer.Stop(); _reminderLoads.Invalidate(); _navigationLoads.Invalidate();
         EndAppTour(remember: false);
         _statusTimer.Stop(); _notificationTimer.Stop(); _syncTimer.Stop(); _paneHoverOpenTimer.Stop(); _paneHoverCloseTimer.Stop();
         _updateTimer.Stop(); _updateLifetime.Cancel();

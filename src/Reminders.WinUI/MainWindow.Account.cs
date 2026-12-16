@@ -8,7 +8,7 @@ public sealed partial class MainWindow
 {
     private async Task SignOutAsync()
     {
-        if (_accountBusy || _dialogOpen || _updateBusy || _savingDetail) return;
+        if (_accountBusy || _dialogOpen || _updateBusy || _savingDetail || _widgetWritePending) return;
         if (_selected is not null && _detailDirty)
         {
             _dialogOpen = true;
@@ -70,7 +70,7 @@ public sealed partial class MainWindow
 
     private async Task ClearCacheAsync()
     {
-        if (_accountBusy || _dialogOpen || _updateBusy || _demo || _sync.IsLocalDemo) return;
+        if (_accountBusy || _dialogOpen || _updateBusy || _widgetWritePending || _demo || _sync.IsLocalDemo) return;
         _dialogOpen = true;
         var confirmed = false;
         var discardPending = false;

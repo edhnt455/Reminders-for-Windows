@@ -171,9 +171,20 @@ public sealed partial class MainWindow
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
     {
         if (_allowWindowClose || _syncDisposedForUpdate) return;
-        if (_savingDetail) { args.Cancel = true; return; }
-        if (!_detailDirty) return;
+        var hideToTray = _uiPreferences.CloseToTray && _tray?.EnsureVisible() == true;
+        if (!hideToTray && !_detailDirty && !_savingDetail && !_dialogOpen && !_widgetWritePending) return;
+
         args.Cancel = true;
-        if (await ConfirmLeaveDetailAsync()) { _allowWindowClose = true; Close(); }
+        var hadDraft = _detailDirty;
+        if (_savingDetail || _dialogOpen || !await ConfirmLeaveDetailAsync()) return;
+        if (hadDraft) ShowDetail(_selected);
+        if (hideToTray && _tray?.EnsureVisible() == true)
+        {
+            sender.Hide();
+            return;
+        }
+        if (_widgetWritePending) return;
+        _allowWindowClose = true;
+        Close();
     }
 }

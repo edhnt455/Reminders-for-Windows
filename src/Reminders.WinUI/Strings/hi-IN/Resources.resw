@@ -2099,4 +2099,38 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>डाउनलोड रुकने पर ऐप फिर से कोशिश करता है। सिंक सफल होने पर कनेक्शन की चेतावनी हट जाती है।</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>डेस्कटॉप विजेट</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>सिस्टम ट्रे</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>मुख्य विंडो बंद करने पर ट्रे में छिपाएँ</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Windows में साइन इन करने पर पृष्ठभूमि में शुरू करें</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>डेस्कटॉप विजेट दिखाएँ</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>डेस्कटॉप विजेट छिपाएँ</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>विंडो मोड</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>डेस्कटॉप पर पिन करें</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>हमेशा सबसे ऊपर</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>लॉक मोड</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>अनलॉक</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>स्थिति और आकार लॉक करें</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>क्लिक आर-पार जाने दें</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>विजेट अनलॉक करें</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>क्लिक आर-पार जाने पर विजेट को ट्रे मेनू से अनलॉक करें।</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>विजेट की शैली</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Apple कार्ड</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>सरल</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>पृष्ठभूमि की अपारदर्शिता</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>टेक्स्ट का आकार</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>बॉर्डर</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>छाया</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>रिमाइंडर खोलें</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>बाहर निकलें</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>विजेट की कार्रवाइयाँ</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>रिमाइंडर संपादित करें</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>रिमाइंडर में खोलें</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>विजेट डेस्कटॉप पर पिन नहीं हो सका। ट्रे से फिर कोशिश करें या सेटिंग्स में हमेशा सबसे ऊपर चुनें।</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>रिमाइंडर जोड़ने से पहले एक सूची बनाएँ।</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>विजेट व्यस्त है या उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>पहले मुख्य विंडो में इस रिमाइंडर के बदलाव सहेजें या छोड़ें।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>डेस्कटॉप से अपनी सूचियाँ देखें और रिमाइंडर जोड़ें या पूरे करें।</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>मुख्य विंडो बंद होने के बाद सिस्टम ट्रे में सिंक और सूचनाएँ जारी रह सकती हैं।</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>रिमाइंडर का स्टार्टअप Windows की सेटिंग्स में प्रबंधित करें।</value></data>
 </root>

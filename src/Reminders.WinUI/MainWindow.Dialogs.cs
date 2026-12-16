@@ -163,7 +163,7 @@ public sealed partial class MainWindow
         PrimaryButtonText = action, CloseButtonText = L10n.Get("Cancel"), DefaultButton = ContentDialogButton.Primary
     };
 
-    private static string? FormatDueDate(DateTimeOffset? date, bool allDay, TimeSpan time) => date is not DateTimeOffset value ? null
+    internal static string? FormatDueDate(DateTimeOffset? date, bool allDay, TimeSpan time) => date is not DateTimeOffset value ? null
         : allDay ? value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
         : value.Date.Add(time).ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture);
 

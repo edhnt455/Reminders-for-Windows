@@ -35,6 +35,21 @@ internal static class OnboardingChecks
         check(JsonSerializer.Deserialize<UiPreferenceData>("{}")!.ShouldShowWelcome,
             "Older preferences without completed setup still enter the welcome");
 
+        check(upgraded.CloseToTray && !upgraded.DesktopWidget.Visible && !upgraded.DesktopWidget.AlwaysOnTop
+            && upgraded.DesktopWidget.Selection == "today",
+            "Existing preferences default to tray close, with the widget hidden until enabled");
+        upgraded.CloseToTray = false;
+        upgraded.DesktopWidget = new()
+        {
+            Visible = true, AlwaysOnTop = true, Selection = "list:work", X = -610, Y = 120, Width = 420, Height = 520,
+            Style = "minimal", Theme = "dark", LockMode = "transparent", Opacity = 42, FontSize = 17, Border = false, Shadow = false
+        };
+        var restoredDesktop = RoundTrip(upgraded);
+        check(!restoredDesktop.CloseToTray && restoredDesktop.DesktopWidget == upgraded.DesktopWidget,
+            "The next launch restores the widget configuration including secondary-monitor coordinates");
+        check(RoundTrip(fresh).DesktopWidget == new DesktopWidgetPreferences(),
+            "Widget settings are isolated from welcome and app tour progress");
+
         const int whatsNewRevision = 1;
         var newInstall = new UiPreferenceData();
         check(!newInstall.ShouldOfferWhatsNew(whatsNewRevision), "Fresh profiles go straight to the welcome");

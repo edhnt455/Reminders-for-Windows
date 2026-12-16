@@ -284,12 +284,17 @@ public sealed partial class MainWindow
             about.Children.Add(new Expander { Header = L10n.Get("AboutThisApp"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 Content = SettingsDescription(L10n.Get("AboutAppDisclaimer")) });
 
+            var startupState = (Enabled: false, CanChange: false);
+            try { startupState = await WindowsStartup.GetStateAsync(); }
+            catch (Exception error) { AppLog.Error("Could not read the Windows startup setting", error); }
+            var desktopPage = CreateDesktopSettings(startupState, out var saveDesktopSettings);
             var pages = new (string Title, string Description, Symbol Icon, StackPanel Content)[]
             {
                 (L10n.Get("General"), L10n.Get("GeneralSettingsDescription"), Symbol.Setting, general),
                 (L10n.Get("SyncStorage"), L10n.Get("SyncSettingsDescription"), Symbol.Sync, syncPage),
                 (L10n.Get("Account"), L10n.Get(local ? "LocalAccountSettingsDescription" : "AppleAccountSettingsDescription"), Symbol.Contact, account),
-                (L10n.Get("About"), L10n.Get("AboutSettingsDescription"), Symbol.Help, about)
+                (L10n.Get("About"), L10n.Get("AboutSettingsDescription"), Symbol.Help, about),
+                (L10n.Get("DesktopWidget"), L10n.Get("WhatsNewDesktopWidget"), Symbol.View, desktopPage)
             };
             var nav = new ListView { SelectionMode = ListViewSelectionMode.Single, IsItemClickEnabled = false, Padding = new Thickness(0) };
             ScrollViewer.SetHorizontalScrollBarVisibility(nav, ScrollBarVisibility.Disabled);
@@ -506,7 +511,19 @@ public sealed partial class MainWindow
             _uiPreferences.InterfaceStyle = interfaceStyle.SelectedStyle;
             if (language.SelectedValue is string selectedLanguage && selectedLanguage != savedLanguage)
                 UiPreferences.SaveLanguage(selectedLanguage);
+            Exception? startupError = null;
+            try { await saveDesktopSettings(); }
+            catch (Exception error)
+            {
+                startupError = error;
+                AppLog.Error("Could not change the Windows startup setting", error);
+            }
             SaveUiPreferences(); ApplyTheme(themeValue); ApplyInterfaceStyle();
+            UpdateDesktopWidget();
+            if (WidgetSettings.Visible && CanShowWidget && !_widgetAttached)
+                ShowInfo(L10n.Get("DesktopWidget"), L10n.Get("DesktopAttachFailed"), InfoBarSeverity.Warning);
+            else if (startupError is not null)
+                ShowInfo(L10n.Get("DesktopStartup"), L10n.Get("DesktopStartupUnavailable"), InfoBarSeverity.Warning);
         }
         catch (Exception error)
         {

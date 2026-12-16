@@ -85,6 +85,15 @@ internal static class EnglishUiResourceChecks
         check(packageLocales.SetEquals(catalogLocales.Append(sourceLocale)),
             "MSIX declares the bundled locales");
 
+        var startupNamespace = XNamespace.Get("http://schemas.microsoft.com/appx/manifest/uap/windows10/5");
+        var startup = manifest.Descendants(startupNamespace + "Extension")
+            .Single(extension => (string?)extension.Attribute("Category") == "windows.startupTask");
+        var startupTask = startup.Element(startupNamespace + "StartupTask");
+        check(startupTask is not null && (string?)startupTask.Attribute("TaskId") == "RemindersStartup"
+            && (string?)startupTask.Attribute("Enabled") == "false" && startup.Attribute("Executable") is null
+            && startup.Attribute("EntryPoint") is null,
+            "Packaged startup is opt-in and uses the app's own activation entry point");
+
         foreach (var resource in resources)
         {
             var translation = ReadStrings(resource);

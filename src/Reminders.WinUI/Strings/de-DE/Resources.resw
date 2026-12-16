@@ -2099,4 +2099,38 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="WhatsNewSync" xml:space="preserve">
     <value>Die App versucht unterbrochene Downloads erneut. Nach erfolgreicher Synchronisierung verschwindet die Verbindungswarnung.</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>Desktop-Widget</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>Infobereich</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>Hauptfenster beim Schließen in den Infobereich ausblenden</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Bei Windows-Anmeldung im Hintergrund starten</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>Desktop-Widget anzeigen</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>Desktop-Widget ausblenden</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>Fenstermodus</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>An Desktop anheften</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>Immer im Vordergrund</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>Sperrmodus</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>Entsperrt</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>Position und Größe sperren</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>Klicks durchlassen</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>Widget entsperren</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>Ein Widget, das Klicks durchlässt, lässt sich über den Infobereich entsperren.</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>Widget-Stil</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Apple-Karte</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>Minimal</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>Deckkraft des Hintergrunds</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>Textgröße</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>Rahmen</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>Schatten</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>Erinnerungen öffnen</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>Widget-Aktionen</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>Erinnerung bearbeiten</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>In Erinnerungen öffnen</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>Das Widget konnte nicht am Desktop angeheftet werden. Versuche es über den Infobereich erneut oder wähle in den Einstellungen „Immer im Vordergrund“.</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>Erstelle zuerst eine Liste, um eine Erinnerung hinzuzufügen.</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>Das Widget ist beschäftigt oder nicht verfügbar. Versuche es gleich erneut.</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Speichere oder verwirf zuerst die Änderungen an dieser Erinnerung im Hauptfenster.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Sieh deine Listen auf dem Desktop und füge Erinnerungen hinzu oder erledige sie dort.</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Nach dem Schließen des Hauptfensters können Synchronisierung und Benachrichtigungen im Infobereich weiterlaufen.</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Verwalte den Autostart für Erinnerungen in den Windows-Einstellungen.</value></data>
 </root>

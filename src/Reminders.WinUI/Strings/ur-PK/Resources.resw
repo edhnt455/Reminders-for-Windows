@@ -2099,4 +2099,38 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>ڈاؤن لوڈ رکنے پر ایپ دوبارہ کوشش کرتی ہے۔ سنک کامیاب ہونے پر کنکشن کی تنبیہ ہٹ جاتی ہے۔</value>
   </data>
+  <data name="DesktopWidget" xml:space="preserve"><value>ڈیسک ٹاپ وِجٹ</value></data>
+  <data name="DesktopRunInTray" xml:space="preserve"><value>سسٹم ٹرے</value></data>
+  <data name="DesktopCloseToTray" xml:space="preserve"><value>مرکزی ونڈو بند ہونے پر ٹرے میں چھپائیں</value></data>
+  <data name="DesktopStartup" xml:space="preserve"><value>Windows میں سائن اِن پر پس منظر میں شروع کریں</value></data>
+  <data name="DesktopShowWidget" xml:space="preserve"><value>ڈیسک ٹاپ وِجٹ دکھائیں</value></data>
+  <data name="DesktopHideWidget" xml:space="preserve"><value>ڈیسک ٹاپ وِجٹ چھپائیں</value></data>
+  <data name="DesktopDisplayMode" xml:space="preserve"><value>ونڈو موڈ</value></data>
+  <data name="DesktopEmbed" xml:space="preserve"><value>ڈیسک ٹاپ پر پن کریں</value></data>
+  <data name="DesktopAlwaysOnTop" xml:space="preserve"><value>ہمیشہ اوپر</value></data>
+  <data name="DesktopLockMode" xml:space="preserve"><value>لاک موڈ</value></data>
+  <data name="DesktopUnlocked" xml:space="preserve"><value>غیر مقفل</value></data>
+  <data name="DesktopLockPosition" xml:space="preserve"><value>جگہ اور سائز مقفل کریں</value></data>
+  <data name="DesktopClickThrough" xml:space="preserve"><value>کلک گزرنے دیں</value></data>
+  <data name="DesktopUnlock" xml:space="preserve"><value>وِجٹ کا لاک کھولیں</value></data>
+  <data name="DesktopUnlockFromTray" xml:space="preserve"><value>اگر کلک گزر رہے ہوں تو ٹرے مینو سے وِجٹ کا لاک کھولیں۔</value></data>
+  <data name="DesktopAppearance" xml:space="preserve"><value>وِجٹ کا انداز</value></data>
+  <data name="DesktopAppleCard" xml:space="preserve"><value>Apple کارڈ</value></data>
+  <data name="DesktopMinimal" xml:space="preserve"><value>سادہ</value></data>
+  <data name="DesktopOpacity" xml:space="preserve"><value>پس منظر کی غیر شفافیت</value></data>
+  <data name="DesktopTextSize" xml:space="preserve"><value>متن کا سائز</value></data>
+  <data name="DesktopBorder" xml:space="preserve"><value>بارڈر</value></data>
+  <data name="DesktopShadow" xml:space="preserve"><value>سایہ</value></data>
+  <data name="DesktopOpenApp" xml:space="preserve"><value>یاددہانیاں کھولیں</value></data>
+  <data name="DesktopExit" xml:space="preserve"><value>باہر نکلیں</value></data>
+  <data name="DesktopWidgetActions" xml:space="preserve"><value>وِجٹ کے اعمال</value></data>
+  <data name="DesktopEditReminder" xml:space="preserve"><value>یاددہانی میں ترمیم کریں</value></data>
+  <data name="DesktopOpenReminder" xml:space="preserve"><value>یاددہانیوں میں کھولیں</value></data>
+  <data name="DesktopAttachFailed" xml:space="preserve"><value>وِجٹ ڈیسک ٹاپ پر پن نہیں ہو سکا۔ ٹرے سے دوبارہ کوشش کریں یا ترتیبات میں ہمیشہ اوپر منتخب کریں۔</value></data>
+  <data name="DesktopNoLists" xml:space="preserve"><value>یاددہانی شامل کرنے سے پہلے فہرست بنائیں۔</value></data>
+  <data name="DesktopWidgetBusy" xml:space="preserve"><value>وِجٹ مصروف ہے یا دستیاب نہیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔</value></data>
+  <data name="DesktopUnsavedReminder" xml:space="preserve"><value>پہلے مرکزی ونڈو میں اس یاددہانی کی تبدیلیاں محفوظ یا منسوخ کریں۔</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>ڈیسک ٹاپ پر فہرستیں دیکھیں اور یاددہانیاں شامل یا مکمل کریں۔</value></data>
+  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>مرکزی ونڈو بند ہونے کے بعد سسٹم ٹرے میں مطابقت پذیری اور اطلاعات جاری رہ سکتی ہیں۔</value></data>
+  <data name="DesktopStartupUnavailable" xml:space="preserve"><value>یاددہانیوں کے خودکار آغاز کو Windows کی ترتیبات میں منظم کریں۔</value></data>
 </root>
