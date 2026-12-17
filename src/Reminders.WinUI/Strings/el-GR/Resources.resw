@@ -2130,7 +2130,8 @@
   <data name="DesktopNoLists" xml:space="preserve"><value>Δημιουργήστε μια λίστα πριν προσθέσετε υπόμνηση.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Το γραφικό στοιχείο είναι απασχολημένο ή μη διαθέσιμο. Δοκιμάστε ξανά σύντομα.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Αποθηκεύστε ή απορρίψτε πρώτα τις αλλαγές σε αυτή την υπόμνηση στο κύριο παράθυρο.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Δείτε λίστες και προσθέστε ή ολοκληρώστε υπομνήσεις από την επιφάνεια εργασίας.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Επισήμανση υπενθύμισης ως ολοκληρωμένης</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Κάντε κλικ σε μια υπενθύμιση για να αλλάξετε τον τίτλο. Συγχρονίστε από το μενού … και σύρετε την κάτω αριστερή γωνία για αλλαγή μεγέθους.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Ο συγχρονισμός και οι ειδοποιήσεις μπορούν να συνεχιστούν στην περιοχή ειδοποιήσεων μετά το κλείσιμο του κύριου παραθύρου.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Διαχειριστείτε την εκκίνηση των Υπομνήσεων στις Ρυθμίσεις των Windows.</value></data>
 </root>

@@ -2129,7 +2129,8 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="DesktopNoLists" xml:space="preserve"><value>Crea una lista antes de añadir un recordatorio.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>El widget está ocupado o no está disponible. Inténtalo de nuevo en breve.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Guarda o descarta primero los cambios de este recordatorio en la ventana principal.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Consulta tus listas y añade o completa recordatorios desde el escritorio.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Marcar recordatorio como completo</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Haz clic en un recordatorio para editar su título. Sincroniza desde el menú … y ajusta el tamaño arrastrando la esquina inferior izquierda.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Al cerrar la ventana principal, la sincronización y los avisos pueden continuar desde la bandeja.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestiona el inicio de Recordatorios en la configuración de Windows.</value></data>
 </root>

@@ -2130,7 +2130,8 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="DesktopNoLists" xml:space="preserve"><value>Create a list before adding a reminder.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>The widget is busy or unavailable. Try again shortly.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Save or discard the edits to this reminder in the main window first.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>See your lists and add or complete reminders from your desktop.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Mark reminder complete</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Click a reminder to edit its title. Choose Sync Now from the … menu. Drag the bottom-left corner to resize the widget.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Closing the main window can keep sync and notifications running in the system tray.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Manage startup for Reminders in Windows Settings.</value></data>
 </root>

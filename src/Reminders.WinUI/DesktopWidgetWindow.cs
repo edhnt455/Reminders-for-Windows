@@ -19,9 +19,14 @@ internal sealed class DesktopWidgetWindow : Window
     private readonly Grid _root = new();
     private readonly Border _surface = new();
     private readonly InfoBar _notice = new() { IsClosable = true, Severity = InfoBarSeverity.Error };
-    private readonly ComboBox _lists = new() { DisplayMemberPath = nameof(NavEntry.Label), HorizontalAlignment = HorizontalAlignment.Stretch };
+    private readonly Button _lists = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
+    private readonly TextBlock _caption = new() { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _count = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+    private readonly Grid _header = new();
+    private readonly Grid _footer = new();
+    private bool _hovered;
     private readonly TextBox _quickAdd = new() { PlaceholderText = L10n.Get("AddReminder") };
-    private readonly StackPanel _tasks = new() { Spacing = 4 };
+    private readonly StackPanel _tasks = new() { Spacing = 2, VerticalAlignment = VerticalAlignment.Top };
     private readonly ProgressRing _loading = new()
     {
         Width = 20, Height = 20, Visibility = Visibility.Collapsed,
@@ -29,16 +34,17 @@ internal sealed class DesktopWidgetWindow : Window
     };
     private string? _loadedSelection;
     private readonly Thumb _drag = new() { MinWidth = 32 };
-    private readonly Thumb _resize = new() { Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom };
+    private readonly Thumb _resize = new() { Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom };
     private readonly Button _more = new() { Content = new FontIcon { Glyph = "\uE712", FontSize = 15 } };
     private readonly HashSet<ReminderSectionId> _collapsed = [];
     private readonly HashSet<string> _writes = [];
     private readonly DesktopWidgetPlacement _placement;
     private readonly Func<string, Task> _add;
     private readonly Func<ReminderItem, Dictionary<string, object?>, Task> _update;
-    private bool _loadingLists;
     private bool _teardown;
     private ContentDialog? _editor;
+    private Flyout? _titleEditor;
+    private bool _requestingSync;
     private readonly Dictionary<string, FrameworkElement> _rowElements = [];
     private bool _editing;
     private bool _adding;
@@ -53,6 +59,7 @@ internal sealed class DesktopWidgetWindow : Window
     public event Action<ReminderItem>? OpenRequested;
     public event Action? ToggleModeRequested;
     public event Action? SettingsRequested;
+    public event Func<Task>? SyncRequested;
     public event Action? HideRequested;
     public event Action<(int X, int Y, int Width, int Height)>? GeometryChanged;
 
@@ -75,27 +82,62 @@ internal sealed class DesktopWidgetWindow : Window
         TransparentWidgetBackdrop.Configure(handle);
         SystemBackdrop = new TransparentWidgetBackdrop(handle);
         _root.FlowDirection = flowDirection;
+        // Keep the grip on the physical left even with a mirrored layout.
+        if (flowDirection == FlowDirection.RightToLeft)
+        {
+            _resize.HorizontalAlignment = HorizontalAlignment.Right;
+            _resize.FlowDirection = FlowDirection.LeftToRight;
+        }
         _root.ActualThemeChanged += (_, _) => PaintSurface();
-        var layout = new Grid { RowSpacing = 8 };
-        for (var i = 0; i < 3; i++) layout.RowDefinitions.Add(new() { Height = GridLength.Auto });
+        var layout = new Grid { RowSpacing = 4 };
+        layout.RowDefinitions.Add(new() { Height = GridLength.Auto });
         layout.RowDefinitions.Add(new());
+        layout.RowDefinitions.Add(new() { Height = GridLength.Auto });
 
-        var header = new Grid { ColumnSpacing = 4 };
-        header.ColumnDefinitions.Add(new());
-        header.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
-        header.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
-        AddAt(header, _lists, 0, 0);
-        AddAt(header, _drag, 0, 1);
-        AddAt(header, _more, 0, 2);
-        AddAt(layout, header, 0, 0);
-        AddAt(layout, _quickAdd, 1, 0);
-        AddAt(layout, _notice, 2, 0);
+        var title = new Grid { ColumnSpacing = 8 };
+        title.ColumnDefinitions.Add(new());
+        title.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        title.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        AddAt(title, _caption, 0, 0);
+        AddAt(title, new Border
+        {
+            Background = new SolidColorBrush(ColorHelper.FromArgb(39, 103, 159, 234)),
+            CornerRadius = new CornerRadius(12), MinWidth = 23, Padding = new Thickness(6, 1, 6, 2),
+            VerticalAlignment = VerticalAlignment.Center, Child = _count
+        }, 0, 1);
+        AddAt(title, new FontIcon { Glyph = "\uE70D", FontSize = 10, Opacity = 0.65 }, 0, 2);
+        _lists.Content = title;
+        foreach (var button in new[] { _lists, _more })
+        {
+            button.Background = new SolidColorBrush(Colors.Transparent);
+            button.BorderThickness = new Thickness(0);
+            button.Padding = new Thickness(6, 3, 6, 3);
+        }
+        _header.ColumnDefinitions.Add(new());
+        _header.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        AddAt(_header, _drag, 0, 0);
+        AddAt(_header, _lists, 0, 0);
+        _lists.HorizontalAlignment = HorizontalAlignment.Left;
+        _header.SizeChanged += (_, _) => _lists.MaxWidth = Math.Max(0, _header.ActualWidth - _more.ActualWidth - 32);
+        AddAt(_header, _more, 0, 1);
+        AddAt(layout, _header, 0, 0);
+
+        var body = new StackPanel { Children = { _notice, _tasks }, VerticalAlignment = VerticalAlignment.Top };
         AddAt(layout, new ScrollViewer
         {
-            Content = _tasks, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollMode = ScrollMode.Disabled, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        }, 3, 0);
-        AddAt(layout, _loading, 3, 0);
+        }, 1, 0);
+        AddAt(layout, _loading, 1, 0);
+        _footer.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        _footer.ColumnDefinitions.Add(new());
+        _footer.Background = new SolidColorBrush(ColorHelper.FromArgb(15, 128, 128, 128));
+        _footer.CornerRadius = new CornerRadius(9);
+        AddAt(_footer, new FontIcon { Glyph = "\uE710", FontSize = 14, Margin = new Thickness(10, 0, 0, 0), Opacity = 0.75 }, 0, 0);
+        _quickAdd.Background = new SolidColorBrush(Colors.Transparent);
+        _quickAdd.BorderThickness = new Thickness(0);
+        AddAt(_footer, _quickAdd, 0, 1);
+        AddAt(layout, _footer, 2, 0);
         _surface.Child = layout;
         _root.Children.Add(_shadowReceiver);
         _root.Children.Add(_surface);
@@ -106,17 +148,16 @@ internal sealed class DesktopWidgetWindow : Window
         AutomationProperties.SetName(_loading, L10n.Get("Reminders"));
         AutomationProperties.SetName(_quickAdd, L10n.Get("AddReminder"));
         AutomationProperties.SetName(_more, L10n.Get("DesktopWidgetActions"));
-        _lists.SelectionChanged += (_, _) =>
-        {
-            if (!_loadingLists && _lists.SelectedItem is NavEntry item)
-                SelectionChanged?.Invoke(item.Kind == NavKind.List ? "list:" + item.Key : item.Key);
-        };
         _quickAdd.KeyDown += QuickAdd_KeyDown;
-        _drag.Background = new SolidColorBrush(Colors.Transparent);
+        _drag.Template = (ControlTemplate)XamlReader.Load("""
+            <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="Thumb">
+              <Grid Background="Transparent"/>
+            </ControlTemplate>
+            """);
         _resize.Template = (ControlTemplate)XamlReader.Load("""
             <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="Thumb">
               <Grid Background="Transparent">
-                <Path Data="M 8,16 L 16,8 M 12,16 L 16,12" Stroke="{ThemeResource TextFillColorSecondaryBrush}" StrokeThickness="1"/>
+                <Path Data="M 4,8 L 12,16 M 4,12 L 8,16" Stroke="{ThemeResource TextFillColorSecondaryBrush}" StrokeThickness="1"/>
               </Grid>
             </ControlTemplate>
             """);
@@ -126,9 +167,11 @@ internal sealed class DesktopWidgetWindow : Window
         _resize.DragStarted += (_, _) => BeginGeometryChange();
         _drag.DragDelta += (_, args) => ChangeGeometry(args.HorizontalChange, args.VerticalChange, resize: false);
         _resize.DragDelta += (_, args) => ChangeGeometry(args.HorizontalChange, args.VerticalChange, resize: true);
-        _root.PointerEntered += (_, _) => _more.Opacity = 1;
-        _root.PointerExited += (_, _) => { if (_more.FocusState == FocusState.Unfocused) _more.Opacity = 0; };
-        _more.GotFocus += (_, _) => _more.Opacity = 1;
+        _root.PointerEntered += (_, _) => { _hovered = true; UpdateAffordances(); };
+        _root.PointerExited += (_, _) => { _hovered = false; UpdateAffordances(); };
+        _root.GotFocus += (_, _) => UpdateAffordances();
+        _root.LostFocus += (_, _) => UpdateAffordances();
+        UpdateAffordances();
         _more.Flyout = BuildActions(alwaysOnTop: false);
         AppWindow.Closing += (_, args) =>
         {
@@ -140,18 +183,35 @@ internal sealed class DesktopWidgetWindow : Window
 
     public bool IsAlive => _placement.IsAlive;
 
+    private void UpdateAffordances()
+    {
+        var visible = _hovered || _root.XamlRoot is { } root &&
+            FocusManager.GetFocusedElement(root) is Control { FocusState: FocusState.Keyboard };
+        _more.Opacity = _resize.Opacity = visible ? 1 : 0;
+    }
+
+    private IReadOnlyList<NavEntry> _choices = [];
+    private string? _selection;
+
     public void SetLists(IReadOnlyList<NavEntry> lists, string selection)
     {
-        var selected = lists.FirstOrDefault(item => (item.Kind == NavKind.List ? "list:" + item.Key : item.Key) == selection) ?? lists[0];
-        if (_lists.ItemsSource is IReadOnlyList<NavEntry> previous && previous.SequenceEqual(lists) && Equals(_lists.SelectedItem, selected))
-            return;
-        _loadingLists = true;
-        try
+        if (_selection == selection && _choices.SequenceEqual(lists)) return;
+        _choices = lists;
+        _selection = selection;
+        var menu = new MenuFlyout();
+        _caption.Text = lists[0].Label;
+        foreach (var entry in lists)
         {
-            _lists.ItemsSource = lists;
-            _lists.SelectedItem = selected;
+            var key = entry.Kind == NavKind.List ? "list:" + entry.Key : entry.Key;
+            if (key == selection) _caption.Text = entry.Label;
+            var item = new MenuFlyoutItem { Text = entry.Label };
+            if (key == selection) item.Icon = new FontIcon { Glyph = "\uE73E" };
+            item.Click += (_, _) => SelectionChanged?.Invoke(key);
+            menu.Items.Add(item);
         }
-        finally { _loadingLists = false; }
+        _lists.Flyout = menu;
+        AutomationProperties.SetName(_lists, L10n.Get("List") + " " + _caption.Text);
+        ToolTipService.SetToolTip(_lists, _caption.Text);
     }
 
     private DesktopWidgetPreferences _appearance = new();
@@ -169,12 +229,13 @@ internal sealed class DesktopWidgetWindow : Window
         {
             "light" => ElementTheme.Light, "dark" => ElementTheme.Dark, _ => ElementTheme.Default
         };
-        _root.Padding = new Thickness(_showShadow ? 8 : 0);
+        _root.Padding = new Thickness(_showShadow ? 4 : 0);
         _surface.Padding = new Thickness(_compact ? 8 : 12);
         _surface.CornerRadius = new CornerRadius(_compact ? 0 : 16);
         _surface.BorderThickness = new Thickness(preferences.Border ? 1 : 0);
         _quickAdd.FontSize = _fontSize;
-        _lists.FontSize = _fontSize + 1;
+        _caption.FontSize = _fontSize + 4;
+        _count.FontSize = Math.Max(11, _fontSize - 1);
         _drag.Visibility = _resize.Visibility = preferences.LockMode == "none" ? Visibility.Visible : Visibility.Collapsed;
         if (_showShadow && _shadow.Receivers.Count == 0) _shadow.Receivers.Add(_shadowReceiver);
         _surface.Shadow = _showShadow ? _shadow : null;
@@ -185,8 +246,10 @@ internal sealed class DesktopWidgetWindow : Window
     }
 
     public bool RefreshPlacement() => _placement.Apply(_appearance);
+
     public void Hide()
     {
+        _titleEditor?.Hide();
         _editor?.Hide();
         _placement.Hide();
     }
@@ -194,6 +257,7 @@ internal sealed class DesktopWidgetWindow : Window
     public void CloseForTeardown()
     {
         _teardown = true;
+        _titleEditor?.Hide();
         _editor?.Hide();
         Close();
     }
@@ -204,12 +268,24 @@ internal sealed class DesktopWidgetWindow : Window
         var alpha = (byte)Math.Round(Math.Clamp(_appearance.Opacity, 0, 100) * 2.55);
         _surface.Background = new SolidColorBrush(dark
             ? ColorHelper.FromArgb(alpha, 28, 28, 30) : ColorHelper.FromArgb(alpha, 250, 250, 252));
-        _surface.BorderBrush = new SolidColorBrush(dark ? ColorHelper.FromArgb(72, 255, 255, 255) : ColorHelper.FromArgb(48, 0, 0, 0));
+        _count.Foreground = new SolidColorBrush(dark ? ColorHelper.FromArgb(255, 173, 209, 255) : ColorHelper.FromArgb(255, 22, 77, 151));
+        _surface.BorderBrush = new SolidColorBrush(dark ? ColorHelper.FromArgb(40, 255, 255, 255) : ColorHelper.FromArgb(28, 0, 0, 0));
     }
 
     private MenuFlyout BuildActions(bool alwaysOnTop)
     {
         var flyout = new MenuFlyout();
+        var sync = new MenuFlyoutItem { Text = L10n.Get("SyncNow") };
+        sync.Click += async (_, _) =>
+        {
+            if (_requestingSync || SyncRequested is not { } request) return;
+            _requestingSync = true;
+            sync.IsEnabled = false;
+            try { await request(); }
+            catch (Exception error) { if (!_teardown) ShowError("SyncFailed", error); }
+            finally { _requestingSync = false; sync.IsEnabled = true; }
+        };
+        flyout.Items.Add(sync);
         Add(alwaysOnTop ? "DesktopEmbed" : "DesktopAlwaysOnTop", () => ToggleModeRequested?.Invoke());
         Add("Settings", () => SettingsRequested?.Invoke());
         Add("DesktopHideWidget", () => HideRequested?.Invoke());
@@ -242,8 +318,7 @@ internal sealed class DesktopWidgetWindow : Window
         var dy = (int)Math.Round(_dragY);
         if (resize)
         {
-            _appearance.Width = Math.Clamp((int)Math.Round((_dragStart.Width + dx) / scale), 240, 2400);
-            _appearance.Height = Math.Clamp((int)Math.Round((_dragStart.Height + dy) / scale), 220, 2400);
+            _appearance.ResizeFromBottomLeft(_dragStart, dx, dy, scale);
         }
         else
         {
@@ -274,14 +349,15 @@ internal sealed class DesktopWidgetWindow : Window
 
     private void SetLoading(bool loading)
     {
+        _count.Text = loading ? "…" : _rows.Count.ToString();
         _loading.IsActive = loading;
         _loading.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public void SetRows(IReadOnlyList<ReminderItem> rows)
     {
-        SetLoading(false);
         _rows = rows;
+        SetLoading(false);
         if (!_editing) RenderRows();
     }
 
@@ -327,14 +403,17 @@ internal sealed class DesktopWidgetWindow : Window
         _tasks.Children.Clear();
         _rowElements.Clear();
         if (_loading.IsActive) return;
-        if (_rows.Count == 0)
-        {
-            _tasks.Children.Add(new TextBlock { Text = L10n.Get("NoRemindersHere"), Margin = new Thickness(8), TextWrapping = TextWrapping.Wrap });
-            return;
-        }
+        if (_rows.Count == 0) return;
 
-        foreach (var section in ReminderGrouping.Group(_rows, "upcoming", "due", DateTimeOffset.Now))
+        var sections = ReminderGrouping.Group(_rows, "upcoming", "due", DateTimeOffset.Now);
+        foreach (var section in sections)
         {
+            if (sections.Count == 1)
+            {
+                foreach (var reminder in section.Items) AddReminderRow(_tasks, reminder);
+                continue;
+            }
+
             var expanded = !_collapsed.Contains(section.Section);
             var label = L10n.Get($"ReminderSection{section.Section}");
             var heading = new ToggleButton
@@ -352,15 +431,17 @@ internal sealed class DesktopWidgetWindow : Window
                 rows.Visibility = heading.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
                 ((TextBlock)heading.Content).Text = (heading.IsChecked == true ? "⌄  " : "›  ") + label;
             };
-            foreach (var reminder in section.Items)
-            {
-                var row = CreateRow(reminder);
-                _rowElements[reminder.Id] = row;
-                rows.Children.Add(row);
-            }
+            foreach (var reminder in section.Items) AddReminderRow(rows, reminder);
             _tasks.Children.Add(heading);
             _tasks.Children.Add(rows);
         }
+    }
+
+    private void AddReminderRow(StackPanel panel, ReminderItem reminder)
+    {
+        var row = CreateRow(reminder);
+        _rowElements[reminder.Id] = row;
+        panel.Children.Add(row);
     }
 
     private Grid CreateRow(ReminderItem reminder)
@@ -368,14 +449,13 @@ internal sealed class DesktopWidgetWindow : Window
         var row = new Grid { ColumnSpacing = 6, Padding = new Thickness(0, _compact ? 1 : 4, 0, _compact ? 1 : 4) };
         row.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
         row.ColumnDefinitions.Add(new());
-        row.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
         var complete = new Button
         {
             Content = new FontIcon { Glyph = "\uEA3A", FontSize = _fontSize + 2 },
             IsEnabled = !_writes.Contains(reminder.Id), Padding = new Thickness(4),
             Background = new SolidColorBrush(Colors.Transparent), BorderThickness = new Thickness(0)
         };
-        AutomationProperties.SetName(complete, L10n.Get("MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name") + " " + reminder.DisplayTitle);
+        AutomationProperties.SetName(complete, L10n.Get("DesktopMarkComplete") + " " + reminder.DisplayTitle);
         complete.Click += async (_, _) =>
         {
             if (!_writes.Add(reminder.Id)) return;
@@ -410,10 +490,22 @@ internal sealed class DesktopWidgetWindow : Window
         if (reminder.IsOverdue) detail.Foreground = reminder.AppleDueBrush;
         if (schedule.Length > 0) ToolTipService.SetToolTip(detail, reminder.DueText);
         AddAt(row, complete, 0, 0);
-        AddAt(row, title, 0, 1);
-        AddAt(row, detail, 0, 2);
+        var content = new Grid { ColumnSpacing = 6 };
+        content.ColumnDefinitions.Add(new());
+        content.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        AddAt(content, title, 0, 0);
+        AddAt(content, detail, 0, 1);
+        var editTitle = new Button
+        {
+            Content = content, HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            Background = new SolidColorBrush(Colors.Transparent), BorderThickness = new Thickness(0),
+            Padding = new Thickness(0), MinHeight = 0, MinWidth = 0
+        };
+        AutomationProperties.SetName(editTitle, L10n.Get("DesktopEditReminder") + " " + reminder.DisplayTitle);
+        editTitle.Click += (_, _) => EditTitle(editTitle, reminder);
+        AddAt(row, editTitle, 0, 1);
         row.Background = new SolidColorBrush(Colors.Transparent);
-        row.DoubleTapped += (_, args) => { args.Handled = true; OpenRequested?.Invoke(reminder); };
         var menu = new MenuFlyout();
         var edit = new MenuFlyoutItem { Text = L10n.Get("DesktopEditReminder") };
         edit.Click += async (_, _) => await EditAsync(reminder);
@@ -423,6 +515,94 @@ internal sealed class DesktopWidgetWindow : Window
         menu.Items.Add(open);
         row.ContextFlyout = menu;
         return row;
+    }
+
+    private void EditTitle(Button anchor, ReminderItem reminder)
+    {
+        if (_editing || _writes.Contains(reminder.Id)) return;
+        var title = new TextBox
+        {
+            Text = reminder.Title, Header = L10n.Get("ReminderTitle"),
+            FontSize = _fontSize, TextWrapping = TextWrapping.Wrap, MaxHeight = 140
+        };
+        var save = new Button { Content = L10n.Get("SaveChanges"), Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+        var cancel = new Button { Content = L10n.Get("Cancel") };
+        var actions = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
+            Spacing = 8, Children = { cancel, save }
+        };
+        var error = new TextBlock { Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
+        var popup = new Flyout
+        {
+            ShouldConstrainToRootBounds = false,
+            Placement = FlyoutPlacementMode.BottomEdgeAlignedLeft,
+            Content = new StackPanel
+            {
+                Width = 288, RequestedTheme = _root.ActualTheme, FlowDirection = _root.FlowDirection,
+                Spacing = 12, Children = { title, error, actions }
+            }
+        };
+        var saving = false;
+        void Validate() => save.IsEnabled = !saving && !string.IsNullOrWhiteSpace(title.Text) && title.Text.Trim() != reminder.Title;
+        async Task SaveAsync()
+        {
+            if (!save.IsEnabled || saving) return;
+            saving = true;
+            title.IsReadOnly = true;
+            cancel.IsEnabled = false;
+            Validate();
+            try
+            {
+                await _update(reminder, new() { ["title"] = title.Text.Trim() });
+                popup.Hide();
+            }
+            catch (Exception ex)
+            {
+                error.Text = L10n.Error(ex);
+                error.Visibility = Visibility.Visible;
+            }
+            finally
+            {
+                saving = false;
+                title.IsReadOnly = false;
+                cancel.IsEnabled = true;
+                Validate();
+            }
+        }
+
+        title.TextChanged += (_, _) => Validate();
+        title.KeyDown += async (_, args) =>
+        {
+            if (args.Key == VirtualKey.Escape)
+            {
+                args.Handled = true;
+                if (!saving) popup.Hide();
+                return;
+            }
+            if (args.Key != VirtualKey.Enter) return;
+            args.Handled = true;
+            await SaveAsync();
+        };
+        save.Click += async (_, _) => await SaveAsync();
+        cancel.Click += (_, _) => popup.Hide();
+        popup.Opened += (_, _) => { title.Focus(FocusState.Programmatic); title.SelectAll(); };
+        popup.Closed += (_, _) =>
+        {
+            _titleEditor = null;
+            _editing = false;
+            if (!_teardown) RenderRows();
+        };
+        Validate();
+        _editing = true;
+        _titleEditor = popup;
+        try { popup.ShowAt(anchor); }
+        catch (Exception ex)
+        {
+            _editing = false;
+            _titleEditor = null;
+            ShowError("CouldntUpdateReminder", ex);
+        }
     }
 
     private async Task EditAsync(ReminderItem reminder)

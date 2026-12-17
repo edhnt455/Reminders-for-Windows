@@ -2130,7 +2130,8 @@
   <data name="DesktopNoLists" xml:space="preserve"><value>یاددہانی شامل کرنے سے پہلے فہرست بنائیں۔</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>وِجٹ مصروف ہے یا دستیاب نہیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>پہلے مرکزی ونڈو میں اس یاددہانی کی تبدیلیاں محفوظ یا منسوخ کریں۔</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>ڈیسک ٹاپ پر فہرستیں دیکھیں اور یاددہانیاں شامل یا مکمل کریں۔</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>یاد دہانی کو مکمل نشان زد کریں</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>عنوان بدلنے کے لیے یاد دہانی پر کلک کریں۔ … مینو سے مطابقت پذیر بنائیں۔ سائز بدلنے کے لیے نیچے بایاں کونا کھینچیں۔</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>مرکزی ونڈو بند ہونے کے بعد سسٹم ٹرے میں مطابقت پذیری اور اطلاعات جاری رہ سکتی ہیں۔</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>یاددہانیوں کے خودکار آغاز کو Windows کی ترتیبات میں منظم کریں۔</value></data>
 </root>

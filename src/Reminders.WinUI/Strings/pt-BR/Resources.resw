@@ -2130,7 +2130,8 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="DesktopNoLists" xml:space="preserve"><value>Crie uma lista antes de adicionar um lembrete.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>O widget está ocupado ou indisponível. Tente de novo em instantes.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Primeiro, salve ou descarte as alterações deste lembrete na janela principal.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Veja suas listas e adicione ou conclua lembretes pela área de trabalho.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Marcar lembrete como concluído</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Clique em um lembrete para editar o título. Sincronize pelo menu … e arraste o canto inferior esquerdo para redimensionar o widget.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>A sincronização e as notificações podem continuar na bandeja após fechar a janela principal.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gerencie a inicialização do Lembretes nas configurações do Windows.</value></data>
 </root>

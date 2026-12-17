@@ -2130,7 +2130,8 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="DesktopNoLists" xml:space="preserve"><value>Erstelle zuerst eine Liste, um eine Erinnerung hinzuzufügen.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Das Widget ist beschäftigt oder nicht verfügbar. Versuche es gleich erneut.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Speichere oder verwirf zuerst die Änderungen an dieser Erinnerung im Hauptfenster.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Sieh deine Listen auf dem Desktop und füge Erinnerungen hinzu oder erledige sie dort.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Erinnerung als abgeschlossen markieren</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Klicke auf eine Erinnerung, um den Titel zu ändern. Über „…“ kannst du synchronisieren. Ziehe an der unteren linken Ecke, um die Größe anzupassen.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Nach dem Schließen des Hauptfensters können Synchronisierung und Benachrichtigungen im Infobereich weiterlaufen.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Verwalte den Autostart für Erinnerungen in den Windows-Einstellungen.</value></data>
 </root>

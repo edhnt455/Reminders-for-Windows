@@ -159,6 +159,16 @@ public sealed partial class MainWindow
                 ShowInfo(L10n.Get("DesktopWidget"), L10n.Get("DesktopAttachFailed"), InfoBarSeverity.Warning);
             }
         };
+        widget.SyncRequested += async () =>
+        {
+            if (_demo || _sync.IsLocalDemo)
+            {
+                await RefreshDesktopWidgetAsync();
+                return;
+            }
+            if (!CanShowWidget || !await QueueSyncAsync(automatic: false))
+                throw new InvalidOperationException(L10n.Get("SyncServiceUnavailable"));
+        };
         widget.SettingsRequested += async () => await OpenDesktopSettingsAsync();
         widget.OpenRequested += async reminder => await OpenWidgetReminderAsync(reminder);
         widget.SelectionChanged += async selection =>
@@ -232,8 +242,8 @@ public sealed partial class MainWindow
         List<NavEntry> items =
         [
             new(L10n.Get("Today"), "", NavKind.Smart, "today"),
-            new(L10n.Get("UpcomingNavigationViewItem.Content"), "", NavKind.Smart, "upcoming"),
-            new(L10n.Get("AllNavigationViewItem.Content"), "", NavKind.Smart, "all")
+            new(L10n.Get("UpcomingNavigationViewItem/Content"), "", NavKind.Smart, "upcoming"),
+            new(L10n.Get("AllNavigationViewItem/Content"), "", NavKind.Smart, "all")
         ];
         items.AddRange(OrderedLists().Where(list => !list.IsGroup).Select(list => new NavEntry(list.Title, "", NavKind.List, list.Id)));
         return items;

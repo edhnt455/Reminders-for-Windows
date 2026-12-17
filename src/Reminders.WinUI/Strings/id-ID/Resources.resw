@@ -2130,7 +2130,8 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="DesktopNoLists" xml:space="preserve"><value>Buat daftar sebelum menambahkan pengingat.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Widget sedang sibuk atau tidak tersedia. Coba lagi sebentar.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Simpan atau buang perubahan pada pengingat ini di jendela utama terlebih dahulu.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Lihat daftar serta tambahkan atau selesaikan pengingat langsung dari desktop.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Tandai pengingat sebagai selesai</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Klik pengingat untuk mengedit judulnya. Sinkronkan dari menu … dan seret sudut kiri bawah untuk mengubah ukuran widget.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Saat jendela utama ditutup, sinkronisasi dan notifikasi dapat tetap berjalan di baki sistem.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Kelola pengaktifan Pengingat di Pengaturan Windows.</value></data>
 </root>

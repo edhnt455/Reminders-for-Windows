@@ -2130,7 +2130,8 @@
   <data name="DesktopNoLists" xml:space="preserve"><value>请先创建一个清单，再添加提醒事项。</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>小组件正忙或暂时不可用，请稍后重试。</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>请先在主窗口中保存或放弃此提醒事项的修改。</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>在桌面查看清单，直接添加或完成提醒事项。</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>将提醒事项标为已完成</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>单击任务即可编辑标题。打开右上角的「…」菜单，选择「立即同步」。拖动左下角可调整组件大小。</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>关闭主窗口后，应用可留在托盘继续同步并发送提醒。</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>请在 Windows 设置中管理提醒事项的自启动。</value></data>
 </root>

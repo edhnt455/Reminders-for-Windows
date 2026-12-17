@@ -2129,7 +2129,8 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="DesktopNoLists" xml:space="preserve"><value>Créez une liste avant d’ajouter un rappel.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Le widget est occupé ou indisponible. Réessayez dans un instant.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Enregistrez ou annulez d’abord les modifications de ce rappel dans la fenêtre principale.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Consultez vos listes et ajoutez ou terminez vos rappels directement sur le bureau.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Marquer le rappel comme terminé</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Cliquez sur un rappel pour modifier son titre. Synchronisez via le menu … et redimensionnez le widget en faisant glisser le coin inférieur gauche.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>La synchronisation et les notifications peuvent continuer dans la zone de notification après la fermeture de la fenêtre principale.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gérez le démarrage de Rappels dans les paramètres de Windows.</value></data>
 </root>

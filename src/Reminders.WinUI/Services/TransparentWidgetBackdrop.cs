@@ -43,6 +43,10 @@ internal sealed partial class TransparentWidgetBackdrop(nint window) : SystemBac
     {
         // Give DWM an alpha channel for the client area so the XAML surface can
         // draw an adjustable background while keeping the text fully opaque.
+        // Suppress the Windows 11 outline outside the rounded XAML surface.
+        const int borderColor = 34;
+        uint none = 0xFFFFFFFE;
+        DwmSetWindowAttribute(hwnd, borderColor, in none, sizeof(uint));
         DwmExtendFrameIntoClientArea(hwnd, new Margins { Left = -1, Right = -1, Top = -1, Bottom = -1 });
         var region = CreateRectRgn(0, 0, 0, 0);
         if (region == 0) return;
@@ -71,6 +75,7 @@ internal sealed partial class TransparentWidgetBackdrop(nint window) : SystemBac
 
     [DllImport("CoreMessaging.dll")]
     private static extern int CreateDispatcherQueueController(QueueOptions options, out nint controller);
+    [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, in uint value, int size);
     [DllImport("dwmapi.dll")] private static extern int DwmExtendFrameIntoClientArea(nint hwnd, in Margins margins);
     [DllImport("dwmapi.dll")] private static extern int DwmEnableBlurBehindWindow(nint hwnd, in BlurBehind options);
     [DllImport("gdi32.dll")] private static extern nint CreateRectRgn(int left, int top, int right, int bottom);

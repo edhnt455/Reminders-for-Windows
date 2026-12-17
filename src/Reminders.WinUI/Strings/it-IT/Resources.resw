@@ -2130,7 +2130,8 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="DesktopNoLists" xml:space="preserve"><value>Crea un elenco prima di aggiungere un promemoria.</value></data>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Il widget è occupato o non disponibile. Riprova tra poco.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Prima salva o annulla nella finestra principale le modifiche a questo promemoria.</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Visualizza gli elenchi e aggiungi o completa promemoria dal desktop.</value></data>
+  <data name="DesktopMarkComplete" xml:space="preserve"><value>Contrassegna il promemoria come completato</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Fai clic su un promemoria per modificarne il titolo. Sincronizza dal menu … e trascina l’angolo in basso a sinistra per ridimensionare il widget.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>La sincronizzazione e le notifiche possono continuare nell’area di notifica dopo la chiusura della finestra principale.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestisci l’avvio di Promemoria nelle impostazioni di Windows.</value></data>
 </root>

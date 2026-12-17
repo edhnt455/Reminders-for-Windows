@@ -5,7 +5,9 @@ namespace Reminders.Windows.Services;
 internal sealed class DesktopWidgetPlacement(nint window)
 {
     private const int Style = -16, ExtendedStyle = -20;
-    private const int Child = 0x40000000, Popup = unchecked((int)0x80000000);
+    // WinUI can retain WS_DLGFRAME even after SetBorderAndTitleBar(false, false).
+    private const int NativeFrame = 0x00C00000 | 0x00040000 | 0x00080000;
+    private const int Owner = -8;
     private const int ToolWindow = 0x80, AppWindow = 0x40000, Transparent = 0x20, Layered = 0x80000;
     private const uint NoActivate = 0x10, FrameChanged = 0x20, ShowWindowFlag = 0x40;
     private nint _parent;
@@ -20,7 +22,7 @@ internal sealed class DesktopWidgetPlacement(nint window)
         EnumWindows((candidate, _) =>
         {
             // Explorer may host the desktop view in Progman or in a WorkerW.
-            desktop = FindWindowEx(candidate, 0, "SHELLDLL_DefView", null);
+            if (FindWindowEx(candidate, 0, "SHELLDLL_DefView", null) != 0) desktop = candidate;
             return desktop == 0;
         }, 0);
         return desktop;
@@ -36,6 +38,13 @@ internal sealed class DesktopWidgetPlacement(nint window)
             return false;
         }
 
+        var currentStyle = GetWindowLong(window, Style);
+        if ((currentStyle & NativeFrame) != 0)
+        {
+            SetWindowLong(window, Style, currentStyle & ~NativeFrame);
+            _placed = false;
+        }
+
         var extended = (GetWindowLong(window, ExtendedStyle) | ToolWindow) & ~AppWindow;
         extended = settings.LockMode == "transparent" ? extended | (Layered | Transparent) : extended & ~(Layered | Transparent);
         if (GetWindowLong(window, ExtendedStyle) != extended)
@@ -47,21 +56,12 @@ internal sealed class DesktopWidgetPlacement(nint window)
         if (parent != _parent)
         {
             ShowWindow(window, 0);
-            var style = GetWindowLong(window, Style);
-            if (parent != 0)
-            {
-                if (_topmost) SetWindowPos(window, -2, 0, 0, 0, 0, NoActivate | 3);
-                SetWindowLong(window, Style, (style | Child) & ~Popup);
-            }
-
+            // A child HWND loses per-pixel transparency. Keep the composition
+            // surface top-level and associate it with the desktop via its owner.
+            if (_topmost) SetWindowPos(window, -2, 0, 0, 0, 0, NoActivate | 3);
             Marshal.SetLastPInvokeError(0);
-            if (SetParent(window, parent) == 0 && Marshal.GetLastPInvokeError() != 0)
-            {
-                SetWindowLong(window, Style, style);
+            if (SetWindowLongPtr(window, Owner, parent) == 0 && Marshal.GetLastPInvokeError() != 0)
                 return false;
-            }
-
-            if (parent == 0) SetWindowLong(window, Style, (style | Popup) & ~Child);
             _parent = parent;
             TransparentWidgetBackdrop.Configure(window);
             _placed = false;
@@ -69,15 +69,17 @@ internal sealed class DesktopWidgetPlacement(nint window)
 
         var bounds = GetBounds(settings);
         var current = ReadBounds();
-        if (_placed && _topmost == settings.AlwaysOnTop && current.Equals(bounds) && IsWindowVisible(window)
-            && (_parent == 0 || GetWindow(window, 3) == 0))
+        // Place the widget immediately above the desktop, below ordinary apps.
+        var aboveDesktop = parent == 0 ? 0 : GetWindow(parent, 3); // GW_HWNDPREV
+        var inPlace = parent == 0 || aboveDesktop == window;
+        if (_placed && _topmost == settings.AlwaysOnTop && current.Equals(bounds) && IsWindowVisible(window) && inPlace)
             return true;
 
-        var origin = new Point { X = bounds.Left, Y = bounds.Top };
-        if (_parent != 0 && !ScreenToClient(_parent, ref origin)) return false;
         _topmost = settings.AlwaysOnTop;
-        _placed = SetWindowPos(window, _topmost ? -1 : 0, origin.X, origin.Y, bounds.Width, bounds.Height,
-            NoActivate | FrameChanged | ShowWindowFlag);
+        var after = _topmost ? -1 : aboveDesktop;
+        const uint noZOrder = 4, noOwnerZOrder = 0x200;
+        _placed = SetWindowPos(window, after, bounds.Left, bounds.Top, bounds.Width, bounds.Height,
+            NoActivate | FrameChanged | ShowWindowFlag | noOwnerZOrder | (aboveDesktop == window ? noZOrder : 0));
         return _placed;
     }
 
@@ -100,7 +102,7 @@ internal sealed class DesktopWidgetPlacement(nint window)
 
         var scale = GetScaleFactorForMonitor(monitor, out var percent) == 0 ? percent / 100d : 1;
         var width = Math.Min(info.Work.Width, (int)Math.Round(Math.Clamp(settings.Width, 240, 2400) * scale));
-        var height = Math.Min(info.Work.Height, (int)Math.Round(Math.Clamp(settings.Height, 220, 2400) * scale));
+        var height = Math.Min(info.Work.Height, (int)Math.Round(Math.Clamp(settings.Height, 150, 2400) * scale));
         x = useDefault ? info.Work.Right - width - 24 : x;
         y = useDefault ? info.Work.Top + 36 : y;
         x = Math.Clamp(x, info.Work.Left, info.Work.Right - width);
@@ -140,13 +142,12 @@ internal sealed class DesktopWidgetPlacement(nint window)
     [DllImport("user32.dll")] private static extern bool IsWindow(nint hwnd);
     [DllImport("user32.dll")] private static extern nint GetWindow(nint hwnd, uint relationship);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(nint hwnd);
-    [DllImport("user32.dll", SetLastError = true)] private static extern nint SetParent(nint hwnd, nint parent);
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW", SetLastError = true)] private static extern nint SetWindowLongPtr(nint hwnd, int index, nint value);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int GetWindowLong(nint hwnd, int index);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongW")] private static extern int SetWindowLong(nint hwnd, int index, int value);
     [DllImport("user32.dll")] private static extern bool ShowWindow(nint hwnd, int command);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint hwnd, nint after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(nint hwnd, uint color, byte alpha, uint flags);
-    [DllImport("user32.dll")] private static extern bool ScreenToClient(nint hwnd, ref Point point);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(nint hwnd, out Rect rect);
     [DllImport("shcore.dll")] private static extern int GetScaleFactorForMonitor(nint monitor, out int percent);
     [DllImport("user32.dll")] private static extern nint MonitorFromPoint(Point point, uint defaultBehavior);

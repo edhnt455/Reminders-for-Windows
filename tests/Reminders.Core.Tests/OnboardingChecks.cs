@@ -50,7 +50,17 @@ internal static class OnboardingChecks
         check(RoundTrip(fresh).DesktopWidget == new DesktopWidgetPreferences(),
             "Widget settings are isolated from welcome and app tour progress");
 
-        const int whatsNewRevision = 1;
+        var widget = restoredDesktop.DesktopWidget;
+        widget.ResizeFromBottomLeft((-610, 120, 525, 650), -50, 125, 1.25);
+        check(widget.X == -660 && widget.Width == 460, "Dragging left widens the widget around its fixed right edge at 125% DPI");
+        check(widget.Y == 120 && widget.Height == 620 && RoundTrip(restoredDesktop).DesktopWidget == widget,
+            "Dragging down keeps the top fixed and persists the chosen size across launches");
+        widget.ResizeFromBottomLeft((-610, 120, 525, 650), 400, -600, 1.25);
+        check(widget.X == -385 && widget.Width == 240 && widget.Height == 150, "Minimum dimensions preserve the right edge");
+
+        const int whatsNewRevision = 9;
+        check(new UiPreferenceData { LastSeenWhatsNewRevision = 8 }.ShouldOfferWhatsNew(whatsNewRevision),
+            "Returning desktop widget users see the title editing and manual sync highlights");
         var newInstall = new UiPreferenceData();
         check(!newInstall.ShouldOfferWhatsNew(whatsNewRevision), "Fresh profiles go straight to the welcome");
         check(upgraded.ShouldOfferWhatsNew(whatsNewRevision), "An existing profile sees the first update highlights");

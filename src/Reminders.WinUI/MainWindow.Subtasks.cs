@@ -50,6 +50,7 @@ public sealed partial class MainWindow
         var children = DemoDescendants(reminder.Id).Where(row => !row.Deleted).ToArray();
         if (completed && (children.Length > 0 && reminder.Recurrence is not null || children.Any(row => !row.Completed && row.Recurrence is not null)))
             throw new InvalidOperationException(L10n.Get("CompleteParentWithRepeatingSubtasks"));
+        reminder.Completed = completed;
         if (completed) foreach (var child in children) child.Completed = true;
         else
         {

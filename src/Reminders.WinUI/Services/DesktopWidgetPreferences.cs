@@ -16,4 +16,12 @@ internal sealed record DesktopWidgetPreferences
     public int? Y { get; set; }
     public int Width { get; set; } = 320;
     public int Height { get; set; } = 480;
+
+    public void ResizeFromBottomLeft((int X, int Y, int Width, int Height) start, int dx, int dy, double scale)
+    {
+        Width = Math.Clamp((int)Math.Round((start.Width - dx) / scale), 240, 2400);
+        Height = Math.Clamp((int)Math.Round((start.Height + dy) / scale), 150, 2400);
+        X = start.X + start.Width - (int)Math.Round(Width * scale);
+        Y = start.Y;
+    }
 }
