@@ -2131,7 +2131,6 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>The widget is busy or unavailable. Try again shortly.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Save or discard the edits to this reminder in the main window first.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Mark reminder complete</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Drag reminders within a date group to reorder them. Click a title to edit the title, notes and due date or time.</value></data>
-  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>Closing the main window can keep sync and notifications running in the system tray.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>The desktop widget saves edits automatically when you leave the editor. The title bar hides the reminder count.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Manage startup for Reminders in Windows Settings.</value></data>
 </root>

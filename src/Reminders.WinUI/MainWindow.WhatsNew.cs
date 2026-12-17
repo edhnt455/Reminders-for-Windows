@@ -6,7 +6,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int WhatsNewRevision = 10;
+    private const int WhatsNewRevision = 11;
     private bool _whatsNewPending;
 
     private void PrepareWhatsNew()
@@ -35,7 +35,6 @@ public sealed partial class MainWindow
         {
             var content = new StackPanel { Spacing = 12 };
             content.Children.Add(SettingsCard(L10n.Get("DesktopWidget"), SettingsDescription(L10n.Get("WhatsNewDesktopWidget"))));
-            content.Children.Add(SettingsCard(L10n.Get("DesktopRunInTray"), SettingsDescription(L10n.Get("WhatsNewDesktopTray"))));
             var dialog = new ContentDialog
             {
                 XamlRoot = Root.XamlRoot,

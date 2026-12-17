@@ -67,9 +67,9 @@ internal static class OnboardingChecks
         check(WidgetOrder.Move(order, order, ["b", "c", "a"], 2, 0).SequenceEqual(["x", "y", "a", "b", "c"]),
             "Moving up restores the original group order");
 
-        const int whatsNewRevision = 10;
-        check(new UiPreferenceData { LastSeenWhatsNewRevision = 9 }.ShouldOfferWhatsNew(whatsNewRevision),
-            "Returning desktop widget users see the widget reordering highlight");
+        const int whatsNewRevision = 11;
+        check(new UiPreferenceData { LastSeenWhatsNewRevision = 10 }.ShouldOfferWhatsNew(whatsNewRevision),
+            "Returning desktop widget users see the widget autosave highlight");
         var newInstall = new UiPreferenceData();
         check(!newInstall.ShouldOfferWhatsNew(whatsNewRevision), "Fresh profiles go straight to the welcome");
         check(upgraded.ShouldOfferWhatsNew(whatsNewRevision), "An existing profile sees the first update highlights");

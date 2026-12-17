@@ -2131,7 +2131,6 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>小组件正忙或暂时不可用，请稍后重试。</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>请先在主窗口中保存或放弃此提醒事项的修改。</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>将提醒事项标为已完成</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>拖动提醒事项可在同一日期分组内排序。点击标题可编辑标题、备注和提醒时间。</value></data>
-  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>关闭主窗口后，应用可留在托盘继续同步并发送提醒。</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>离开编辑窗口时，桌面小组件会自动保存修改。标题栏隐藏提醒事项的数量。</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>请在 Windows 设置中管理提醒事项的自启动。</value></data>
 </root>

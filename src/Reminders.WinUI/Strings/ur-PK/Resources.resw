@@ -2131,7 +2131,6 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>وِجٹ مصروف ہے یا دستیاب نہیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>پہلے مرکزی ونڈو میں اس یاددہانی کی تبدیلیاں محفوظ یا منسوخ کریں۔</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>یاد دہانی کو مکمل نشان زد کریں</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>ایک ہی تاریخ کے گروپ میں یاد دہانیوں کو گھسیٹ کر ترتیب بدلیں۔ عنوان، نوٹس، تاریخ اور وقت بدلنے کے لیے عنوان پر کلک کریں۔</value></data>
-  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>مرکزی ونڈو بند ہونے کے بعد سسٹم ٹرے میں مطابقت پذیری اور اطلاعات جاری رہ سکتی ہیں۔</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>ترمیمی ونڈو سے باہر جانے پر ڈیسک ٹاپ ویجٹ تبدیلیاں خودکار طور پر محفوظ کرتا ہے۔ عنوان کی پٹی میں یاد دہانیوں کی تعداد چھپی رہتی ہے۔</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>یاددہانیوں کے خودکار آغاز کو Windows کی ترتیبات میں منظم کریں۔</value></data>
 </root>

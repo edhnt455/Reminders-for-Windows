@@ -21,7 +21,6 @@ internal sealed partial class DesktopWidgetWindow : Window
     private readonly InfoBar _notice = new() { IsClosable = true, Severity = InfoBarSeverity.Error };
     private readonly Button _lists = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
     private readonly TextBlock _caption = new() { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
-    private readonly TextBlock _count = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly Grid _header = new();
     private readonly Grid _footer = new();
     private bool _hovered;
@@ -49,7 +48,6 @@ internal sealed partial class DesktopWidgetWindow : Window
     private bool _adding;
     private bool _compact;
     private double _fontSize = 14;
-    private readonly SolidColorBrush _countBackground = new(ColorHelper.FromArgb(39, 103, 159, 234));
     private readonly SolidColorBrush _highPriority = new();
     private readonly SolidColorBrush _mediumPriority = new();
     private readonly SolidColorBrush _lowPriority = new();
@@ -99,15 +97,8 @@ internal sealed partial class DesktopWidgetWindow : Window
         var title = new Grid { ColumnSpacing = 8 };
         title.ColumnDefinitions.Add(new());
         title.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
-        title.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
         AddAt(title, _caption, 0, 0);
-        AddAt(title, new Border
-        {
-            Background = _countBackground,
-            CornerRadius = new CornerRadius(12), MinWidth = 23, Padding = new Thickness(6, 1, 6, 2),
-            VerticalAlignment = VerticalAlignment.Center, Child = _count
-        }, 0, 1);
-        AddAt(title, new FontIcon { Glyph = "\uE70D", FontSize = 10, Opacity = 0.65 }, 0, 2);
+        AddAt(title, new FontIcon { Glyph = "\uE70D", FontSize = 10, Opacity = 0.65 }, 0, 1);
         _lists.Content = title;
         foreach (var button in new[] { _lists, _more })
         {
@@ -241,7 +232,6 @@ internal sealed partial class DesktopWidgetWindow : Window
         _fontSize = Math.Clamp(preferences.FontSize, 10, 24);
         var showSurface = preferences.Opacity > 0;
         var showShadow = showSurface && preferences.Shadow;
-        _countBackground.Opacity = showSurface ? 1 : 0;
         _footer.Background = new SolidColorBrush(showSurface ? ColorHelper.FromArgb(15, 128, 128, 128) : Colors.Transparent);
         _root.RequestedTheme = preferences.Theme switch
         {
@@ -253,7 +243,6 @@ internal sealed partial class DesktopWidgetWindow : Window
         _surface.BorderThickness = new Thickness(showSurface && preferences.Border ? 1 : 0);
         _quickAdd.FontSize = _fontSize;
         _caption.FontSize = _fontSize + 4;
-        _count.FontSize = Math.Max(11, _fontSize - 1);
         _drag.Visibility = _resize.Visibility = preferences.LockMode == "none" ? Visibility.Visible : Visibility.Collapsed;
         if (showShadow && _shadow.Receivers.Count == 0) _shadow.Receivers.Add(_shadowReceiver);
         _surface.Shadow = showShadow ? _shadow : null;
@@ -289,7 +278,6 @@ internal sealed partial class DesktopWidgetWindow : Window
         var alpha = (byte)Math.Round(Math.Clamp(_appearance.Opacity, 0, 100) * 2.55);
         _surface.Background = new SolidColorBrush(dark
             ? ColorHelper.FromArgb(alpha, 28, 28, 30) : ColorHelper.FromArgb(alpha, 250, 250, 252));
-        _count.Foreground = new SolidColorBrush(dark ? ColorHelper.FromArgb(255, 173, 209, 255) : ColorHelper.FromArgb(255, 22, 77, 151));
         _surface.BorderBrush = new SolidColorBrush(dark ? ColorHelper.FromArgb(40, 255, 255, 255) : ColorHelper.FromArgb(28, 0, 0, 0));
     }
 
@@ -371,7 +359,6 @@ internal sealed partial class DesktopWidgetWindow : Window
 
     private void SetLoading(bool loading)
     {
-        _count.Text = loading ? "…" : _rows.Count.ToString();
         _loading.IsActive = loading;
         _loading.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -679,17 +666,6 @@ internal sealed partial class DesktopWidgetWindow : Window
 
     private async Task<bool> ShowEditorAsync(Grid header, TextBox title, TextBox notes, FrameworkElement row)
     {
-        var save = new Button
-        {
-            Content = L10n.Get("SaveChanges"), Style = (Style)Application.Current.Resources["AccentButtonStyle"],
-            IsEnabled = !string.IsNullOrWhiteSpace(title.Text)
-        };
-        var cancel = new Button { Content = L10n.Get("Cancel") };
-        var actions = new StackPanel
-        {
-            Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
-            Spacing = 10, Children = { cancel, save }
-        };
         var panel = new Grid
         {
             RequestedTheme = _root.RequestedTheme, FlowDirection = _root.FlowDirection,
@@ -698,11 +674,9 @@ internal sealed partial class DesktopWidgetWindow : Window
         panel.RowDefinitions.Add(new() { Height = GridLength.Auto });
         panel.RowDefinitions.Add(new() { Height = GridLength.Auto });
         panel.RowDefinitions.Add(new());
-        panel.RowDefinitions.Add(new() { Height = GridLength.Auto });
         AddAt(panel, header, 0, 0);
         AddAt(panel, title, 1, 0);
         AddAt(panel, notes, 2, 0);
-        AddAt(panel, actions, 3, 0);
         void PaintEditor() => panel.Background = new SolidColorBrush(panel.ActualTheme == ElementTheme.Dark
             ? ColorHelper.FromArgb(255, 36, 36, 36) : ColorHelper.FromArgb(255, 250, 250, 252));
         panel.ActualThemeChanged += (_, _) => PaintEditor();
@@ -720,10 +694,17 @@ internal sealed partial class DesktopWidgetWindow : Window
             _editor = null;
             result.TrySetResult(false);
         };
-        title.TextChanged += (_, _) => save.IsEnabled = !string.IsNullOrWhiteSpace(title.Text);
-        // Read the edited controls before their window is destroyed.
-        save.Click += (_, _) => result.TrySetResult(true);
-        cancel.Click += (_, _) => editor.Close();
+        var active = false;
+        editor.Activated += (_, args) =>
+        {
+            active = args.WindowActivationState != WindowActivationState.Deactivated;
+            if (active) return;
+            // Let the current input finish, then read the controls before closing the window.
+            editor.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                if (!active && !_teardown && ReferenceEquals(_editor, editor)) result.TrySetResult(true);
+            });
+        };
         panel.KeyDown += (_, args) =>
         {
             if (args.Key != VirtualKey.Escape) return;
@@ -817,7 +798,9 @@ internal sealed partial class DesktopWidgetWindow : Window
             if (!await ShowEditorAsync(header, title, notes, row) || _teardown || _editor is null) return;
 
             var patch = new Dictionary<string, object?>();
-            if (title.Text.Trim() != reminder.Title) patch["title"] = title.Text.Trim();
+            // A blank title cannot be saved; retain the original while saving other edits.
+            var editedTitle = title.Text.Trim();
+            if (editedTitle.Length > 0 && editedTitle != reminder.Title) patch["title"] = editedTitle;
             if (notes.Text != initialNotes) patch["description"] = notes.Text;
             if (complete.IsChecked == true) patch["completed"] = true;
             if (schedule.Date?.Date != originalDate?.Date || schedule.Time != originalTime)

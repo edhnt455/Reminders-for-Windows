@@ -2130,7 +2130,6 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Le widget est occupé ou indisponible. Réessayez dans un instant.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Enregistrez ou annulez d’abord les modifications de ce rappel dans la fenêtre principale.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Marquer le rappel comme terminé</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Faites glisser les rappels pour les réorganiser par groupe de dates. Cliquez sur un titre pour modifier le titre, les notes, la date et l’heure.</value></data>
-  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>La synchronisation et les notifications peuvent continuer dans la zone de notification après la fermeture de la fenêtre principale.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Le widget de bureau enregistre automatiquement les modifications lorsque vous quittez l’éditeur. La barre de titre masque le nombre de rappels.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gérez le démarrage de Rappels dans les paramètres de Windows.</value></data>
 </root>

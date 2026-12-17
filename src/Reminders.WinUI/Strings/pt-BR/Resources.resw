@@ -2131,7 +2131,6 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>O widget está ocupado ou indisponível. Tente de novo em instantes.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Primeiro, salve ou descarte as alterações deste lembrete na janela principal.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Marcar lembrete como concluído</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Arraste os lembretes para reordená-los no mesmo grupo de datas. Clique no título para editar o título, as notas, a data e a hora.</value></data>
-  <data name="WhatsNewDesktopTray" xml:space="preserve"><value>A sincronização e as notificações podem continuar na bandeja após fechar a janela principal.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>O widget da área de trabalho salva as alterações automaticamente quando você sai do editor. A barra de título oculta a contagem de lembretes.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gerencie a inicialização do Lembretes nas configurações do Windows.</value></data>
 </root>
