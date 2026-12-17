@@ -19,7 +19,19 @@ def validate(dispatcher, pipeline):
     assert dispatcher['permissions'] == {'contents': 'read'}
     assert dispatcher['cache-mode'] == 'read'
     jobs = dispatcher['jobs']
-    assert set(jobs) == {'ci', 'main', 'tag', 'release'}
+    assert set(jobs) == {'ci', 'main', 'tag', 'release', 'x86-installer'}
+    x86 = jobs['x86-installer']
+    assert x86['if'] == "github.event_name == 'workflow_dispatch' && inputs.x86_installer && startsWith(github.ref, 'refs/heads/')"
+    assert x86['cache-mode'] == 'none'
+    assert x86['permissions'] == {'contents': 'read'}
+    assert '-LockedRestore' in next(step['run'] for step in x86['steps'] if step.get('name') == 'Build native x86 app')
+    for step in x86['steps']:
+        action = step.get('uses', '')
+        if action:
+            assert re.fullmatch(r'[\w-]+/[\w/-]+@[0-9a-f]{40}', action)
+        if 'actions/checkout@' in action:
+            assert step['with']['persist-credentials'] == 'false'
+        assert '${{ github.' not in step.get('run', '')
     assert jobs['ci']['cache-mode'] == 'read'
     assert jobs['ci']['with'].get('save-cache', 'false') == 'false'
     assert jobs['ci']['with'].get('release', 'false') == 'false'

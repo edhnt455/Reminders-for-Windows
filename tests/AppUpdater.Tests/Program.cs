@@ -34,6 +34,8 @@ var renamedRepositoryRelease = JsonSerializer.SerializeToElement(new
 });
 Assert(AppUpdater.ParseRelease(renamedRepositoryRelease, new Version(0, 4, 3), Architecture.X64)?.Version == new Version(0, 5, 0), "accept actual release URLs after repository rename");
 Assert(AppUpdater.ParseRelease(Release(arch: "arm64"), current, Architecture.Arm64) is not null, "ARM64 asset selection");
+Assert(AppUpdater.ParseRelease(Release(arch: "x86"), current, Architecture.X86) is not null, "x86 asset selection");
+Assert(AppUpdater.ParseRelease(Release(), current, Architecture.X86) is null, "x86 does not offer a release without an x86 installer");
 Assert(AppUpdater.ParseRelease(Release(tag: "v0.3.0"), current, Architecture.X64) is null, "three and four part versions compare equally");
 Assert(AppUpdater.ParseRelease(Release(tag: "v0.2.0"), current, Architecture.X64) is null, "no downgrades");
 Assert(AppUpdater.ParseRelease(Release(draft: true), current, Architecture.X64) is null, "ignore drafts");

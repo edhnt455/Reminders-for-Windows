@@ -26,6 +26,7 @@ tests/**/obj/
 dist-installer/
 dist-windows/
 dist-windows-arm64/
+dist-windows-x86/
 dist-msix/
 dist-store/
 

@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
-    [ValidateSet('x64', 'ARM64')]
+    [ValidateSet('x64', 'ARM64', 'x86')]
     [string]$Architecture = 'x64',
     [switch]$LockedRestore
 )
@@ -10,8 +10,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repository 'src\Reminders.WinUI\Reminders.WinUI.csproj'
-$runtime = if ($Architecture -eq 'ARM64') { 'win-arm64' } else { 'win-x64' }
-$output = if ($Architecture -eq 'ARM64') { Join-Path $repository 'dist-windows-arm64' } else { Join-Path $repository 'dist-windows' }
+$arch = $Architecture.ToLowerInvariant()
+$runtime = "win-$arch"
+$output = Join-Path $repository $(if ($arch -eq 'x64') { 'dist-windows' } else { "dist-windows-$arch" })
 
 $restoreArguments = @('restore', $project, '--runtime', $runtime, "-p:Platform=$Architecture")
 if ($LockedRestore) { $restoreArguments += '--locked-mode' }

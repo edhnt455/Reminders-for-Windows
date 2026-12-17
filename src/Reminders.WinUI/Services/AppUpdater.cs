@@ -52,7 +52,7 @@ internal sealed class AppUpdater
         if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) return null;
         var tag = release.GetProperty("tag_name").GetString() ?? "";
         if (!Version.TryParse(tag.TrimStart('v'), out var version) || Normalize(version) <= Normalize(current)) return null;
-        var arch = architecture switch { Architecture.X64 => "x64", Architecture.Arm64 => "arm64", _ => throw new NotSupportedException("Unsupported update architecture.").WithPresentation("ErrorUnsupportedUpdateArchitecture") };
+        var arch = architecture switch { Architecture.X64 => "x64", Architecture.Arm64 => "arm64", Architecture.X86 => "x86", _ => throw new NotSupportedException("Unsupported update architecture.").WithPresentation("ErrorUnsupportedUpdateArchitecture") };
         var name = $"Reminders-for-Windows-{arch}-Setup.exe";
         foreach (var asset in release.GetProperty("assets").EnumerateArray())
         {
@@ -68,6 +68,7 @@ internal sealed class AppUpdater
             if (size <= 0 || size > MaximumInstallerSize) throw new InvalidDataException("The update installer size is invalid.").WithPresentation("ErrorUpdateInstallerSize");
             return new AppUpdate(version, uri, digest[7..], size);
         }
+        if (architecture == Architecture.X86) return null;
         throw new InvalidDataException($"This release does not include the {arch} installer yet.").WithPresentation("ErrorUpdateInstallerMissing", arch);
     }
 

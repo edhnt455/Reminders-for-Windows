@@ -22,7 +22,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('x64', 'ARM64')]
+    [ValidateSet('x64', 'ARM64', 'x86')]
     [string]$Architecture = 'x64',
     [string]$CertificateThumbprint,
     [switch]$SkipBuild
@@ -30,7 +30,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
-$portableOutput = if ($Architecture -eq 'ARM64') { Join-Path $repository 'dist-windows-arm64' } else { Join-Path $repository 'dist-windows' }
+$arch = $Architecture.ToLowerInvariant()
+$portableOutput = Join-Path $repository $(if ($arch -eq 'x64') { 'dist-windows' } else { "dist-windows-$arch" })
 $installerOutput = Join-Path $repository 'dist-installer'
 $project = Join-Path $repository 'src\Reminders.WinUI\Reminders.WinUI.csproj'
 $script = Join-Path $PSScriptRoot 'installer\reminders.iss'
@@ -69,8 +70,6 @@ if (-not $iscc) {
 [xml]$projectXml = Get-Content -Raw $project
 $version = ($projectXml.Project.PropertyGroup.Version | Where-Object { $_ }).ToString().Trim()
 if (-not $version) { throw 'Could not read <Version> from the WinUI project.' }
-$arch = if ($Architecture -eq 'ARM64') { 'arm64' } else { 'x64' }
-
 New-Item -ItemType Directory -Force -Path $installerOutput | Out-Null
 
 $languageDir = Join-Path ([IO.Path]::GetTempPath()) "reminders-installer-languages-$([guid]::NewGuid().ToString('N'))"
