@@ -2131,7 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>الأداة مشغولة أو غير متاحة. حاول مجددًا بعد قليل.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>احفظ تعديلات هذا التذكير أو تجاهلها في النافذة الرئيسية أولًا.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>وضع علامة اكتمال على التذكير</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>انقر على تذكير لتعديل عنوانه. يمكنك المزامنة من قائمة … وسحب الزاوية السفلية اليسرى لتغيير حجم الأداة.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>اسحب التذكيرات لترتيبها ضمن مجموعة التاريخ نفسها. انقر على العنوان لتعديل العنوان والملاحظات والتاريخ والوقت.</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>يمكن أن تستمر المزامنة والإشعارات في علبة النظام بعد إغلاق النافذة الرئيسية.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>تحكّم في تشغيل التذكيرات عند بدء التشغيل من إعدادات Windows.</value></data>
 </root>

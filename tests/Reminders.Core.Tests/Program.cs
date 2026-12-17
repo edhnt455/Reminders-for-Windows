@@ -103,6 +103,19 @@ try
         await Error(() => Task.Run(() => cache.Reminders(J.Node(new { search = 42 }))), "BAD_REQUEST", "reject invalid search");
         for (var i = 0; i < 55; i++) cache.Upsert(J.Node(new { id = "c" + i, list_id = "list", title = "done", completed = true, completed_date = TimeUtil.Now }));
         Equal(50, cache.Reminders(J.Node(new { scope = "completed", limit = 1000 })).Count, "completed cap");
+
+        void AddWidgetRow(string id, string? due, int priority, int minute) =>
+            cache.Upsert(J.Node(new { id, list_id = "list", title = id, due_date = due, priority,
+                created = $"2026-01-01T00:{minute:D2}:00Z" }));
+        const string widgetDue = "2026-01-02T10:00:00Z";
+        AddWidgetRow("a", widgetDue, 1, 3);
+        AddWidgetRow("z", widgetDue, 1, 2);
+        AddWidgetRow("low", widgetDue, 9, 1);
+        AddWidgetRow("early", "2026-01-02T09:00:00Z", 0, 4);
+        AddWidgetRow("undated", null, 1, 5);
+        var widgetRows = cache.Reminders(J.Node(new { sort = "widget" }));
+        Equal("early,z,a,low,undated,r", string.Join(",", widgetRows.Select(row => row.Text("id"))),
+            "widget query sorts by due, priority, then creation before limiting");
     }
     await using (var service = new ReminderService(root, new MemorySecrets()))
     {

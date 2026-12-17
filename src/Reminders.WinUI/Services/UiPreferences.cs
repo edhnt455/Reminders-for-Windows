@@ -126,6 +126,7 @@ internal sealed class UiPreferenceData
     public bool AppTourCompleted { get; set; }
     public bool CloseToTray { get; set; } = true;
     public DesktopWidgetPreferences DesktopWidget { get; set; } = new();
+    public Dictionary<string, List<string>> WidgetOrders { get; set; } = [];
     public int LastSeenWhatsNewRevision { get; set; }
 
     // Existing installations have already passed setup and should go straight

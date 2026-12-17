@@ -11,6 +11,14 @@ internal static class ReminderGroupingChecks
         Row At(string title, DateTimeOffset due, bool allDay = false, long priority = 0) => new(title, due.ToString("O"), allDay, Priority: priority);
         void Equal(string expected, string actual, string label) => check(expected == actual, $"{label}: expected {expected}, got {actual}");
         var now = Local(2026, 10, 5, 14, 30);
+        var widget = ReminderGrouping.Group(new[]
+        {
+            At("None", now), At("Low", now, priority: 9), At("Medium", now, priority: 5),
+            At("Z", now, priority: 1), At("A", now, priority: 1), At("Earlier", now.AddHours(-1)),
+            new Row("Undated", null, Priority: 1)
+        }, "upcoming", "widget", now);
+        Equal("Earlier,Z,A,Medium,Low,None,Undated", string.Join(",", widget.SelectMany(g => g.Items).Select(r => r.Title)),
+            "widget preserves insertion order for equal due times and priorities");
         var groups = ReminderGrouping.Group(new[]
         {
             At("Evening", Local(2026, 10, 5, 18)), At("Afternoon", Local(2026, 10, 5, 16)),

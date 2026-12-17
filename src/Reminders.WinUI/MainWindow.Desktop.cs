@@ -146,6 +146,11 @@ public sealed partial class MainWindow
         CloseDesktopWidget();
         var widget = new DesktopWidgetWindow(Root.FlowDirection, AddWidgetReminderAsync, UpdateWidgetReminderAsync);
         _widget = widget;
+        widget.OrderChanged += (selection, ids) =>
+        {
+            _uiPreferences.WidgetOrders[selection] = ids;
+            SaveUiPreferences();
+        };
         widget.Closed += DesktopWidget_Closed;
         widget.HideRequested += () => SetWidgetVisible(false);
         widget.ToggleModeRequested += () =>
@@ -259,7 +264,8 @@ public sealed partial class MainWindow
         var selection = WidgetSettings.Selection;
         var selected = items.FirstOrDefault(entry => entry.Kind == NavKind.List ? "list:" + entry.Key == selection : entry.Key == selection) ?? items[0];
         widget.SetLists(items, selection);
-        widget.BeginLoad(selected.Kind == NavKind.List ? "list:" + selected.Key : selected.Key);
+        var view = selected.Kind == NavKind.List ? "list:" + selected.Key : selected.Key;
+        widget.BeginLoad(view);
         widget.SetReady(true, items.Any(entry => entry.Kind == NavKind.List));
 
         try
@@ -277,7 +283,7 @@ public sealed partial class MainWindow
                 var query = new Dictionary<string, object>
                 {
                     [selected.Kind == NavKind.List ? "list_id" : "scope"] = selected.Key,
-                    ["sort"] = "due"
+                    ["sort"] = "widget"
                 };
                 return await _sync.CallAsync<List<ReminderItem>>("reminders", query);
             }, rows =>
@@ -285,7 +291,8 @@ public sealed partial class MainWindow
                 if (ReferenceEquals(_widget, widget) && epoch == _accountEpoch && CanShowWidget)
                 {
                     _widgetAccountEpoch = epoch;
-                    widget.SetRows(rows.Where(row => !row.ContextOnly && !row.Completed && !row.Deleted).ToList());
+                    widget.SetRows(rows.Where(row => !row.ContextOnly && !row.Completed && !row.Deleted).ToList(),
+                        _uiPreferences.WidgetOrders.GetValueOrDefault(view));
                 }
             });
         }
@@ -337,6 +344,7 @@ public sealed partial class MainWindow
                 ?? throw new InvalidOperationException(L10n.Get("NoRemindersHere"));
             if (patch.TryGetValue("completed", out var complete)) CompleteDemoFamily(item, (bool)complete!);
             if (patch.TryGetValue("title", out var title)) item.Title = (string)title!;
+            if (patch.TryGetValue("description", out var notes)) item.Description = (string)notes!;
             if (patch.TryGetValue("due_date", out var due)) item.DueDate = (string?)due;
             if (patch.TryGetValue("all_day", out var allDay)) item.AllDay = (bool)allDay!;
             if (patch.TryGetValue("priority", out var priority)) item.Priority = (long)priority!;

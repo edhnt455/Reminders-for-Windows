@@ -2,7 +2,7 @@ namespace Reminders.Windows.Services;
 
 internal sealed record DesktopWidgetPreferences
 {
-    public bool Visible { get; set; }
+    public bool Visible { get; set; } = true;
     public bool AlwaysOnTop { get; set; }
     public string LockMode { get; set; } = "none";
     public string Style { get; set; } = "apple";

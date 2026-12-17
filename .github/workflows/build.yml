@@ -20,7 +20,7 @@ cache-mode: read
 
 jobs:
   ci:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && !startsWith(github.ref, 'refs/tags/v')
     cache-mode: read
     uses: ./.github/workflows/native-build.yml
     with:
@@ -35,14 +35,14 @@ jobs:
       save-cache: true
 
   tag:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/v')
     cache-mode: none
     uses: ./.github/workflows/native-build.yml
     with:
       use-cache: false
       release: true
 
-  # Tagging v* publishes a draft release carrying both architectures. It is
+  # Pushing or manually dispatching a v* tag creates a draft with both architectures. It is
   # left as a draft for release-note and asset review. Notes distinguish unsigned
   # Store submission MSIX files from installers. The updater sees a release only
   # after the draft is published as stable.
@@ -50,7 +50,7 @@ jobs:
     name: Draft release
     cache-mode: none
     needs: tag
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

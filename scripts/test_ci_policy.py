@@ -29,7 +29,7 @@ def validate(dispatcher, pipeline):
     assert jobs['tag']['cache-mode'] == 'none'
     assert jobs['tag']['with']['use-cache'] == 'false'
     assert jobs['tag']['with'].get('save-cache', 'false') == 'false'
-    assert jobs['tag']['if'] == "github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')"
+    assert jobs['tag']['if'] == "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/v')"
     for name in ('ci', 'main', 'tag'):
         assert jobs[name]['uses'] == './.github/workflows/native-build.yml'
         assert jobs[name].get('permissions', {'contents': 'read'}) == {'contents': 'read'}

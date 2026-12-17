@@ -119,6 +119,7 @@ internal sealed partial class Cache : IDisposable
             if (p.Optional("search", 4096) is { Length: > 0 } search) sql += "AND (r.title LIKE " + Param("%" + search + "%") + " OR r.description LIKE " + Param("%" + search + "%") + ") ";
             var order = p.Text("sort") switch
             {
+                "widget" => "r.due_date IS NULL,r.due_date,CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.created NULLS LAST,r.rowid",
                 "title" => "r.title COLLATE NOCASE,r.due_date", "title_desc" => "r.title COLLATE NOCASE DESC", "due" => "r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE", "due_desc" => "r.due_date IS NULL,r.due_date DESC", "priority" => "CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.due_date IS NULL,r.due_date", "created" => "r.created DESC", "created_asc" => "r.created", _ => scope == "completed" ? "r.completed_date DESC NULLS LAST,r.modified DESC" : "r.completed,r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE"
             };
             var rows = Query(sql + "ORDER BY " + order + " LIMIT " + Param(Math.Clamp(p.Number("limit", 1000), 1, scope == "completed" ? 50 : 10000)), args.ToArray());

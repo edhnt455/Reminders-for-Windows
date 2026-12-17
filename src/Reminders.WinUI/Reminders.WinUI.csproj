@@ -20,7 +20,7 @@
     <NuGetLockFilePath>packages.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.4.3</Version>
+    <Version>1.4.4</Version>
     <Product>Reminders for Windows</Product>
     <Authors>Paul Savvas</Authors>
     <Company>paulsavvas.com</Company>

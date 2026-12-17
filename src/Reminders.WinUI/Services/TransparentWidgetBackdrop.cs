@@ -41,13 +41,16 @@ internal sealed partial class TransparentWidgetBackdrop(nint window) : SystemBac
 
     public static void Configure(nint hwnd)
     {
-        // Give DWM an alpha channel for the client area so the XAML surface can
-        // draw an adjustable background while keeping the text fully opaque.
-        // Suppress the Windows 11 outline outside the rounded XAML surface.
-        const int borderColor = 34;
+        // Only the XAML surface should draw corners, borders and shadows.
+        const int nonClientRenderingPolicy = 2, cornerPreference = 33, borderColor = 34;
+        uint disabled = 1, doNotRound = 1;
         uint none = 0xFFFFFFFE;
+        DwmSetWindowAttribute(hwnd, nonClientRenderingPolicy, in disabled, sizeof(uint));
+        DwmSetWindowAttribute(hwnd, cornerPreference, in doNotRound, sizeof(uint));
         DwmSetWindowAttribute(hwnd, borderColor, in none, sizeof(uint));
-        DwmExtendFrameIntoClientArea(hwnd, new Margins { Left = -1, Right = -1, Top = -1, Bottom = -1 });
+
+        // An empty blur region preserves per-pixel alpha without extending
+        // the native frame across the transparent client area.
         var region = CreateRectRgn(0, 0, 0, 0);
         if (region == 0) return;
         try
@@ -62,9 +65,6 @@ internal sealed partial class TransparentWidgetBackdrop(nint window) : SystemBac
     private struct QueueOptions { public int Size, ThreadType, ApartmentType; }
 
     [StructLayout(LayoutKind.Sequential)]
-    private struct Margins { public int Left, Right, Top, Bottom; }
-
-    [StructLayout(LayoutKind.Sequential)]
     private struct BlurBehind
     {
         public uint Flags;
@@ -76,7 +76,6 @@ internal sealed partial class TransparentWidgetBackdrop(nint window) : SystemBac
     [DllImport("CoreMessaging.dll")]
     private static extern int CreateDispatcherQueueController(QueueOptions options, out nint controller);
     [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, in uint value, int size);
-    [DllImport("dwmapi.dll")] private static extern int DwmExtendFrameIntoClientArea(nint hwnd, in Margins margins);
     [DllImport("dwmapi.dll")] private static extern int DwmEnableBlurBehindWindow(nint hwnd, in BlurBehind options);
     [DllImport("gdi32.dll")] private static extern nint CreateRectRgn(int left, int top, int right, int bottom);
     [DllImport("gdi32.dll")] private static extern bool DeleteObject(nint handle);

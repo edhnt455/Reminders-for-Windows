@@ -15,6 +15,10 @@
      <SolidColorBrush x:Key="EntrySurface" Color="{ThemeResource SystemColorWindowColor}"/>
     </ResourceDictionary>
    </ResourceDictionary.ThemeDictionaries>
+   <ControlTemplate x:Key="WidgetSectionHeadingTemplate" TargetType="ToggleButton">
+    <ContentPresenter Content="{TemplateBinding Content}" Background="Transparent" Padding="4"
+                      Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
+   </ControlTemplate>
    <Style x:Key="EntryCardStyle" TargetType="Border">
     <Setter Property="Background" Value="{ThemeResource EntrySurface}"/>
     <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>

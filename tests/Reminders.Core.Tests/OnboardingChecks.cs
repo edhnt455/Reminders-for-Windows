@@ -35,19 +35,19 @@ internal static class OnboardingChecks
         check(JsonSerializer.Deserialize<UiPreferenceData>("{}")!.ShouldShowWelcome,
             "Older preferences without completed setup still enter the welcome");
 
-        check(upgraded.CloseToTray && !upgraded.DesktopWidget.Visible && !upgraded.DesktopWidget.AlwaysOnTop
+        check(upgraded.CloseToTray && upgraded.DesktopWidget.Visible && !upgraded.DesktopWidget.AlwaysOnTop
             && upgraded.DesktopWidget.Selection == "today",
-            "Existing preferences default to tray close, with the widget hidden until enabled");
+            "Profiles without widget settings default to showing today's reminders");
         upgraded.CloseToTray = false;
         upgraded.DesktopWidget = new()
         {
-            Visible = true, AlwaysOnTop = true, Selection = "list:work", X = -610, Y = 120, Width = 420, Height = 520,
+            Visible = false, AlwaysOnTop = true, Selection = "list:work", X = -610, Y = 120, Width = 420, Height = 520,
             Style = "minimal", Theme = "dark", LockMode = "transparent", Opacity = 42, FontSize = 17, Border = false, Shadow = false
         };
         var restoredDesktop = RoundTrip(upgraded);
         check(!restoredDesktop.CloseToTray && restoredDesktop.DesktopWidget == upgraded.DesktopWidget,
             "The next launch restores the widget configuration including secondary-monitor coordinates");
-        check(RoundTrip(fresh).DesktopWidget == new DesktopWidgetPreferences(),
+        check(fresh.DesktopWidget.Visible && RoundTrip(fresh).DesktopWidget == new DesktopWidgetPreferences(),
             "Widget settings are isolated from welcome and app tour progress");
 
         var widget = restoredDesktop.DesktopWidget;
@@ -58,9 +58,18 @@ internal static class OnboardingChecks
         widget.ResizeFromBottomLeft((-610, 120, 525, 650), 400, -600, 1.25);
         check(widget.X == -385 && widget.Width == 240 && widget.Height == 150, "Minimum dimensions preserve the right edge");
 
-        const int whatsNewRevision = 9;
-        check(new UiPreferenceData { LastSeenWhatsNewRevision = 8 }.ShouldOfferWhatsNew(whatsNewRevision),
-            "Returning desktop widget users see the title editing and manual sync highlights");
+        var order = WidgetOrder.Move(["expired", "x", "y"], ["a", "b", "c", "x", "y"], ["a", "b", "c"], 0, 2);
+        check(order.SequenceEqual(["x", "y", "b", "c", "a"]), "Moving down preserves other groups and drops stale IDs");
+        upgraded.WidgetOrders["today"] = order;
+        var saved = RoundTrip(upgraded).WidgetOrders;
+        check(!saved.ContainsKey("all") && WidgetOrder.Apply<string>(["a", "new", "b", "c"], saved["today"], id => id)
+            .SequenceEqual(["b", "new", "c", "a"]), "Widget order survives restart per view and keeps new reminders in date order");
+        check(WidgetOrder.Move(order, order, ["b", "c", "a"], 2, 0).SequenceEqual(["x", "y", "a", "b", "c"]),
+            "Moving up restores the original group order");
+
+        const int whatsNewRevision = 10;
+        check(new UiPreferenceData { LastSeenWhatsNewRevision = 9 }.ShouldOfferWhatsNew(whatsNewRevision),
+            "Returning desktop widget users see the widget reordering highlight");
         var newInstall = new UiPreferenceData();
         check(!newInstall.ShouldOfferWhatsNew(whatsNewRevision), "Fresh profiles go straight to the welcome");
         check(upgraded.ShouldOfferWhatsNew(whatsNewRevision), "An existing profile sees the first update highlights");

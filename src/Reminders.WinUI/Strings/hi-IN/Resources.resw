@@ -2131,7 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>विजेट व्यस्त है या उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>पहले मुख्य विंडो में इस रिमाइंडर के बदलाव सहेजें या छोड़ें।</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>रिमाइंडर को पूर्ण चिह्नित करें</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>शीर्षक बदलने के लिए रिमाइंडर पर क्लिक करें। … मेन्यू से सिंक करें। आकार बदलने के लिए नीचे का बायाँ कोना खींचें।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>एक ही तारीख के समूह में रिमाइंडर खींचकर उनका क्रम बदलें। शीर्षक, नोट्स, तारीख और समय बदलने के लिए शीर्षक पर क्लिक करें।</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>मुख्य विंडो बंद होने के बाद सिस्टम ट्रे में सिंक और सूचनाएँ जारी रह सकती हैं।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>रिमाइंडर का स्टार्टअप Windows की सेटिंग्स में प्रबंधित करें।</value></data>
 </root>

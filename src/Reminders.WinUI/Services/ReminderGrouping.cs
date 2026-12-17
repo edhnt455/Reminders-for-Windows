@@ -35,6 +35,11 @@ public static class ReminderGrouping
             return new { Item = item, Due = due, Section = section, Overdue = overdue };
         }).GroupBy(row => row.Section).OrderBy(group => group.Key.Order).Select(group =>
         {
+            // Stable sorting preserves creation order from the widget query or demo list.
+            if (sort == "widget")
+                return new ReminderGroup<T>(group.Key.Id, group.OrderBy(row => row.Due)
+                    .ThenBy(row => row.Item.Priority is 1 or 5 or 9 ? row.Item.Priority : 10)
+                    .Select(row => row.Item).ToArray());
             var ordered = group.OrderByDescending(row => row.Overdue).ThenBy(row => row.Overdue ? row.Due : null);
             ordered = sort switch
             {

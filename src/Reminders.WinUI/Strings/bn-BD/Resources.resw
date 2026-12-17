@@ -2131,7 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>উইজেট ব্যস্ত বা অনুপলব্ধ। কিছুক্ষণ পর আবার চেষ্টা করুন।</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>আগে মূল উইন্ডোতে রিমাইন্ডারের পরিবর্তনগুলো সংরক্ষণ বা বাতিল করুন।</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>অনুস্মারক সম্পন্ন হিসেবে চিহ্নিত করুন</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>শিরোনাম বদলাতে রিমাইন্ডারে ক্লিক করুন। … মেনু থেকে সিঙ্ক করুন। আকার বদলাতে নিচের বাঁ কোণটি টানুন।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>একই তারিখের গ্রুপে রিমাইন্ডার টেনে ক্রম বদলান। শিরোনাম, নোট, তারিখ ও সময় সম্পাদনা করতে শিরোনামে ক্লিক করুন।</value></data>
   <data name="WhatsNewDesktopTray" xml:space="preserve"><value>মূল উইন্ডো বন্ধ করার পরও সিস্টেম ট্রেতে সিঙ্ক ও বিজ্ঞপ্তি চালু থাকতে পারে।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Windows সেটিংস থেকে রিমাইন্ডারের স্বয়ংক্রিয় চালু হওয়া নিয়ন্ত্রণ করুন।</value></data>
 </root>
