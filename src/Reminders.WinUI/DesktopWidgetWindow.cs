@@ -22,7 +22,7 @@ internal sealed partial class DesktopWidgetWindow : Window
     private readonly Button _lists = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
     private readonly TextBlock _caption = new() { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly Grid _header = new();
-    private readonly Grid _footer = new();
+    private readonly Grid _quickAddContainer = new();
     private bool _hovered;
     private readonly TextBox _quickAdd = new() { PlaceholderText = L10n.Get("AddReminder") };
     private readonly StackPanel _tasks = new() { Spacing = 2, VerticalAlignment = VerticalAlignment.Top };
@@ -91,8 +91,8 @@ internal sealed partial class DesktopWidgetWindow : Window
         _root.ActualThemeChanged += (_, _) => PaintSurface();
         var layout = new Grid { RowSpacing = 4 };
         layout.RowDefinitions.Add(new() { Height = GridLength.Auto });
-        layout.RowDefinitions.Add(new());
         layout.RowDefinitions.Add(new() { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new());
 
         var title = new Grid { ColumnSpacing = 8 };
         title.ColumnDefinitions.Add(new());
@@ -121,8 +121,8 @@ internal sealed partial class DesktopWidgetWindow : Window
             IsTabStop = true,
             Margin = new Thickness(-8, 0, 0, 0), Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollMode = ScrollMode.Disabled, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
-        }, 1, 0);
-        AddAt(layout, _insertion, 1, 0);
+        }, 2, 0);
+        AddAt(layout, _insertion, 2, 0);
         _root.AddHandler(UIElement.KeyDownEvent, new KeyEventHandler((_, e) =>
         {
             if (e.Key != VirtualKey.Escape || _reorder is null) return;
@@ -135,15 +135,28 @@ internal sealed partial class DesktopWidgetWindow : Window
         };
         _scroll.ViewChanged += (_, _) => UpdateReorder();
         _edgeScroll.Tick += (_, _) => ScrollDuringReorder();
-        AddAt(layout, _loading, 1, 0);
-        _footer.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
-        _footer.ColumnDefinitions.Add(new());
-        _footer.CornerRadius = new CornerRadius(9);
-        AddAt(_footer, new FontIcon { Glyph = "\uE710", FontSize = 14, Margin = new Thickness(10, 0, 0, 0), Opacity = 0.75 }, 0, 0);
+        AddAt(layout, _loading, 2, 0);
+        _quickAddContainer.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        _quickAddContainer.ColumnDefinitions.Add(new());
+        _quickAddContainer.CornerRadius = new CornerRadius(9);
+        _quickAddContainer.BorderThickness = new Thickness(1);
+        _quickAddContainer.Margin = new Thickness(0, 6, 0, 6);
+        AddAt(_quickAddContainer, new FontIcon { Glyph = "\uE710", FontSize = 14, Margin = new Thickness(10, 0, 0, 0), Opacity = 0.75 }, 0, 0);
+        // Keep the native text editor transparent in every visual state.
+        foreach (var state in new[] { "", "PointerOver", "Focused", "Disabled" })
+        {
+            _quickAdd.Resources["TextControlBackground" + state] = new SolidColorBrush(Colors.Transparent);
+            _quickAdd.Resources["TextControlBorderBrush" + state] = new SolidColorBrush(Colors.Transparent);
+        }
+        _quickAdd.Resources["TextControlBorderThemeThicknessFocused"] = new Thickness(0);
         _quickAdd.Background = new SolidColorBrush(Colors.Transparent);
         _quickAdd.BorderThickness = new Thickness(0);
-        AddAt(_footer, _quickAdd, 0, 1);
-        AddAt(layout, _footer, 2, 0);
+        _quickAdd.MinHeight = 36;
+        _quickAdd.GotFocus += (_, _) => PaintQuickAddBorder();
+        _quickAdd.LostFocus += (_, _) => PaintQuickAddBorder();
+        AddAt(_quickAddContainer, _quickAdd, 0, 1);
+        _quickAddContainer.Tapped += (_, _) => _quickAdd.Focus(FocusState.Pointer);
+        AddAt(layout, _quickAddContainer, 1, 0);
         _surface.Child = layout;
         _root.Children.Add(_shadowReceiver);
         _root.Children.Add(_surface);
@@ -232,7 +245,6 @@ internal sealed partial class DesktopWidgetWindow : Window
         _fontSize = Math.Clamp(preferences.FontSize, 10, 24);
         var showSurface = preferences.Opacity > 0;
         var showShadow = showSurface && preferences.Shadow;
-        _footer.Background = new SolidColorBrush(showSurface ? ColorHelper.FromArgb(15, 128, 128, 128) : Colors.Transparent);
         _root.RequestedTheme = preferences.Theme switch
         {
             "light" => ElementTheme.Light, "dark" => ElementTheme.Dark, _ => ElementTheme.Default
@@ -271,7 +283,10 @@ internal sealed partial class DesktopWidgetWindow : Window
 
     private void PaintSurface()
     {
+        PaintQuickAddBorder();
         var dark = _root.ActualTheme == ElementTheme.Dark;
+        _quickAddContainer.Background = new SolidColorBrush(dark
+            ? ColorHelper.FromArgb(12, 255, 255, 255) : ColorHelper.FromArgb(8, 0, 0, 0));
         _highPriority.Color = dark ? ColorHelper.FromArgb(255, 255, 129, 130) : ColorHelper.FromArgb(255, 190, 31, 48);
         _mediumPriority.Color = dark ? ColorHelper.FromArgb(255, 255, 184, 86) : ColorHelper.FromArgb(255, 161, 79, 0);
         _lowPriority.Color = dark ? ColorHelper.FromArgb(255, 114, 186, 255) : ColorHelper.FromArgb(255, 0, 98, 185);
@@ -279,6 +294,14 @@ internal sealed partial class DesktopWidgetWindow : Window
         _surface.Background = new SolidColorBrush(dark
             ? ColorHelper.FromArgb(alpha, 28, 28, 30) : ColorHelper.FromArgb(alpha, 250, 250, 252));
         _surface.BorderBrush = new SolidColorBrush(dark ? ColorHelper.FromArgb(40, 255, 255, 255) : ColorHelper.FromArgb(28, 0, 0, 0));
+    }
+
+    private void PaintQuickAddBorder()
+    {
+        var dark = _root.ActualTheme == ElementTheme.Dark;
+        _quickAddContainer.BorderBrush = _quickAdd.FocusState != FocusState.Unfocused
+            ? new SolidColorBrush(dark ? ColorHelper.FromArgb(255, 139, 153, 255) : ColorHelper.FromArgb(255, 83, 103, 232))
+            : new SolidColorBrush(Colors.Transparent);
     }
 
     private MenuFlyout BuildActions(bool alwaysOnTop)

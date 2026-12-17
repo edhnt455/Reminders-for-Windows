@@ -2131,6 +2131,6 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>विजेट व्यस्त है या उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>पहले मुख्य विंडो में इस रिमाइंडर के बदलाव सहेजें या छोड़ें।</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>रिमाइंडर को पूर्ण चिह्नित करें</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>संपादन विंडो से बाहर जाने पर डेस्कटॉप विजेट बदलाव अपने आप सहेजता है। शीर्षक पट्टी में रिमाइंडर की संख्या छिपी रहती है।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>डेस्कटॉप विजेट के ऊपर दिए गए फ़ील्ड से तुरंत रिमाइंडर जोड़ें।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>रिमाइंडर का स्टार्टअप Windows की सेटिंग्स में प्रबंधित करें।</value></data>
 </root>

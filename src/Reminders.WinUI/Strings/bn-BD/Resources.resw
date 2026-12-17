@@ -2131,6 +2131,6 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>উইজেট ব্যস্ত বা অনুপলব্ধ। কিছুক্ষণ পর আবার চেষ্টা করুন।</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>আগে মূল উইন্ডোতে রিমাইন্ডারের পরিবর্তনগুলো সংরক্ষণ বা বাতিল করুন।</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>অনুস্মারক সম্পন্ন হিসেবে চিহ্নিত করুন</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>সম্পাদনা উইন্ডো থেকে সরে গেলে ডেস্কটপ উইজেট পরিবর্তনগুলো স্বয়ংক্রিয়ভাবে সংরক্ষণ করে। শিরোনাম বারে আর রিমাইন্ডারের সংখ্যা দেখায় না।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>ডেস্কটপ উইজেটের উপরের ইনপুট ঘর থেকে দ্রুত রিমাইন্ডার যোগ করুন।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Windows সেটিংস থেকে রিমাইন্ডারের স্বয়ংক্রিয় চালু হওয়া নিয়ন্ত্রণ করুন।</value></data>
 </root>

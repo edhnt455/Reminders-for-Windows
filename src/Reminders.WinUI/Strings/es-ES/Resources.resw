@@ -2130,6 +2130,6 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>El widget está ocupado o no está disponible. Inténtalo de nuevo en breve.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Guarda o descarta primero los cambios de este recordatorio en la ventana principal.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Marcar recordatorio como completo</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>El widget de escritorio guarda los cambios automáticamente al salir del editor. La barra de título oculta el contador de recordatorios.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Añade recordatorios rápidamente desde el campo de la parte superior del widget de escritorio.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestiona el inicio de Recordatorios en la configuración de Windows.</value></data>
 </root>

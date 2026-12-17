@@ -2131,6 +2131,6 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Widget sedang sibuk atau tidak tersedia. Coba lagi sebentar.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Simpan atau buang perubahan pada pengingat ini di jendela utama terlebih dahulu.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Tandai pengingat sebagai selesai</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Widget desktop otomatis menyimpan perubahan saat Anda beralih dari jendela pengeditan. Jumlah pengingat disembunyikan dari bilah judul.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Tambahkan pengingat dengan cepat dari kolom di bagian atas widget desktop.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Kelola pengaktifan Pengingat di Pengaturan Windows.</value></data>
 </root>
