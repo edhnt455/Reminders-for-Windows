@@ -6,11 +6,6 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
-    inputs:
-      x86_installer:
-        description: Build the x86 EXE installer
-        type: boolean
-        default: false
 
 concurrency:
   group: native-windows-${{ github.ref }}
@@ -25,51 +20,11 @@ cache-mode: read
 
 jobs:
   ci:
-    if: github.event_name != 'push' && !startsWith(github.ref, 'refs/tags/v') && !inputs.x86_installer
+    if: github.event_name != 'push' && !startsWith(github.ref, 'refs/tags/v')
     cache-mode: read
     uses: ./.github/workflows/native-build.yml
     with:
       use-cache: true
-
-  x86-installer:
-    name: x86 installer
-    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/tags/v') || (inputs.x86_installer && startsWith(github.ref, 'refs/heads/'))))
-    runs-on: windows-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    cache-mode: none
-    defaults:
-      run:
-        shell: pwsh
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
-        with:
-          dotnet-version: "8.0.x"
-      - name: Build native x86 app
-        run: .\scripts\build-windows.ps1 -Configuration Release -Architecture x86 -LockedRestore
-      - name: Test update selection
-        run: dotnet run --project tests/AppUpdater.Tests/AppUpdater.Tests.csproj -c Release
-      - name: Install Inno Setup
-        run: |
-          if (-not (Get-Command ISCC.exe -ErrorAction SilentlyContinue) -and
-              -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
-            choco install innosetup --no-progress -y
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed.' }
-          }
-      - name: Build x86 installer
-        run: .\scripts\build-installer.ps1 -Architecture x86 -SkipBuild
-      - name: Test installed x86 app
-        run: .\scripts\test-installer-language.ps1 -InstallerPath dist-installer/Reminders-for-Windows-x86-Setup.exe -FullIndexPath dist-windows-x86/Reminders.pri -TestX86Launch
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: Reminders-for-Windows-x86-${{ github.sha }}
-          path: dist-installer/Reminders-for-Windows-x86-Setup.exe
-          if-no-files-found: error
-          compression-level: 0
 
   main:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -87,14 +42,14 @@ jobs:
       use-cache: false
       release: true
 
-  # Pushing or manually dispatching a v* tag creates a draft with all installers. It is
+  # Pushing or manually dispatching a v* tag creates a draft with both architectures. It is
   # left as a draft for release-note and asset review. Notes distinguish unsigned
   # Store submission MSIX files from installers. The updater sees a release only
   # after the draft is published as stable.
   release:
     name: Draft release
     cache-mode: none
-    needs: [tag, x86-installer]
+    needs: tag
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -107,13 +62,12 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      - name: Check release assets are present
+      - name: Check both architectures are present
         run: |
           set -euo pipefail
           for file in \
             "Reminders-for-Windows-x64-Setup.exe" \
             "Reminders-for-Windows-arm64-Setup.exe" \
-            "Reminders-for-Windows-x86-Setup.exe" \
             "Reminders-for-Windows-x64.zip" \
             "Reminders-for-Windows-arm64.zip" \
             "Reminders-for-Windows-x64.msix" \
@@ -150,11 +104,9 @@ jobs:
 
             ## Installing
 
-            Download and run the installer for your Windows architecture.
-            Choose **Reminders-for-Windows-x64-Setup.exe** for x64,
-            **Reminders-for-Windows-arm64-Setup.exe** for Arm64, or
-            **Reminders-for-Windows-x86-Setup.exe** for 32-bit Windows.
-            It installs for the current user, so there is no admin prompt.
+            Download **Reminders-for-Windows-x64-Setup.exe** (or `arm64` on an
+            Arm device) and run it. It installs for the current user, so there
+            is no admin prompt.
 
             These builds are not code-signed, so Windows SmartScreen will warn
             the first time. Choose **More info**, then **Run anyway**.

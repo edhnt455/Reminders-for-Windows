@@ -72,8 +72,6 @@ WizardStyle=modern
 #if Arch == "arm64"
 ArchitecturesAllowed=arm64
 ArchitecturesInstallIn64BitMode=arm64
-#elif Arch == "x86"
-ArchitecturesAllowed=x86compatible
 #else
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible

@@ -1,7 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$InstallerPath,
-    [Parameter(Mandatory)][string]$FullIndexPath,
-    [switch]$TestX86Launch
+    [Parameter(Mandatory)][string]$FullIndexPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -74,35 +73,6 @@ try {
     if ((Get-Content -LiteralPath $marker -Raw) -ne 'all' -or
         (Get-FileHash -LiteralPath $index).Hash -ne (Get-FileHash -LiteralPath $fullIndex.FullName).Hash) {
         throw 'All languages did not restore the full index.'
-    }
-    if ($TestX86Launch) {
-        $exe = Join-Path $install 'Reminders.exe'
-        $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($exe))
-        try {
-            $reader.BaseStream.Position = 0x3c
-            $reader.BaseStream.Position = $reader.ReadInt32()
-            if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x014c) {
-                throw 'Installed Reminders.exe is not an x86 executable.'
-            }
-        } finally { $reader.Dispose() }
-
-        $app = Start-Process -FilePath $exe -WorkingDirectory $install -PassThru
-        try {
-            $deadline = [DateTime]::UtcNow.AddSeconds(25)
-            do {
-                Start-Sleep -Milliseconds 250
-                $app.Refresh()
-            } until ($app.HasExited -or $app.MainWindowHandle -ne [IntPtr]::Zero -or [DateTime]::UtcNow -ge $deadline)
-            if ($app.HasExited -or $app.MainWindowHandle -eq [IntPtr]::Zero) {
-                throw 'Installed x86 app did not open a window.'
-            }
-            Start-Sleep -Seconds 3
-            if ($app.HasExited) { throw 'Installed x86 app exited after launch.' }
-            Write-Host 'Installed x86 executable opened its window and stayed running.'
-        } finally {
-            if (!$app.HasExited) { Stop-Process -Id $app.Id -Force }
-            $app.Dispose()
-        }
     }
     Write-Host "German app resources save $($fullIndex.Length - $slimSize) bytes. Chinese, upgrade, and full install checks passed."
 }

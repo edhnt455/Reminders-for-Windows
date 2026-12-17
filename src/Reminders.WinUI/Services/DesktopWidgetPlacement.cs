@@ -60,10 +60,7 @@ internal sealed class DesktopWidgetPlacement(nint window)
             // surface top-level and associate it with the desktop via its owner.
             if (_topmost) SetWindowPos(window, -2, 0, 0, 0, 0, NoActivate | 3);
             Marshal.SetLastPInvokeError(0);
-            var previousOwner = IntPtr.Size == 4
-                ? SetWindowLong(window, Owner, (int)parent)
-                : SetWindowLongPtr(window, Owner, parent);
-            if (previousOwner == 0 && Marshal.GetLastPInvokeError() != 0)
+            if (SetWindowLongPtr(window, Owner, parent) == 0 && Marshal.GetLastPInvokeError() != 0)
                 return false;
             _parent = parent;
             TransparentWidgetBackdrop.Configure(window);
@@ -147,7 +144,7 @@ internal sealed class DesktopWidgetPlacement(nint window)
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(nint hwnd);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW", SetLastError = true)] private static extern nint SetWindowLongPtr(nint hwnd, int index, nint value);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int GetWindowLong(nint hwnd, int index);
-    [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)] private static extern int SetWindowLong(nint hwnd, int index, int value);
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongW")] private static extern int SetWindowLong(nint hwnd, int index, int value);
     [DllImport("user32.dll")] private static extern bool ShowWindow(nint hwnd, int command);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint hwnd, nint after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(nint hwnd, uint color, byte alpha, uint flags);
