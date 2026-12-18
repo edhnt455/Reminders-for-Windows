@@ -2130,7 +2130,7 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>El widget está ocupado o no está disponible. Inténtalo de nuevo en breve.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Guarda o descarta primero los cambios de este recordatorio en la ventana principal.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Marcar recordatorio como completo</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>La aplicación reintenta las notificaciones de vencimiento que Windows no ha aceptado.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Programa un recordatorio en el modo de demostración para probar las notificaciones de vencimiento.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Si coinciden la fecha de vencimiento y la prioridad, los recordatorios más recientes aparecen primero.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestiona el inicio de Recordatorios en la configuración de Windows.</value></data>
 </root>

@@ -67,9 +67,9 @@ internal static class OnboardingChecks
         check(WidgetOrder.Move(order, order, ["b", "c", "a"], 2, 0).SequenceEqual(["x", "y", "a", "b", "c"]),
             "Moving up restores the original group order");
 
-        const int whatsNewRevision = 13;
-        check(new UiPreferenceData { LastSeenWhatsNewRevision = 12 }.ShouldOfferWhatsNew(whatsNewRevision),
-            "Returning users see the notification and widget highlights");
+        const int whatsNewRevision = 14;
+        check(new UiPreferenceData { LastSeenWhatsNewRevision = 13 }.ShouldOfferWhatsNew(whatsNewRevision),
+            "Returning users see the demo notification highlight");
         var newInstall = new UiPreferenceData();
         check(!newInstall.ShouldOfferWhatsNew(whatsNewRevision), "Fresh profiles go straight to the welcome");
         check(upgraded.ShouldOfferWhatsNew(whatsNewRevision), "An existing profile sees the first update highlights");

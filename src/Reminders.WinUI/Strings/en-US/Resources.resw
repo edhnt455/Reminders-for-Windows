@@ -2131,7 +2131,7 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>The widget is busy or unavailable. Try again shortly.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Save or discard the edits to this reminder in the main window first.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Mark reminder complete</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>The app retries due-date notifications that Windows did not accept.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Schedule a reminder in demo mode to try due-date notifications.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>When due dates and priorities match, newer reminders appear first.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Manage startup for Reminders in Windows Settings.</value></data>
 </root>

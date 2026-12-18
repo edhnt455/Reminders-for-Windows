@@ -2131,7 +2131,7 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Il widget è occupato o non disponibile. Riprova tra poco.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Prima salva o annulla nella finestra principale le modifiche a questo promemoria.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Contrassegna il promemoria come completato</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>L’app prova a inviare di nuovo le notifiche di scadenza che Windows non ha accettato.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Pianifica un promemoria in modalità demo per provare le notifiche di scadenza.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>A parità di scadenza e priorità, i promemoria più recenti vengono mostrati per primi.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestisci l’avvio di Promemoria nelle impostazioni di Windows.</value></data>
 </root>

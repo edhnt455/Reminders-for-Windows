@@ -2130,7 +2130,7 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Le widget est occupé ou indisponible. Réessayez dans un instant.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Enregistrez ou annulez d’abord les modifications de ce rappel dans la fenêtre principale.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Marquer le rappel comme terminé</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>L’application réessaie d’envoyer les notifications d’échéance que Windows n’a pas acceptées.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Planifiez un rappel en mode démo pour tester les notifications d’échéance.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>À échéance et priorité égales, les rappels les plus récents apparaissent en premier.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gérez le démarrage de Rappels dans les paramètres de Windows.</value></data>
 </root>

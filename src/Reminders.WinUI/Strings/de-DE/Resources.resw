@@ -2131,7 +2131,7 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Das Widget ist beschäftigt oder nicht verfügbar. Versuche es gleich erneut.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Speichere oder verwirf zuerst die Änderungen an dieser Erinnerung im Hauptfenster.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Erinnerung als abgeschlossen markieren</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Fälligkeitshinweise werden erneut gesendet, wenn Windows sie nicht angenommen hat.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Im Demomodus kannst du jetzt Benachrichtigungen testen, indem du eine Erinnerung planst.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Bei gleichem Fälligkeitsdatum und gleicher Priorität stehen neuere Erinnerungen zuerst.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Verwalte den Autostart für Erinnerungen in den Windows-Einstellungen.</value></data>
 </root>

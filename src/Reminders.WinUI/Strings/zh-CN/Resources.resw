@@ -2131,7 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>小组件正忙或暂时不可用，请稍后重试。</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>请先在主窗口中保存或放弃此提醒事项的修改。</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>将提醒事项标为已完成</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Windows 未接收的到期通知会重试投递。</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>在演示模式中为提醒事项设置到期时间，即可试用到期通知。</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>到期时间和优先级相同时，新建的提醒事项排在前面。</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>请在 Windows 设置中管理提醒事项的自启动。</value></data>
 </root>

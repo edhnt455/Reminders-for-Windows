@@ -2131,7 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>উইজেট ব্যস্ত বা অনুপলব্ধ। কিছুক্ষণ পর আবার চেষ্টা করুন।</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>আগে মূল উইন্ডোতে রিমাইন্ডারের পরিবর্তনগুলো সংরক্ষণ বা বাতিল করুন।</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>অনুস্মারক সম্পন্ন হিসেবে চিহ্নিত করুন</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Windows গ্রহণ না করলে নির্ধারিত সময়ের বিজ্ঞপ্তি পাঠানোর চেষ্টা আবার করা হয়।</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>ডেমো মোডে রিমাইন্ডারের সময় নির্ধারণ করে এখন বিজ্ঞপ্তি পরীক্ষা করতে পারেন।</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>নির্ধারিত সময় ও অগ্রাধিকার একই হলে নতুন রিমাইন্ডার আগে দেখানো হয়।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Windows সেটিংস থেকে রিমাইন্ডারের স্বয়ংক্রিয় চালু হওয়া নিয়ন্ত্রণ করুন।</value></data>
 </root>

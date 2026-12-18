@@ -44,6 +44,7 @@ public sealed partial class MainWindow : Window
     private bool _dialogOpen;
     private readonly HashSet<string> _completing = [];
     private readonly List<ReminderItem> _demoRows = [];
+    private readonly Dictionary<string, (string? Due, bool AllDay)> _demoNotified = new();
     private readonly Dictionary<string, List<string>> _demoReminderOrder = [];
     private readonly HashSet<string> _collapsedSubtasks = [];
     private ReminderItem? _selected;
@@ -283,6 +284,7 @@ public sealed partial class MainWindow : Window
                 AuthGate.Visibility = Visibility.Collapsed;
                 await RefreshAllAsync();
                 if (_accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
+                _notificationTimer.Interval = TimeSpan.FromSeconds(30);
                 _statusTimer.Start(); _notificationTimer.Start(); _syncTimer.Start();
                 _ = CheckNotificationsAsync();
                 if (status.Flag("authenticated")) await RequestSyncAsync(automatic: true);
@@ -622,13 +624,18 @@ public sealed partial class MainWindow : Window
 
     private async Task CheckNotificationsAsync()
     {
-        if (_demo || _windowClosed || _checkingNotifications || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
+        if (_windowClosed || _checkingNotifications || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
         _checkingNotifications = true;
         var accountEpoch = _accountEpoch;
         var sync = _sync;
         try
         {
             TryRegisterNotifications();
+            if (_demo)
+            {
+                if (_settings.Flag("notifications_enabled")) CheckDemoNotifications();
+                return;
+            }
             var plan = await sync.CallAsync("due_notifications", new { });
             if (!plan.TryGetProperty("toasts", out var toasts) || toasts.GetArrayLength() == 0) return;
             foreach (var toast in toasts.EnumerateArray())
@@ -636,16 +643,8 @@ public sealed partial class MainWindow : Window
                 if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
                 try
                 {
-                    var manager = AppNotificationManager.Default;
-                    if (manager.Setting != AppNotificationSetting.Enabled) return;
                     var (title, body) = NotificationText(toast);
-                    var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
-                    manager.Show(notification);
-                    if (notification.Id == 0)
-                    {
-                        AppLog.Info("Windows did not assign a notification ID; retrying on next check");
-                        continue;
-                    }
+                    if (!TryShowNotification(title, body)) continue;
                     await sync.CallAsync("ack_notification", new { items = toast.GetProperty("items") });
                 }
                 catch (Exception error) { AppLog.Error("Could not deliver or acknowledge notification", error); }
@@ -653,6 +652,38 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception error) { AppLog.Error("Could not check due notifications", error); }
         finally { _checkingNotifications = false; }
+    }
+
+    private static bool TryShowNotification(string title, string body)
+    {
+        var manager = AppNotificationManager.Default;
+        if (manager.Setting != AppNotificationSetting.Enabled) return false;
+        var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
+        manager.Show(notification);
+        if (notification.Id != 0) return true;
+        AppLog.Info("Windows did not assign a notification ID; retrying on next check");
+        return false;
+    }
+
+    private void CheckDemoNotifications()
+    {
+        var now = DateTimeOffset.Now;
+        foreach (var row in _demoRows)
+        {
+            var schedule = (row.DueDate, row.AllDay);
+            if (_demoNotified.TryGetValue(row.Id, out var previous) && previous == schedule) continue;
+            _demoNotified.Remove(row.Id);
+            if (row.Completed || row.Deleted || !DateTimeOffset.TryParse(row.DueDate, CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeLocal, out var due)) continue;
+            due = due.ToLocalTime();
+            if (row.AllDay ? due.LocalDateTime.Date.AddHours(9) > now.LocalDateTime : due > now) continue;
+            try
+            {
+                var body = L10n.Format(row.AllDay ? "NotifyAllDayDate" : "NotifyTimedDate", due);
+                if (TryShowNotification(row.DisplayTitle, body)) _demoNotified[row.Id] = schedule;
+            }
+            catch (Exception error) { AppLog.Error("Could not deliver demo notification", error); }
+        }
     }
 
     private static (string Title, string Body) NotificationText(JsonElement toast)
@@ -862,6 +893,20 @@ public sealed partial class MainWindow : Window
         _tags = ["errands"];
         RebuildListNavigation();
         _demoRows.Clear(); _demoRows.AddRange(DemoData.CreateReminders());
+        // Sample data should never generate notifications until the user changes its schedule.
+        _demoNotified.Clear();
+        foreach (var row in _demoRows) _demoNotified[row.Id] = (row.DueDate, row.AllDay);
+#if DEBUG
+        if (Environment.GetEnvironmentVariable("REMINDERS_DEMO_DUE") is { } testDue &&
+            DateTimeOffset.TryParse(testDue, CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out _))
+        {
+            var sample = _demoRows.First(row => row.Id == "overdue");
+            sample.DueDate = testDue;
+            sample.AllDay = false;
+        }
+#endif
+        _notificationTimer.Interval = TimeSpan.FromSeconds(5);
+        _notificationTimer.Start();
         LoadDemoRows();
         RestoreNavigationSelection();
         UpdateDesktopWidget();

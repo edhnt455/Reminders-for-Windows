@@ -2131,7 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>الأداة مشغولة أو غير متاحة. حاول مجددًا بعد قليل.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>احفظ تعديلات هذا التذكير أو تجاهلها في النافذة الرئيسية أولًا.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>وضع علامة اكتمال على التذكير</value></data>
-  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>يعيد التطبيق محاولة إرسال إشعارات الاستحقاق التي لم يقبلها Windows.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>يمكنك الآن تجربة إشعارات الاستحقاق بتحديد وقت لتذكير في الوضع التجريبي.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>عند تساوي موعد الاستحقاق والأولوية، تظهر التذكيرات الأحدث أولاً.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>تحكّم في تشغيل التذكيرات عند بدء التشغيل من إعدادات Windows.</value></data>
 </root>
