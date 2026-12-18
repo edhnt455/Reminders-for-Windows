@@ -277,7 +277,7 @@ public sealed partial class MainWindow
                     return _demoRows.Where(row => !row.Completed && !row.Deleted && (selected.Kind == NavKind.List
                         ? row.ListId == selected.Key
                         : selected.Key == "all" || DateTimeOffset.TryParse(row.DueDate, out var due)
-                          && (selected.Key == "upcoming" || due.LocalDateTime.Date <= DateTime.Today))).ToList();
+                          && (selected.Key == "upcoming" || due.LocalDateTime.Date <= DateTime.Today))).Reverse().ToList();
                 }
 
                 var query = new Dictionary<string, object>

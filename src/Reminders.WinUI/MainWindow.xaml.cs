@@ -62,6 +62,8 @@ public sealed partial class MainWindow : Window
     private Action<JsonElement>? _settingsSyncStatusChanged;
     private bool _bootStarted;
     private bool _notificationsRegistered;
+    private bool _checkingNotifications;
+    private DateTimeOffset _nextRegistrationAttempt;
     private bool _panePinnedOpen;
     private bool _hoverExpanded;
     private bool? _temporaryPaneTarget;
@@ -137,7 +139,7 @@ public sealed partial class MainWindow : Window
         WelcomeScreen.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, (_, _) => UpdateDesktopWidget());
         Activated += MainWindow_Activated;
         Closed += MainWindow_Closed;
-        try { AppNotificationManager.Default.Register(); _notificationsRegistered = true; } catch { }
+        TryRegisterNotifications();
     }
 
     private void SetWindowSize()
@@ -282,6 +284,7 @@ public sealed partial class MainWindow : Window
                 await RefreshAllAsync();
                 if (_accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
                 _statusTimer.Start(); _notificationTimer.Start(); _syncTimer.Start();
+                _ = CheckNotificationsAsync();
                 if (status.Flag("authenticated")) await RequestSyncAsync(automatic: true);
                 if (!status.Flag("authenticated") && !status.Flag("restoring")) ShowInfo(L10n.Get("SignInToResumeSyncing"), L10n.Get("CachedRemindersAvailable"), InfoBarSeverity.Warning);
                 OfferFirstAppTour(status.Flag("authenticated"));
@@ -590,23 +593,66 @@ public sealed partial class MainWindow : Window
         }
         catch { }
     }
-    private async Task CheckNotificationsAsync()
+    private void TryRegisterNotifications()
     {
-        if (_demo || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || !_notificationsRegistered) return;
-        var accountEpoch = _accountEpoch;
+        if (_notificationsRegistered || DateTimeOffset.UtcNow < _nextRegistrationAttempt) return;
+        _nextRegistrationAttempt = DateTimeOffset.UtcNow.AddMinutes(5);
         try
         {
-            var plan = await _sync.CallAsync("due_notifications", new { });
-            if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
-            if (!plan.TryGetProperty("toasts", out var toasts)) return;
+            var manager = AppNotificationManager.Default;
+            manager.NotificationInvoked += NotificationInvoked;
+            try { manager.Register(); }
+            catch
+            {
+                manager.NotificationInvoked -= NotificationInvoked;
+                throw;
+            }
+            _notificationsRegistered = true;
+        }
+        catch (Exception error)
+        {
+            // Activation registration can fail after Windows has created the notification identity.
+            // Local delivery can still succeed, so check the result of Show independently.
+            AppLog.Error("Notification registration failed; local delivery will still be attempted", error);
+        }
+    }
+
+    private void NotificationInvoked(AppNotificationManager sender, AppNotificationActivatedEventArgs args)
+        => DispatcherQueue.TryEnqueue(() => { if (!_windowClosed) ShowMainWindow(); });
+
+    private async Task CheckNotificationsAsync()
+    {
+        if (_demo || _windowClosed || _checkingNotifications || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
+        _checkingNotifications = true;
+        var accountEpoch = _accountEpoch;
+        var sync = _sync;
+        try
+        {
+            TryRegisterNotifications();
+            var plan = await sync.CallAsync("due_notifications", new { });
+            if (!plan.TryGetProperty("toasts", out var toasts) || toasts.GetArrayLength() == 0) return;
             foreach (var toast in toasts.EnumerateArray())
             {
-                var (title, body) = NotificationText(toast);
-                var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
-                AppNotificationManager.Default.Show(notification);
+                if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
+                try
+                {
+                    var manager = AppNotificationManager.Default;
+                    if (manager.Setting != AppNotificationSetting.Enabled) return;
+                    var (title, body) = NotificationText(toast);
+                    var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
+                    manager.Show(notification);
+                    if (notification.Id == 0)
+                    {
+                        AppLog.Info("Windows did not assign a notification ID; retrying on next check");
+                        continue;
+                    }
+                    await sync.CallAsync("ack_notification", new { items = toast.GetProperty("items") });
+                }
+                catch (Exception error) { AppLog.Error("Could not deliver or acknowledge notification", error); }
             }
         }
-        catch { }
+        catch (Exception error) { AppLog.Error("Could not check due notifications", error); }
+        finally { _checkingNotifications = false; }
     }
 
     private static (string Title, string Body) NotificationText(JsonElement toast)
@@ -1343,7 +1389,15 @@ public sealed partial class MainWindow : Window
         EndAppTour(remember: false);
         _statusTimer.Stop(); _notificationTimer.Stop(); _syncTimer.Stop(); _paneHoverOpenTimer.Stop(); _paneHoverCloseTimer.Stop();
         _updateTimer.Stop(); _updateLifetime.Cancel();
-        if (_notificationsRegistered) { try { AppNotificationManager.Default.Unregister(); } catch { } }
+        if (_notificationsRegistered)
+        {
+            try
+            {
+                AppNotificationManager.Default.NotificationInvoked -= NotificationInvoked;
+                AppNotificationManager.Default.Unregister();
+            }
+            catch (Exception error) { AppLog.Error("Could not unregister notifications", error); }
+        }
         if (!_syncDisposedForUpdate) await _sync.DisposeAsync();
     }
 }

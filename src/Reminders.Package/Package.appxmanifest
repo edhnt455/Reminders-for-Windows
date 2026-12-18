@@ -3,8 +3,10 @@
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-         IgnorableNamespaces="uap uap5 rescap">
-  <Identity Name="PaulSavvas.RemindersforWindows" Publisher="CN=3E985065-3B5B-4175-965A-08CB432B2EFB" Version="1.4.6.0" />
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+         IgnorableNamespaces="uap uap5 rescap desktop com">
+  <Identity Name="PaulSavvas.RemindersforWindows" Publisher="CN=3E985065-3B5B-4175-965A-08CB432B2EFB" Version="1.4.7.0" />
   <Properties>
     <DisplayName>Reminders for Windows</DisplayName>
     <PublisherDisplayName>Paul Savvas</PublisherDisplayName>
@@ -35,6 +37,16 @@
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
+        <desktop:Extension Category="windows.toastNotificationActivation">
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="A661A7C2-F489-4D7D-A9CA-A5539FC59FEE" />
+        </desktop:Extension>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="Reminders.exe" DisplayName="Reminders" Arguments="----AppNotificationActivated:">
+              <com:Class Id="A661A7C2-F489-4D7D-A9CA-A5539FC59FEE" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
         <uap5:Extension Category="windows.startupTask">
           <uap5:StartupTask TaskId="RemindersStartup" Enabled="false" DisplayName="Reminders for Windows" />
         </uap5:Extension>

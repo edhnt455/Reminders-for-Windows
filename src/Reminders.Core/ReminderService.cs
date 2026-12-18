@@ -276,6 +276,14 @@ public sealed partial class ReminderService : IAsyncDisposable
                 }
                 cache.Execute("UPDATE conflicts SET resolved=1 WHERE id=@p0", conflictId); return J.Node(new { resolved = conflictId });
             case "due_notifications": return Notifications(p);
+            case "ack_notification":
+                return cache.Transaction(() =>
+                {
+                    foreach (var item in p.Array("items").OfType<JsonObject>())
+                        cache.Execute("UPDATE reminders SET notified=1 WHERE id=@p0 AND due_date=@p1 AND all_day=@p2 AND deleted=0 AND completed=0",
+                            item.Required("id"), item.Required("due_date"), item.Flag("all_day") ? 1 : 0);
+                    return J.Node(new { ok = true });
+                });
             case "shutdown": return J.Node(new { bye = true });
             default: throw new CoreException("NO_METHOD", $"unknown method '{method}'").WithPresentation("ErrorUnknownMethod", method);
         }
@@ -363,12 +371,13 @@ public sealed partial class ReminderService : IAsyncDisposable
     }
     private JsonNode Notifications(JsonObject p)
     {
-        var settings = cache.Settings; var toasts = new JsonArray(); var ids = new JsonArray();
-        if (cache.Meta("signed_out") == "1" || !settings.Flag("notifications_enabled")) return new JsonObject { ["toasts"] = toasts, ["notified_ids"] = ids };
+        var settings = cache.Settings; var toasts = new JsonArray();
+        if (cache.Meta("signed_out") == "1" || !settings.Flag("notifications_enabled")) return new JsonObject { ["toasts"] = toasts };
         var now = p.Text("now") is { } raw ? TimeUtil.Parse(raw) : DateTimeOffset.UtcNow;
         var cutoff = now.AddMinutes(-Math.Clamp(p.Number("stale_after_minutes", settings.Number("stale_after_minutes", 60)), 1, 1440));
         var due = cache.Query("SELECT * FROM reminders WHERE deleted=0 AND completed=0 AND notified=0 AND due_date IS NOT NULL AND due_date<=@p0 ORDER BY due_date", TimeUtil.Iso(now)); var missed = new List<JsonNode>(); var fresh = new List<JsonNode>();
         foreach (var r in due.OfType<JsonObject>()) { var alert = TimeUtil.NotifyAt(r.Required("due_date"), r.Flag("all_day")); if (alert > now) continue; (alert < cutoff ? missed : fresh).Add(r); }
+        static object Item(JsonNode r) => new { id = r.Required("id"), due_date = r.Required("due_date"), all_day = r.Flag("all_day") };
         static JsonNode Summary(List<JsonNode> reminders, bool missed)
         {
             var names = reminders.Take(3).Select(r => r.Text("title")).Where(s => !string.IsNullOrEmpty(s)).ToArray();
@@ -383,7 +392,7 @@ public sealed partial class ReminderService : IAsyncDisposable
             {
                 title,
                 body = string.Join(", ", names) + (missed && count > 3 ? $", and {count - 3} more" : ""),
-                reminder_id = (string?)null, kind = "summary", summary_kind = missed ? "missed" : "due", count, names
+                reminder_id = (string?)null, kind = "summary", summary_kind = missed ? "missed" : "due", count, names, items = reminders.Select(Item)
             });
         }
         if (missed.Count > 0) toasts.Add(Summary(missed, true));
@@ -398,11 +407,10 @@ public sealed partial class ReminderService : IAsyncDisposable
             {
                 title = string.IsNullOrEmpty(rawTitle) ? "Reminder" : rawTitle,
                 body = allDay ? dueAt.ToString("ddd dd MMM") : $"{dueAt:ddd dd MMM}, {dueAt:t}",
-                reminder_id = reminder.Text("id"), kind = "reminder", raw_title = rawTitle, due_at = dueAt, all_day = allDay
+                reminder_id = reminder.Text("id"), kind = "reminder", raw_title = rawTitle, due_at = dueAt, all_day = allDay, items = new[] { Item(reminder) }
             }));
         }
-        foreach (var r in missed.Concat(fresh)) { ids.Add(r.Text("id")); cache.Execute("UPDATE reminders SET notified=1 WHERE id=@p0", r.Text("id")); }
-        return new JsonObject { ["toasts"] = toasts, ["notified_ids"] = ids };
+        return new JsonObject { ["toasts"] = toasts };
     }
     public async ValueTask DisposeAsync()
     {

@@ -57,7 +57,7 @@ internal static class DemoAccountChecks
                 check((await Call(demo, "reminder", new { id })).Text("list_id") == "demo-personal", "local demo can move existing tasks between lists");
                 check((await Call(demo, "reminders", new { search = "Edited flight", sort = "title" })).AsArray().Count == 1, "local edit and search");
                 var notifications = await Call(demo, "due_notifications");
-                check(notifications.Array("notified_ids").Any(n => n?.GetValue<string>() == id), "local due notifications");
+                check(notifications.Array("toasts").SelectMany(t => t.Array("items")).Any(n => n.Text("id") == id), "local due notifications");
                 await Call(demo, "update_reminder", new { id, completed = true });
                 check((await Call(demo, "reminders", new { scope = "completed" })).AsArray().Any(n => n.Text("id") == id && n.Text("completed_date") is not null), "local completion date saved");
                 await Call(demo, "delete_reminder", new { id });

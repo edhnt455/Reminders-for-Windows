@@ -40,9 +40,11 @@ public partial class App : Application
             }
 #endif
             _instance = AppInstance.FindOrRegisterForKey(instanceKey);
+            // Register notification activation before reading the launch arguments.
+            if (_instance.IsCurrent) _window = new MainWindow();
             var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
             var background = activation.Kind == ExtendedActivationKind.StartupTask || Environment.GetCommandLineArgs().Contains("--background", StringComparer.OrdinalIgnoreCase);
-            if (!_instance.IsCurrent)
+            if (_window is null)
             {
                 if (!background)
                 {
@@ -53,7 +55,6 @@ public partial class App : Application
                 return;
             }
 
-            _window = new MainWindow();
             _instance.Activated += Instance_Activated;
             _window.Closed += (_, _) => _instance.Activated -= Instance_Activated;
 #if DEBUG

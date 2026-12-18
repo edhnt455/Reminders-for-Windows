@@ -119,7 +119,7 @@ internal sealed partial class Cache : IDisposable
             if (p.Optional("search", 4096) is { Length: > 0 } search) sql += "AND (r.title LIKE " + Param("%" + search + "%") + " OR r.description LIKE " + Param("%" + search + "%") + ") ";
             var order = p.Text("sort") switch
             {
-                "widget" => "r.due_date IS NULL,r.due_date,CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.created NULLS LAST,r.rowid",
+                "widget" => "r.due_date IS NULL,r.due_date,CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.created DESC NULLS LAST,r.rowid DESC",
                 "title" => "r.title COLLATE NOCASE,r.due_date", "title_desc" => "r.title COLLATE NOCASE DESC", "due" => "r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE", "due_desc" => "r.due_date IS NULL,r.due_date DESC", "priority" => "CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.due_date IS NULL,r.due_date", "created" => "r.created DESC", "created_asc" => "r.created", _ => scope == "completed" ? "r.completed_date DESC NULLS LAST,r.modified DESC" : "r.completed,r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE"
             };
             var rows = Query(sql + "ORDER BY " + order + " LIMIT " + Param(Math.Clamp(p.Number("limit", 1000), 1, scope == "completed" ? 50 : 10000)), args.ToArray());
@@ -163,7 +163,13 @@ internal sealed partial class Cache : IDisposable
     {
         var selected = fields.Where(f => EditFields.Contains(f.Key)).ToArray(); if (selected.Length == 0) return;
         var args = selected.Select(f => Sql(f.Value)).ToList(); args.Add(TimeUtil.Now); args.Add(dirty ? 1 : 0); args.Add(id);
-        Execute("UPDATE reminders SET " + string.Join(",", selected.Select((f, i) => f.Key + "=@p" + i)) + $",modified=@p{selected.Length},dirty=@p{selected.Length + 1} WHERE id=@p{selected.Length + 2}", args.ToArray());
+        var assignments = selected.Select((f, i) => f.Key + "=@p" + i).ToList();
+        var scheduleChanges = selected.Select((f, i) => (f.Key, i))
+            .Where(f => f.Key is "due_date" or "all_day")
+            .Select(f => $"{f.Key} IS NOT @p{f.i}").ToArray();
+        if (scheduleChanges.Length > 0)
+            assignments.Add($"notified=CASE WHEN {string.Join(" OR ", scheduleChanges)} THEN 0 ELSE notified END");
+        Execute("UPDATE reminders SET " + string.Join(",", assignments) + $",modified=@p{selected.Length},dirty=@p{selected.Length + 1} WHERE id=@p{selected.Length + 2}", args.ToArray());
     }
     public void Upsert(JsonNode r, bool local = false)
     {
@@ -172,7 +178,8 @@ internal sealed partial class Cache : IDisposable
             var id = r.Required("id"); var old = Reminder(id);
             if (!local && old.Number("dirty") != 0) return;
             string[] columns = ["id", "list_id", "parent_id", "title", "description", "due_date", "priority", "completed", "completed_date", "flagged", "all_day", "deleted", "created", "modified", "change_tag", "notified", "dirty", "recurrence", "recurrence_ids", "time_zone"];
-            var copy = (JsonObject)r.DeepClone(); copy["dirty"] = local ? 1 : 0; copy["notified"] = old.Text("due_date") == r.Text("due_date") ? old.Number("notified") : 0;
+            var copy = (JsonObject)r.DeepClone(); copy["dirty"] = local ? 1 : 0;
+            copy["notified"] = old.Text("due_date") == r.Text("due_date") && old.Flag("all_day") == r.Flag("all_day") ? old.Number("notified") : 0;
             foreach (var key in new[] { "title", "description", "list_id" }) copy[key] ??= "";
             foreach (var key in new[] { "priority", "completed", "flagged", "all_day", "deleted" }) copy[key] ??= 0;
             Execute("INSERT INTO reminders(" + string.Join(",", columns) + ") VALUES(" + string.Join(",", columns.Select((_, i) => "@p" + i)) + ") ON CONFLICT(id) DO UPDATE SET " + string.Join(",", columns.Where(c => c != "id" && c != "created").Select(c => c + "=excluded." + c)), columns.Select(c => Sql(copy[c])).ToArray());

@@ -6,7 +6,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int WhatsNewRevision = 12;
+    private const int WhatsNewRevision = 13;
     private bool _whatsNewPending;
 
     private void PrepareWhatsNew()
@@ -34,6 +34,7 @@ public sealed partial class MainWindow
         try
         {
             var content = new StackPanel { Spacing = 12 };
+            content.Children.Add(SettingsCard(L10n.Get("DueDateNotifications"), SettingsDescription(L10n.Get("WhatsNewDueDateNotifications"))));
             content.Children.Add(SettingsCard(L10n.Get("DesktopWidget"), SettingsDescription(L10n.Get("WhatsNewDesktopWidget"))));
             var dialog = new ContentDialog
             {
@@ -66,6 +67,6 @@ public sealed partial class MainWindow
         }
         finally { _dialogOpen = false; }
 
-        if (openSettings) await ShowSettingsAsync(DesktopSettingsCategory);
+        if (openSettings) await ShowSettingsAsync();
     }
 }

@@ -2131,6 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>विजेट व्यस्त है या उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>पहले मुख्य विंडो में इस रिमाइंडर के बदलाव सहेजें या छोड़ें।</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>रिमाइंडर को पूर्ण चिह्नित करें</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>डेस्कटॉप विजेट के ऊपर दिए गए फ़ील्ड से तुरंत रिमाइंडर जोड़ें।</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Windows जिन नियत तारीख की सूचनाओं को स्वीकार नहीं करता, ऐप उन्हें दोबारा भेजने की कोशिश करता है।</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>नियत तारीख और प्राथमिकता समान होने पर नए रिमाइंडर पहले दिखते हैं।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>रिमाइंडर का स्टार्टअप Windows की सेटिंग्स में प्रबंधित करें।</value></data>
 </root>

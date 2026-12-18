@@ -114,8 +114,17 @@ try
         AddWidgetRow("early", "2026-01-02T09:00:00Z", 0, 4);
         AddWidgetRow("undated", null, 1, 5);
         var widgetRows = cache.Reminders(J.Node(new { sort = "widget" }));
-        Equal("early,z,a,low,undated,r", string.Join(",", widgetRows.Select(row => row.Text("id"))),
-            "widget query sorts by due, priority, then creation before limiting");
+        Equal("early,a,z,low,undated,r", string.Join(",", widgetRows.Select(row => row.Text("id"))),
+            "widget query sorts by due, priority, then newest creation before limiting");
+        AddWidgetRow("same-time-new", widgetDue, 1, 3);
+        AddWidgetRow("undated-new", null, 1, 6);
+        cache.Upsert(J.Node(new { id = "missing-created", list_id = "list", title = "Missing creation time", due_date = widgetDue, priority = 1 }));
+        Equal("early,same-time-new,a,z,missing-created,low,undated-new,undated,r",
+            string.Join(",", cache.Reminders(J.Node(new { sort = "widget" })).Select(row => row.Text("id"))),
+            "newest rows lead equal due and priority slots, including same timestamps and undated tasks; missing creation stays last in its slot");
+        cache.Edit("z", new() { ["title"] = "Edited older reminder" });
+        Equal("early,same-time-new,a", string.Join(",", cache.Reminders(J.Node(new { sort = "widget", limit = 3 })).Select(row => row.Text("id"))),
+            "editing an older reminder does not promote it and limiting keeps the newest ties");
     }
     await using (var service = new ReminderService(root, new MemorySecrets()))
     {
@@ -142,11 +151,14 @@ try
         finally { CultureInfo.CurrentCulture = originalCulture; }
         Equal("Due", individual[0].GetProperty("raw_title").GetString(), "notification keeps the reminder title separate");
         Equal(TimeUtil.Parse("2026-01-01T00:00:00Z"), individual[0].GetProperty("due_at").GetDateTimeOffset(), "notification preserves due instant");
+        Equal(1, (await Call("due_notifications", new { now = "2026-01-01T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "retry after failed delivery");
+        await Call("ack_notification", individual[0]);
         Equal(0, (await Call("due_notifications", new { now = "2026-01-01T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "notification deduplication");
         await Call("create_reminder", new { list_id = "list", title = "Missed", due_date = "2026-01-01T00:00:00Z" });
         var singleMissed = (await Call("due_notifications", new { now = "2026-01-01T02:00:00Z" })).GetProperty("toasts");
         Equal(1, singleMissed.GetArrayLength(), "one overdue reminder yields one summary");
         Equal("1 reminder was due while you were away", singleMissed[0].GetProperty("title").GetString(), "missed summary fallback uses singular wording");
+        await Call("ack_notification", singleMissed[0]);
         for (var index = 0; index < 6; index++)
             await Call("create_reminder", new { list_id = "list", title = $"Reminder {index}", due_date = index < 4 ? "2026-01-01T00:00:00Z" : "2026-01-02T00:00:00Z" });
         var summaries = (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z", max_individual = 1 })).GetProperty("toasts");
@@ -156,7 +168,13 @@ try
         Equal(3, summaries[0].GetProperty("names").GetArrayLength(), "missed summary includes only the first three names");
         Equal("due", summaries[1].GetProperty("summary_kind").GetString(), "current summary kind");
         Equal(2, summaries[1].GetProperty("count").GetInt32(), "current summary count");
+        await Call("ack_notification", summaries[0]);
+        Equal(2, (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "only retry undelivered reminders");
+        await Call("ack_notification", summaries[1]);
         Equal(0, (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "summaries also deduplicate notifications");
+        await Call("update_reminder", new { id = individual[0].GetProperty("reminder_id").GetString(), due_date = "2026-01-02T00:15:00Z" });
+        await Call("ack_notification", individual[0]);
+        Equal(1, (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "late acknowledgement cannot suppress a rescheduled reminder");
     }
 }
 finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); Directory.Delete(root, true); }

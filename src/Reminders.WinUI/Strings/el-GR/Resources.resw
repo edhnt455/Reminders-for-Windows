@@ -2131,6 +2131,7 @@
   <data name="DesktopWidgetBusy" xml:space="preserve"><value>Το γραφικό στοιχείο είναι απασχολημένο ή μη διαθέσιμο. Δοκιμάστε ξανά σύντομα.</value></data>
   <data name="DesktopUnsavedReminder" xml:space="preserve"><value>Αποθηκεύστε ή απορρίψτε πρώτα τις αλλαγές σε αυτή την υπόμνηση στο κύριο παράθυρο.</value></data>
   <data name="DesktopMarkComplete" xml:space="preserve"><value>Επισήμανση υπενθύμισης ως ολοκληρωμένης</value></data>
-  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Προσθέστε γρήγορα υπενθυμίσεις από το πεδίο στο επάνω μέρος του γραφικού στοιχείου.</value></data>
+  <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Η εφαρμογή προσπαθεί ξανά να στείλει τις ειδοποιήσεις λήξης που δεν αποδέχτηκαν τα Windows.</value></data>
+  <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Με ίδια προθεσμία και προτεραιότητα, εμφανίζονται πρώτα οι νεότερες υπενθυμίσεις.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Διαχειριστείτε την εκκίνηση των Υπομνήσεων στις Ρυθμίσεις των Windows.</value></data>
 </root>
