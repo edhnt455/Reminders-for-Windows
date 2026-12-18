@@ -2147,7 +2147,7 @@
   <data name="NotifyUnknown" xml:space="preserve"><value>الحالة غير متاحة</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>نجح تسجيل الإشعارات</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>فشل التسجيل. قد يظل الإرسال ممكنًا.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>يعمل التطبيق كمسؤول. أعد تشغيله بشكل عادي.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>يعمل التطبيق كمسؤول.</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>يعمل التطبيق بصلاحيات عادية</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>آخر تذكير في هذه الجلسة</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>قبله Windows</value></data>

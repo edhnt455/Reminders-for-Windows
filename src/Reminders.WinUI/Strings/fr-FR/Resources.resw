@@ -2146,7 +2146,7 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="NotifyUnknown" xml:space="preserve"><value>État indisponible</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Inscription réussie</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Échec de l’inscription. L’envoi peut encore fonctionner.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Exécution en tant qu’administrateur. Relancez normalement.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Exécution en tant qu’administrateur</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Exécution avec des droits standard</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Dernier rappel de cette session</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Accepté par Windows</value></data>

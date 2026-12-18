@@ -2147,7 +2147,7 @@
   <data name="NotifyUnknown" xml:space="preserve"><value>स्थिति उपलब्ध नहीं है</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>सूचना पंजीकरण सफल रहा</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>पंजीकरण विफल रहा। फिर भी सूचना भेजना संभव हो सकता है।</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>व्यवस्थापक के रूप में चल रहा है। सामान्य रूप से फिर खोलें।</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>व्यवस्थापक के रूप में चल रहा है।</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>सामान्य अधिकारों के साथ चल रहा है</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>इस सत्र का अंतिम रिमाइंडर</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Windows ने स्वीकार किया</value></data>

@@ -2147,7 +2147,7 @@
   <data name="NotifyUnknown" xml:space="preserve"><value>حالت دستیاب نہیں</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>اطلاعات کی رجسٹریشن کامیاب رہی</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>رجسٹریشن ناکام رہی۔ اطلاع بھیجنا اب بھی ممکن ہو سکتا ہے۔</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>بطور منتظم چل رہا ہے۔ عام طریقے سے دوبارہ کھولیں۔</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>بطور منتظم چل رہا ہے۔</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>عام اجازتوں کے ساتھ چل رہا ہے</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>اس سیشن کی آخری یاد دہانی</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Windows نے قبول کیا</value></data>

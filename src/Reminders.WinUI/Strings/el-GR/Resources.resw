@@ -2147,7 +2147,7 @@
   <data name="NotifyUnknown" xml:space="preserve"><value>Μη διαθέσιμη κατάσταση</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Επιτυχής εγγραφή</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Αποτυχία εγγραφής. Η αποστολή ίσως λειτουργεί.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Εκτέλεση ως διαχειριστής. Κάντε κανονική επανεκκίνηση της εφαρμογής.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Εκτέλεση ως διαχειριστής.</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Εκτέλεση με τυπικά δικαιώματα</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Τελευταία υπενθύμιση αυτής της περιόδου</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Αποδοχή από τα Windows</value></data>

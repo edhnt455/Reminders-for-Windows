@@ -2147,7 +2147,7 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="NotifyUnknown" xml:space="preserve"><value>Status indisponível</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Registro concluído</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Falha no registro. O envio ainda pode funcionar.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Execução como administrador. Reinicie normalmente.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Execução como administrador</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Execução com privilégios padrão</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Último lembrete desta sessão</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Aceita pelo Windows</value></data>

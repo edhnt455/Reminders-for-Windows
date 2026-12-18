@@ -2147,7 +2147,7 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="NotifyUnknown" xml:space="preserve"><value>Stato non disponibile</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Registrazione riuscita</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Registrazione non riuscita. L’invio potrebbe funzionare.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Esecuzione come amministratore. Riavvia normalmente.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Esecuzione come amministratore</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Esecuzione con privilegi standard</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Ultimo promemoria della sessione</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Accettata da Windows</value></data>

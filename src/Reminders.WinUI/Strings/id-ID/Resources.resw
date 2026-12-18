@@ -2147,7 +2147,7 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="NotifyUnknown" xml:space="preserve"><value>Status tidak tersedia</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Pendaftaran berhasil</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Pendaftaran gagal. Pengiriman mungkin masih berfungsi.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Berjalan sebagai administrator. Mulai ulang seperti biasa.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Berjalan sebagai administrator</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Berjalan dengan hak akses standar</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Pengingat terakhir sesi ini</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Diterima Windows</value></data>

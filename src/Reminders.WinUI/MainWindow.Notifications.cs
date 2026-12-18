@@ -26,7 +26,8 @@ public sealed partial class MainWindow
                 AppNotificationSetting.DisabledForUser => "NotifyUserBlocked",
                 AppNotificationSetting.DisabledByGroupPolicy => "NotifyPolicyBlocked",
                 AppNotificationSetting.DisabledByManifest => "NotifyManifestBlocked",
-                _ => "NotifyUnsupported"
+                AppNotificationSetting.Unsupported => "NotifyUnsupported",
+                _ => "NotifyUnknown"
             };
             return (setting, L10n.Get(key));
         }
@@ -36,7 +37,13 @@ public sealed partial class MainWindow
     private bool TryShowNotification(string title, string body, bool test = false)
     {
         var permission = ReadPermission();
-        var delivery = NotificationDelivery.Send(permission.Setting == AppNotificationSetting.Enabled, () =>
+        var availability = permission.Setting switch
+        {
+            AppNotificationSetting.Enabled => NotificationAvailability.WindowsAndTray,
+            AppNotificationSetting.Unsupported => NotificationAvailability.TrayOnly,
+            _ => NotificationAvailability.Blocked
+        };
+        var delivery = NotificationDelivery.Send(availability, () =>
         {
             var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
             AppNotificationManager.Default.Show(notification);
@@ -49,7 +56,10 @@ public sealed partial class MainWindow
             NotificationRoute.Failed => L10n.Get("NotifyFailed"),
             _ => permission.Description
         };
-        var result = $"{DateTime.Now:G} · {status} {delivery.Details}".TrimEnd();
+        var details = availability == NotificationAvailability.TrayOnly
+            ? $"{permission.Description} {delivery.Details}".TrimEnd()
+            : delivery.Details;
+        var result = $"{DateTime.Now:G} · {status} {details}".TrimEnd();
         if (test) _lastTestResult = result;
         else _lastReminderResult = result;
 

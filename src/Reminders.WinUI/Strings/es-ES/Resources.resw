@@ -2146,7 +2146,7 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="NotifyUnknown" xml:space="preserve"><value>Estado no disponible</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Registro correcto</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Error de registro. El envío aún podría funcionar.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Ejecución como administrador. Reinicia normalmente.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Ejecución como administrador</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Ejecución con permisos estándar</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Último recordatorio de esta sesión</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Windows aceptó el envío</value></data>

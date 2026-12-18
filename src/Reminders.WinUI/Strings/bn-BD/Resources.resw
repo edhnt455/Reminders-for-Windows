@@ -2147,7 +2147,7 @@
   <data name="NotifyUnknown" xml:space="preserve"><value>অবস্থা জানা যায়নি</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>বিজ্ঞপ্তি নিবন্ধন সফল</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>নিবন্ধন ব্যর্থ। তবুও পাঠানো সম্ভব হতে পারে।</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>প্রশাসক হিসেবে চলছে। স্বাভাবিকভাবে আবার খুলুন।</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>প্রশাসক হিসেবে চলছে।</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>সাধারণ অনুমতিতে চলছে</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>এই সেশনের শেষ অনুস্মারক</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Windows গ্রহণ করেছে</value></data>

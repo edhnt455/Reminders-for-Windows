@@ -6,6 +6,7 @@ internal sealed class TrayIcon : IDisposable
 {
     private const uint Callback = 0x8001;
     private const uint LeftUp = 0x0202, RightUp = 0x0205;
+    private const int AcceptsNotifications = 5;
     private readonly nint _window;
     private readonly nint _icon;
     private readonly uint _taskbarCreated = RegisterWindowMessage("TaskbarCreated");
@@ -47,6 +48,7 @@ internal sealed class TrayIcon : IDisposable
 
     public bool TryNotify(string title, string body)
     {
+        if (SHQueryUserNotificationState(out var state) != 0 || state != AcceptsNotifications) return false;
         if (!EnsureVisible()) return false;
         static string Fit(string value, int limit) => value.Length <= limit ? value :
             value[..(char.IsHighSurrogate(value[limit - 1]) ? limit - 1 : limit)];
@@ -130,6 +132,7 @@ internal sealed class TrayIcon : IDisposable
     private delegate nint Subclass(nint window, uint message, nuint wParam, nint lParam, nuint id, nuint data);
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)] private static extern bool Shell_NotifyIcon(uint message, ref IconData data);
+    [DllImport("shell32.dll")] private static extern int SHQueryUserNotificationState(out int state);
     [DllImport("comctl32.dll")] private static extern bool SetWindowSubclass(nint hwnd, Subclass callback, nuint id, nuint data);
     [DllImport("comctl32.dll")] private static extern bool RemoveWindowSubclass(nint hwnd, Subclass callback, nuint id);
     [DllImport("comctl32.dll")] private static extern nint DefSubclassProc(nint hwnd, uint msg, nuint wp, nint lp);

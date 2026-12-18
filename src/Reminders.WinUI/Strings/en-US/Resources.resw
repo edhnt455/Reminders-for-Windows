@@ -2147,7 +2147,7 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="NotifyUnknown" xml:space="preserve"><value>Status unavailable</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Notification registration succeeded</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Registration failed. Delivery may still work.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Running as administrator. Restart normally and retry.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Running as administrator</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Running with standard privileges</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Last reminder this session</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Accepted by Windows</value></data>

@@ -2147,7 +2147,7 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="NotifyUnknown" xml:space="preserve"><value>Status nicht verfügbar</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>Registrierung erfolgreich</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Registrierung fehlgeschlagen. Versand eventuell möglich.</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>Als Administrator gestartet. Bitte normal neu starten.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Als Administrator gestartet.</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>Mit Standardrechten gestartet</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>Letzte Erinnerung dieser Sitzung</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Von Windows angenommen</value></data>

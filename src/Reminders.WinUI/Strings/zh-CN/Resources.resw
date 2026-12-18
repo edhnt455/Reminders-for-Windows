@@ -2147,7 +2147,7 @@
   <data name="NotifyUnknown" xml:space="preserve"><value>无法读取状态</value></data>
   <data name="NotifyRegistered" xml:space="preserve"><value>通知注册成功</value></data>
   <data name="NotifyRegistrationFailed" xml:space="preserve"><value>通知注册失败，仍可尝试发送</value></data>
-  <data name="NotifyElevated" xml:space="preserve"><value>正在以管理员身份运行，请普通启动后重试</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>正在以管理员身份运行</value></data>
   <data name="NotifyStandard" xml:space="preserve"><value>正在以普通权限运行</value></data>
   <data name="NotifyLast" xml:space="preserve"><value>本次启动后最近一次提醒</value></data>
   <data name="NotifyAccepted" xml:space="preserve"><value>Windows 已接收</value></data>
