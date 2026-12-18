@@ -1,7 +1,6 @@
 using Reminders.Core;
 using Microsoft.UI.Windowing;
 using Microsoft.Windows.AppNotifications;
-using Microsoft.Windows.AppNotifications.Builder;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -610,11 +609,13 @@ public sealed partial class MainWindow : Window
                 throw;
             }
             _notificationsRegistered = true;
+            _registrationError = null;
         }
         catch (Exception error)
         {
             // Activation registration can fail after Windows has created the notification identity.
             // Local delivery can still succeed, so check the result of Show independently.
+            _registrationError = error.HResult;
             AppLog.Error("Notification registration failed; local delivery will still be attempted", error);
         }
     }
@@ -652,17 +653,6 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception error) { AppLog.Error("Could not check due notifications", error); }
         finally { _checkingNotifications = false; }
-    }
-
-    private static bool TryShowNotification(string title, string body)
-    {
-        var manager = AppNotificationManager.Default;
-        if (manager.Setting != AppNotificationSetting.Enabled) return false;
-        var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
-        manager.Show(notification);
-        if (notification.Id != 0) return true;
-        AppLog.Info("Windows did not assign a notification ID; retrying on next check");
-        return false;
     }
 
     private void CheckDemoNotifications()

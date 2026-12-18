@@ -2134,4 +2134,24 @@
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>ডেমো মোডে রিমাইন্ডারের সময় নির্ধারণ করে এখন বিজ্ঞপ্তি পরীক্ষা করতে পারেন।</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>নির্ধারিত সময় ও অগ্রাধিকার একই হলে নতুন রিমাইন্ডার আগে দেখানো হয়।</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Windows সেটিংস থেকে রিমাইন্ডারের স্বয়ংক্রিয় চালু হওয়া নিয়ন্ত্রণ করুন।</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>বিজ্ঞপ্তি পরীক্ষা</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>পরীক্ষামূলক বিজ্ঞপ্তি পাঠান</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>পরীক্ষামূলক বিজ্ঞপ্তি</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>এই বার্তাটি দেখতে পেলে এই পিসি অনুস্মারক দেখাতে পারে।</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows বিজ্ঞপ্তির অনুমতি দিয়েছে</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Windows-এ এই অ্যাপের বিজ্ঞপ্তি বন্ধ</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Windows-এ এই ব্যবহারকারীর বিজ্ঞপ্তি বন্ধ</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>গ্রুপ নীতি বিজ্ঞপ্তি আটকে দিয়েছে। প্রশাসকের সঙ্গে যোগাযোগ করুন।</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>প্যাকেজ ম্যানিফেস্ট বিজ্ঞপ্তি আটকে দিয়েছে</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>অ্যাপের বিজ্ঞপ্তি সমর্থিত নয়</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>অবস্থা জানা যায়নি</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>বিজ্ঞপ্তি নিবন্ধন সফল</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>নিবন্ধন ব্যর্থ। তবুও পাঠানো সম্ভব হতে পারে।</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>প্রশাসক হিসেবে চলছে। স্বাভাবিকভাবে আবার খুলুন।</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>সাধারণ অনুমতিতে চলছে</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>এই সেশনের শেষ অনুস্মারক</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Windows গ্রহণ করেছে</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>সিস্টেম ট্রের মাধ্যমে পাঠানো হয়েছে। আগের ফলাফল</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>পাঠানো যায়নি</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>সেটিংসের সাধারণ বিভাগে অনুমতি যাচাই করুন এবং পরীক্ষামূলক বিজ্ঞপ্তি পাঠান।</value></data>
 </root>

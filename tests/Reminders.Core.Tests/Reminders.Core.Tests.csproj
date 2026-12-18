@@ -7,6 +7,7 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="..\..\src\Reminders.Core\Reminders.Core.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\NotificationDelivery.cs" Link="NotificationDelivery.cs" /></ItemGroup>
   <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\ReminderGrouping.cs" Link="ReminderGrouping.cs" /></ItemGroup>
   <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\ReminderHierarchy.cs" Link="ReminderHierarchy.cs" /></ItemGroup>
   <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\LatestRequest.cs" Link="LatestRequest.cs" /></ItemGroup>

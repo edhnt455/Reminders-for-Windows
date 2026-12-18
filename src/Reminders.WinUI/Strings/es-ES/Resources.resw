@@ -2133,4 +2133,24 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Programa un recordatorio en el modo de demostración para probar las notificaciones de vencimiento.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Si coinciden la fecha de vencimiento y la prioridad, los recordatorios más recientes aparecen primero.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestiona el inicio de Recordatorios en la configuración de Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Diagnóstico de notificaciones</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Enviar notificación de prueba</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Notificación de prueba</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>Si ves este mensaje, este equipo puede mostrar recordatorios.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows permite las notificaciones</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Windows ha desactivado las notificaciones de esta aplicación</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Windows ha desactivado las notificaciones de este usuario</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>La directiva de grupo bloquea las notificaciones. Consulta al administrador.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>El manifiesto del paquete bloquea las notificaciones</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>No se admiten notificaciones de aplicaciones</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>Estado no disponible</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Registro correcto</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Error de registro. El envío aún podría funcionar.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Ejecución como administrador. Reinicia normalmente.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Ejecución con permisos estándar</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Último recordatorio de esta sesión</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Windows aceptó el envío</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Enviado a la bandeja del sistema tras</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Error de envío</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Comprueba los permisos y envía una notificación de prueba en Configuración › General.</value></data>
 </root>

@@ -6,7 +6,7 @@
          xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
          xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
          IgnorableNamespaces="uap uap5 rescap desktop com">
-  <Identity Name="PaulSavvas.RemindersforWindows" Publisher="CN=3E985065-3B5B-4175-965A-08CB432B2EFB" Version="1.4.8.0" />
+  <Identity Name="PaulSavvas.RemindersforWindows" Publisher="CN=3E985065-3B5B-4175-965A-08CB432B2EFB" Version="1.4.9.0" />
   <Properties>
     <DisplayName>Reminders for Windows</DisplayName>
     <PublisherDisplayName>Paul Savvas</PublisherDisplayName>

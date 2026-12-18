@@ -136,6 +136,7 @@ public sealed partial class MainWindow
                 SettingsRow(L10n.Get("DefaultList"), null, defaultList),
                 SettingsRow(L10n.Get("DueDateNotifications"), null, notifications, 48),
                 SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 48)));
+            general.Children.Add(NotificationDiagnosticsCard());
             general.Children.Add(SettingsCard(L10n.Get("Layout"), SettingsRow(L10n.Get("DetailsPane"), null, paneSizing), customLayout));
 
             var syncPage = new StackPanel { Spacing = 12 };

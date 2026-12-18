@@ -2134,4 +2134,24 @@
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>يمكنك الآن تجربة إشعارات الاستحقاق بتحديد وقت لتذكير في الوضع التجريبي.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>عند تساوي موعد الاستحقاق والأولوية، تظهر التذكيرات الأحدث أولاً.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>تحكّم في تشغيل التذكيرات عند بدء التشغيل من إعدادات Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>تشخيص الإشعارات</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>إرسال إشعار تجريبي</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>إشعار تجريبي</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>إذا رأيت هذه الرسالة، فيمكن لهذا الكمبيوتر عرض التذكيرات.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>يسمح Windows بالإشعارات</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>أوقف Windows إشعارات هذا التطبيق</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>أوقف Windows إشعارات هذا المستخدم</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>تمنع سياسة المجموعة الإشعارات. تواصل مع المسؤول.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>يمنع بيان الحزمة الإشعارات</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>إشعارات التطبيقات غير مدعومة</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>الحالة غير متاحة</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>نجح تسجيل الإشعارات</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>فشل التسجيل. قد يظل الإرسال ممكنًا.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>يعمل التطبيق كمسؤول. أعد تشغيله بشكل عادي.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>يعمل التطبيق بصلاحيات عادية</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>آخر تذكير في هذه الجلسة</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>قبله Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>أُرسل عبر علبة النظام بعد</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>فشل الإرسال</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>تحقق من الأذونات وأرسل إشعارًا تجريبيًا من القسم العام في الإعدادات.</value></data>
 </root>

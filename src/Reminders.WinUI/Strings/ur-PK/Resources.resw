@@ -2134,4 +2134,24 @@
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>مقررہ وقت کی اطلاعات آزمانے کے لیے ڈیمو موڈ میں یاد دہانی کا وقت مقرر کریں۔</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>مقررہ تاریخ اور ترجیح یکساں ہوں تو نئی یاد دہانیاں پہلے دکھائی جاتی ہیں۔</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>یاددہانیوں کے خودکار آغاز کو Windows کی ترتیبات میں منظم کریں۔</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>اطلاعات کی تشخیص</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>آزمائشی اطلاع بھیجیں</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>آزمائشی اطلاع</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>اگر یہ پیغام نظر آ رہا ہے تو یہ کمپیوٹر یاد دہانیاں دکھا سکتا ہے۔</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows نے اطلاعات کی اجازت دی ہے</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Windows میں اس ایپ کی اطلاعات بند ہیں</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Windows میں اس صارف کی اطلاعات بند ہیں</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>گروپ پالیسی نے اطلاعات روک دی ہیں۔ منتظم سے رابطہ کریں۔</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>پیکیج مینی فیسٹ نے اطلاعات روک دی ہیں</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>ایپ کی اطلاعات معاونت یافتہ نہیں ہیں</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>حالت دستیاب نہیں</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>اطلاعات کی رجسٹریشن کامیاب رہی</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>رجسٹریشن ناکام رہی۔ اطلاع بھیجنا اب بھی ممکن ہو سکتا ہے۔</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>بطور منتظم چل رہا ہے۔ عام طریقے سے دوبارہ کھولیں۔</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>عام اجازتوں کے ساتھ چل رہا ہے</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>اس سیشن کی آخری یاد دہانی</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Windows نے قبول کیا</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>سسٹم ٹرے سے بھیجا گیا۔ پچھلا نتیجہ</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>بھیجنے میں ناکامی</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>ترتیبات کے عمومی حصے میں اجازتیں دیکھیں اور آزمائشی اطلاع بھیجیں۔</value></data>
 </root>

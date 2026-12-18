@@ -2134,4 +2134,24 @@
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Δοκιμάστε τις ειδοποιήσεις προγραμματίζοντας μια υπενθύμιση στη λειτουργία επίδειξης.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Με ίδια προθεσμία και προτεραιότητα, εμφανίζονται πρώτα οι νεότερες υπενθυμίσεις.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Διαχειριστείτε την εκκίνηση των Υπομνήσεων στις Ρυθμίσεις των Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Διαγνωστικά ειδοποιήσεων</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Αποστολή δοκιμαστικής ειδοποίησης</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Δοκιμαστική ειδοποίηση</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>Αν βλέπετε αυτό το μήνυμα, ο υπολογιστής μπορεί να εμφανίζει υπενθυμίσεις.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Τα Windows επιτρέπουν τις ειδοποιήσεις</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Οι ειδοποιήσεις της εφαρμογής είναι ανενεργές στα Windows</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Οι ειδοποιήσεις του χρήστη είναι ανενεργές στα Windows</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>Η πολιτική ομάδας αποκλείει τις ειδοποιήσεις. Επικοινωνήστε με τον διαχειριστή.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>Η διακήρυξη πακέτου αποκλείει τις ειδοποιήσεις</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>Δεν υποστηρίζονται ειδοποιήσεις εφαρμογών</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>Μη διαθέσιμη κατάσταση</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Επιτυχής εγγραφή</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Αποτυχία εγγραφής. Η αποστολή ίσως λειτουργεί.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Εκτέλεση ως διαχειριστής. Κάντε κανονική επανεκκίνηση της εφαρμογής.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Εκτέλεση με τυπικά δικαιώματα</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Τελευταία υπενθύμιση αυτής της περιόδου</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Αποδοχή από τα Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Αποστολή μέσω της περιοχής ειδοποιήσεων μετά από</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Αποτυχία αποστολής</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Ελέγξτε τα δικαιώματα και στείλτε δοκιμαστική ειδοποίηση στις Ρυθμίσεις › Γενικά.</value></data>
 </root>

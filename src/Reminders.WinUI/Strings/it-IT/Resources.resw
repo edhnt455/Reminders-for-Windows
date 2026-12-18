@@ -2134,4 +2134,24 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Pianifica un promemoria in modalità demo per provare le notifiche di scadenza.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>A parità di scadenza e priorità, i promemoria più recenti vengono mostrati per primi.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gestisci l’avvio di Promemoria nelle impostazioni di Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Diagnostica notifiche</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Invia notifica di prova</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Notifica di prova</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>Se vedi questo messaggio, il PC può mostrare promemoria.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows consente le notifiche</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Notifiche di Windows disattivate per questa app</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Notifiche di Windows disattivate per questo utente</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>I criteri di gruppo bloccano le notifiche. Contatta l’amministratore.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>Il manifesto del pacchetto blocca le notifiche</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>Notifiche delle app non supportate</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>Stato non disponibile</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Registrazione riuscita</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Registrazione non riuscita. L’invio potrebbe funzionare.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Esecuzione come amministratore. Riavvia normalmente.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Esecuzione con privilegi standard</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Ultimo promemoria della sessione</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Accettata da Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Inviata all’area di notifica dopo</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Invio non riuscito</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Verifica i permessi e invia una notifica di prova in Impostazioni › Generale.</value></data>
 </root>

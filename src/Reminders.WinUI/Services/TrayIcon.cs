@@ -45,6 +45,19 @@ internal sealed class TrayIcon : IDisposable
         Message = Callback, Icon = _icon != 0 ? _icon : LoadIcon(0, 32512), Tip = L10n.Get("AppTitle")
     };
 
+    public bool TryNotify(string title, string body)
+    {
+        if (!EnsureVisible()) return false;
+        static string Fit(string value, int limit) => value.Length <= limit ? value :
+            value[..(char.IsHighSurrogate(value[limit - 1]) ? limit - 1 : limit)];
+        var data = CreateData();
+        data.Flags = 0x10; // NIF_INFO
+        data.InfoTitle = Fit(title, 63);
+        data.Info = Fit(string.IsNullOrWhiteSpace(body) ? title : body, 255);
+        data.InfoFlags = 0x01 | 0x80; // NIIF_INFO | NIIF_RESPECT_QUIET_TIME
+        return Shell_NotifyIcon(1, ref data);
+    }
+
     private nint HandleMessage(nint window, uint message, nuint wParam, nint lParam, nuint id, nuint data)
     {
         try
@@ -52,7 +65,7 @@ internal sealed class TrayIcon : IDisposable
             if (message == _taskbarCreated) EnsureVisible();
             if (message == Callback)
             {
-                if (lParam == LeftUp) _open();
+                if (lParam == LeftUp || lParam == 0x405 /* NIN_BALLOONUSERCLICK */) _open();
                 if (lParam == RightUp) ShowMenu();
                 return 0;
             }

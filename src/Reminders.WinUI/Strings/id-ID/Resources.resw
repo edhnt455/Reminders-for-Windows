@@ -2134,4 +2134,24 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Jadwalkan pengingat dalam mode demo untuk mencoba notifikasi jatuh tempo.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Jika tanggal jatuh tempo dan prioritas sama, pengingat yang lebih baru muncul lebih dulu.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Kelola pengaktifan Pengingat di Pengaturan Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Diagnostik notifikasi</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Kirim notifikasi uji</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Notifikasi uji</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>Jika pesan ini terlihat, PC ini dapat menampilkan pengingat.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows mengizinkan notifikasi</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Windows menonaktifkan notifikasi aplikasi ini</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Windows menonaktifkan notifikasi pengguna ini</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>Kebijakan Grup memblokir notifikasi. Hubungi administrator.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>Manifes paket memblokir notifikasi</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>Notifikasi aplikasi tidak didukung</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>Status tidak tersedia</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Pendaftaran berhasil</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Pendaftaran gagal. Pengiriman mungkin masih berfungsi.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Berjalan sebagai administrator. Mulai ulang seperti biasa.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Berjalan dengan hak akses standar</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Pengingat terakhir sesi ini</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Diterima Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Dikirim melalui baki sistem setelah</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Pengiriman gagal</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Periksa izin dan kirim notifikasi uji di Pengaturan › Umum.</value></data>
 </root>

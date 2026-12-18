@@ -2133,4 +2133,24 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Planifiez un rappel en mode démo pour tester les notifications d’échéance.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>À échéance et priorité égales, les rappels les plus récents apparaissent en premier.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gérez le démarrage de Rappels dans les paramètres de Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Diagnostic des notifications</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Envoyer une notification de test</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Notification de test</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>Si vous voyez ce message, ce PC peut afficher des rappels.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows autorise les notifications</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Windows a désactivé les notifications de cette application</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Windows a désactivé les notifications de cet utilisateur</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>La stratégie de groupe bloque les notifications. Contactez votre administrateur.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>Le manifeste du package bloque les notifications</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>Notifications non prises en charge</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>État indisponible</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Inscription réussie</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Échec de l’inscription. L’envoi peut encore fonctionner.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Exécution en tant qu’administrateur. Relancez normalement.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Exécution avec des droits standard</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Dernier rappel de cette session</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Accepté par Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Transmis à la zone de notification après</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Échec de l’envoi</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Vérifiez les autorisations et envoyez une notification de test dans Paramètres › Général.</value></data>
 </root>

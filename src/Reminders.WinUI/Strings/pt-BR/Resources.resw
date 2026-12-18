@@ -2134,4 +2134,24 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Agende um lembrete no modo de demonstração para testar as notificações de vencimento.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>Quando o vencimento e a prioridade coincidem, os lembretes mais recentes aparecem primeiro.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Gerencie a inicialização do Lembretes nas configurações do Windows.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Diagnóstico de notificações</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Enviar notificação de teste</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Notificação de teste</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>Se você vir esta mensagem, este computador pode exibir lembretes.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>O Windows permite notificações</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Notificações do Windows desativadas para este aplicativo</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Notificações do Windows desativadas para este usuário</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>A Política de Grupo bloqueia notificações. Contate o administrador.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>O manifesto do pacote bloqueia notificações</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>Notificações de aplicativos não disponíveis</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>Status indisponível</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Registro concluído</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Falha no registro. O envio ainda pode funcionar.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Execução como administrador. Reinicie normalmente.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Execução com privilégios padrão</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Último lembrete desta sessão</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Aceita pelo Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Enviada à bandeja do sistema após</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Falha no envio</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Confira as permissões e envie uma notificação de teste em Configurações › Geral.</value></data>
 </root>

@@ -2134,4 +2134,24 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="WhatsNewDueDateNotifications" xml:space="preserve"><value>Schedule a reminder in demo mode to try due-date notifications.</value></data>
   <data name="WhatsNewDesktopWidget" xml:space="preserve"><value>When due dates and priorities match, newer reminders appear first.</value></data>
   <data name="DesktopStartupUnavailable" xml:space="preserve"><value>Manage startup for Reminders in Windows Settings.</value></data>
+  <data name="NotifyDiagnostics" xml:space="preserve"><value>Notification diagnostics</value></data>
+  <data name="NotifyTest" xml:space="preserve"><value>Send test notification</value></data>
+  <data name="NotifyTestTitle" xml:space="preserve"><value>Test notification</value></data>
+  <data name="NotifyTestBody" xml:space="preserve"><value>If you see this message, this PC can display reminders.</value></data>
+  <data name="NotifyAllowed" xml:space="preserve"><value>Windows allows notifications</value></data>
+  <data name="NotifyAppBlocked" xml:space="preserve"><value>Windows notifications are off for this app</value></data>
+  <data name="NotifyUserBlocked" xml:space="preserve"><value>Windows notifications are off for this user</value></data>
+  <data name="NotifyPolicyBlocked" xml:space="preserve"><value>Group Policy blocks notifications. Contact your administrator.</value></data>
+  <data name="NotifyManifestBlocked" xml:space="preserve"><value>The package manifest blocks notifications</value></data>
+  <data name="NotifyUnsupported" xml:space="preserve"><value>App notifications are unsupported here</value></data>
+  <data name="NotifyUnknown" xml:space="preserve"><value>Status unavailable</value></data>
+  <data name="NotifyRegistered" xml:space="preserve"><value>Notification registration succeeded</value></data>
+  <data name="NotifyRegistrationFailed" xml:space="preserve"><value>Registration failed. Delivery may still work.</value></data>
+  <data name="NotifyElevated" xml:space="preserve"><value>Running as administrator. Restart normally and retry.</value></data>
+  <data name="NotifyStandard" xml:space="preserve"><value>Running with standard privileges</value></data>
+  <data name="NotifyLast" xml:space="preserve"><value>Last reminder this session</value></data>
+  <data name="NotifyAccepted" xml:space="preserve"><value>Accepted by Windows</value></data>
+  <data name="NotifyTrayAccepted" xml:space="preserve"><value>Submitted via system tray after</value></data>
+  <data name="NotifyFailed" xml:space="preserve"><value>Delivery failed</value></data>
+  <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Check permissions and send a test notification in Settings under General.</value></data>
 </root>

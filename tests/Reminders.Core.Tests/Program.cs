@@ -5,8 +5,21 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Reminders.Core;
+using Reminders.Windows.Services;
 
 var passed = 0;
+{
+    var attempts = 0;
+    var blocked = NotificationDelivery.Send(false, () => { attempts++; return 1; }, () => { attempts++; return true; });
+    Check(!blocked.Accepted && attempts == 0, "No delivery route without Windows permission");
+    var normal = NotificationDelivery.Send(true, () => 42, () => { attempts++; return true; });
+    Check(normal.Accepted && normal.Route == NotificationRoute.Windows && attempts == 0, "Successful notifications skip tray fallback");
+    Check(NotificationDelivery.Send(true, () => 0, () => true).Route == NotificationRoute.Tray, "Missing notification ID tries the tray");
+    var fallback = NotificationDelivery.Send(true, () => throw new InvalidOperationException(), () => true);
+    Check(fallback.Accepted && fallback.Route == NotificationRoute.Tray, "Windows failure allows tray delivery");
+    Check(!NotificationDelivery.Send(true, () => 0, () => false).Accepted, "Failed fallback leaves notification pending");
+    Check(!NotificationDelivery.Send(true, () => 0, () => throw new InvalidOperationException()).Accepted, "Tray exceptions leave notification pending");
+}
 void Check(bool condition, string name) { if (!condition) throw new Exception(name); passed++; }
 void Equal<T>(T expected, T actual, string name) => Check(Equals(expected, actual), $"{name}: expected {expected}, got {actual}");
 async Task Error(Func<Task> action, string code, string name) { try { await action(); throw new Exception(name + ": expected error"); } catch (CoreException e) { Equal(code, e.Code, name); } }
