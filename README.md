@@ -154,6 +154,20 @@ installers, portable ZIPs, and Store submission packages for both architectures.
 that draft as a stable GitHub release; drafts and prereleases are ignored by
 the updater. Committing code alone does not distribute an update.
 
+## iCloud Notes (experimental)
+
+Open **iCloud Notes** in the sidebar with your existing iCloud account. Opening this view downloads the private Notes folder list and note text to the local cache. The view refreshes on opening, on request and at the configured sync interval while idle. Searches stay on this PC.
+
+Select a folder and use **+** to create a note. **All notes** creates in the default folder. The first line becomes the title. **Save** writes directly to iCloud. If the cloud version changes during editing, you can save a separate copy. An unsaved draft lives only in the open editor. Deleting a note moves it to **Recently Deleted** in Apple Notes.
+
+Use **Aa** to toggle title formatting on the first line. Select text and use **Ctrl+B**, **Ctrl+I** or **Ctrl+U** for bold, italic or underline. **Ctrl+S** saves changes while online. Paste inserts plain text. The cache stores the current inline document with its formatting and version in addition to searchable text. Older cached notes remain readable offline and load their formatting when reopened online. Clearing the app cache or switching accounts or iCloud regions removes these local documents.
+
+Use the list menu to switch selected paragraphs to bullets, dashes, numbering or a checklist, adjust indentation or toggle completion. Choose the same type again to return to plain paragraphs. **Enter** continues a list and **Enter** on an empty item exits it. Click a checkbox to mark an item complete. **Ctrl+Z** and **Ctrl+Y** undo and redo text and formatting changes together.
+
+Select text on one line and press **Ctrl+K** to add a web link. With no selection, the address becomes the link text. Place the caret in a link and press **Ctrl+K** to edit, open or remove it. Only HTTP and HTTPS links are supported. Opening a link sends its address to the default browser.
+
+This experimental feature uses undocumented interfaces. Try it with a disposable note first and verify the result on another device. Notes with unsupported formatting, attachments, locks or large external bodies may show a read-only text preview, a snippet or no content. Shared databases and local-only Apple notes are outside this view.
+
 ## What works
 
 Choose the display language under **Settings → General → Appearance → App language**, save changes, and reopen the app. You can also follow your preferred Windows languages, with English as the fallback.
@@ -164,6 +178,7 @@ The Windows `.exe` setup asks which app language to install. A single-language i
 
 | Feature | Support |
 |---|---|
+| iCloud Notes (experimental) | Browse private folders, search locally, edit text and basic formatting, edit lists and checklists, manage web links and move supported notes to Recently Deleted |
 | Lists and reminders | Read lists; read and write reminders |
 | Subtasks | Nested display, expand/collapse and creation from task details ([behavior and validation](docs/subtasks.md)) |
 | Titles, notes, due dates, priorities, completion and flags | Read and write |
@@ -172,7 +187,7 @@ The Windows `.exe` setup asks which app language to install. A single-language i
 | Tags | View and filter existing iCloud tags; manage tags in Apple Reminders ([research](docs/tag-sync-research.md)) |
 | Repeated reminders | Create daily/weekly/monthly/yearly schedules; preserve supported repeats when completing |
 | Sidebar list order | Saved on this PC across refreshes and restarts |
-| Offline use | Cached reads; edits queue for upload |
+| Offline use | Read cached reminders and notes. Reminder edits queue for upload. Saving notes requires a connection. |
 | Automatic sync | Launch/return, after edits, and every minute by default; incremental list/tag/rule updates |
 | Authentication | Apple-hosted device verification or native SMS, terms acceptance, saved trust tokens and cookies |
 | Conflicts | Preserve local/remote versions; discard selected unsynced changes in Settings without clearing the cache |

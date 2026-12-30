@@ -94,6 +94,8 @@ internal sealed partial class ICloudClient : IDisposable
     public void Invalidate() { Connected = false; PendingTwoFactor = false; }
     public void SignOut() { RegionSecrets.Delete(Account); Invalidate(); auth.Dispose(); auth = new AppleAuth(null, handlerFactory, Region); auth.Diagnostic += message => Diagnostic?.Invoke(message); }
     private CloudKit Cloud => Connected && !PendingTwoFactor ? new(auth) : throw new CoreException("AUTH_REQUIRED", "Not signed in to iCloud").WithPresentation("ErrorNotSignedInToICloud");
+    internal Task<JsonNode> Notes(Cache cache, string method, JsonObject parameters, CancellationToken token) =>
+        new NotesSync(Cloud, cache).Run(method, parameters, token);
     public Task<string?> Cursor(CancellationToken token) => Cloud.Cursor(token);
     public Task<(JsonArray Records, string? Cursor)> Changes(string? cursor, CancellationToken token) => Cloud.Changes(cursor, ["Reminder", "List", "Hashtag", "RecurrenceRule"], token);
     public async Task<JsonArray> Lists(CancellationToken token)

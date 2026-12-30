@@ -65,6 +65,7 @@ public sealed partial class MainWindow : Window
     private bool _checkingNotifications;
     private DateTimeOffset _nextRegistrationAttempt;
     private bool _panePinnedOpen;
+    private bool _compactNavigation;
     private bool _hoverExpanded;
     private bool? _temporaryPaneTarget;
     private bool _initializingPane = true;
@@ -80,6 +81,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         InitializeICloudRegionChoices();
+        WindowsNotes.Content = AppleNotesLabel.Text = L10n.Get("NotesTitle");
         AutomationProperties.SetName(WindowsSyncItem, L10n.Get("SyncNow"));
         UpdateSidebarSync();
         AutomationProperties.SetName(SignInBack, L10n.Get("Back"));
@@ -356,6 +358,7 @@ public sealed partial class MainWindow : Window
 
     private async Task RefreshAllAsync()
     {
+        WindowsNotes.Visibility = AppleNotes.Visibility = _demo || _sync.IsLocalDemo ? Visibility.Collapsed : Visibility.Visible;
         await LoadNavigationAsync();
         await LoadRemindersAsync();
         await RefreshStatusAsync();
@@ -908,7 +911,7 @@ public sealed partial class MainWindow : Window
         if (_restoringNavigation) return;
         if (args.IsSettingsSelected) { RestoreNavigationSelection(); return; }
         if (args.SelectedItemContainer?.Tag?.ToString() is not string tag) return;
-        if (tag is "sync" or "conflicts") { RestoreNavigationSelection(); return; }
+        if (tag is "sync" or "conflicts" or "notes") { RestoreNavigationSelection(); return; }
         var split = tag.Split(':', 2); if (split.Length != 2) return;
         var target = new NavEntry(args.SelectedItemContainer.Content?.ToString() ?? L10n.Get("Reminders"), "", split[0] switch { "list" => NavKind.List, "tag" => NavKind.Tag, _ => NavKind.Smart }, split[1]);
         await SelectViewAsync(target);
@@ -921,7 +924,12 @@ public sealed partial class MainWindow : Window
             RestoreNavigationSelection();
             return;
         }
-        if (target.Kind == _view.Kind && target.Key == _view.Key) return;
+        if (IsAppleStyle) DismissCompactSidebar();
+        if (target.Kind == _view.Kind && target.Key == _view.Key)
+        {
+            if (IsAppleStyle) RestoreAppleSelection();
+            return;
+        }
         if (_detailDirty)
         {
             RestoreNavigationSelection();
@@ -950,7 +958,7 @@ public sealed partial class MainWindow : Window
         if (_initializingPane) return;
         // A delayed light-dismiss from the compact view can arrive after the
         // pin action. It must not undo the user's explicit choice.
-        if (_panePinnedOpen) { args.Cancel = true; return; }
+        if (_panePinnedOpen && !_compactNavigation) { args.Cancel = true; return; }
         if (_temporaryPaneTarget is false) { _temporaryPaneTarget = null; _hoverExpanded = false; return; }
         _hoverExpanded = false;
     }
@@ -968,9 +976,10 @@ public sealed partial class MainWindow : Window
         _initializingPane = true;
         try
         {
-            Navigation.PaneDisplayMode = pinned ? NavigationViewPaneDisplayMode.Left : NavigationViewPaneDisplayMode.LeftCompact;
+            var inline = pinned && !_compactNavigation;
+            Navigation.PaneDisplayMode = inline ? NavigationViewPaneDisplayMode.Left : NavigationViewPaneDisplayMode.LeftCompact;
             Navigation.IsPaneToggleButtonVisible = !IsAppleStyle;
-            Navigation.IsPaneOpen = pinned;
+            Navigation.IsPaneOpen = inline;
         }
         finally { _initializingPane = wasInitializing; }
         if (persist && !_demo) UiPreferences.SaveNavigationPaneOpen(pinned, localDemo: _sync.IsLocalDemo);
@@ -986,7 +995,11 @@ public sealed partial class MainWindow : Window
         {
             if (source is Microsoft.UI.Xaml.Controls.Primitives.ButtonBase { Name: "TogglePaneButton" } toggle)
             {
-                toggle.Click += (_, _) => SetPanePinned(!_panePinnedOpen);
+                toggle.Click += (_, _) =>
+                {
+                    // In compact mode the native button toggles a temporary overlay.
+                    if (!_compactNavigation) SetPanePinned(!_panePinnedOpen);
+                };
                 Navigation.Loaded -= Navigation_Loaded;
                 return;
             }
@@ -1179,7 +1192,7 @@ public sealed partial class MainWindow : Window
     }
     private async void Add_Click(object sender, RoutedEventArgs e) => await ShowNewReminderAsync();
     private async void NewAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; await ShowNewReminderAsync(); }
-    private void SearchAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; if (AuthGate.Visibility == Visibility.Collapsed && SetupGuide.Visibility == Visibility.Collapsed && WelcomeScreen.Visibility == Visibility.Collapsed && !AppTourActive) RevealSearch(); }
+    private void SearchAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; if (!_dialogOpen && AuthGate.Visibility == Visibility.Collapsed && SetupGuide.Visibility == Visibility.Collapsed && WelcomeScreen.Visibility == Visibility.Collapsed && !AppTourActive) RevealSearch(); }
     private async void SettingsAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; await ShowSettingsAsync(); }
     private async Task ResolveConflictsAsync()
     {

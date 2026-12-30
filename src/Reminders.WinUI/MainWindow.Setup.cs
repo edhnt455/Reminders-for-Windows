@@ -141,7 +141,7 @@ public sealed partial class MainWindow
     private void Root_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         UpdateEntryLayout();
-        UpdateAppleSidebarLayout();
+        UpdateSidebarLayout();
     }
 
     private void UpdateEntryLayout()

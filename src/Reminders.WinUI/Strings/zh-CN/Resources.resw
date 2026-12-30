@@ -85,7 +85,7 @@
     <value>管理用于提醒的 Apple 帐户。</value>
   </data>
   <data name="AppleClearDue.Content" xml:space="preserve">
-    <value>明确的截止日期</value>
+    <value>清除截止日期</value>
   </data>
   <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>将提醒事项标为已完成</value>
@@ -984,7 +984,7 @@
     <value>常规</value>
   </data>
   <data name="GeneralSettingsDescription" xml:space="preserve">
-    <value>外观和提醒默认。</value>
+    <value>外观和提醒默认设置</value>
   </data>
   <data name="Gray" xml:space="preserve">
     <value>灰色的</value>
@@ -1122,10 +1122,10 @@
     <value>将提醒事项标为已完成</value>
   </data>
   <data name="MatchingReminderCountMany" xml:space="preserve">
-    <value>{0:N0} 匹配提醒</value>
+    <value>匹配到 {0:N0} 条提醒</value>
   </data>
   <data name="MatchingReminderCountOne" xml:space="preserve">
-    <value>{0} 匹配提醒</value>
+    <value>匹配到 {0} 条提醒</value>
   </data>
   <data name="MatchWindows" xml:space="preserve">
     <value>跟随 Windows</value>
@@ -1194,10 +1194,10 @@
     <value>没有匹配的提醒</value>
   </data>
   <data name="NoPriority" xml:space="preserve">
-    <value>无优先权</value>
+    <value>无优先级</value>
   </data>
   <data name="None" xml:space="preserve">
-    <value>没有任何</value>
+    <value>无</value>
   </data>
   <data name="NoRemindersHere" xml:space="preserve">
     <value>此处没有提醒事项</value>
@@ -1321,10 +1321,10 @@
     <value>提醒事项</value>
   </data>
   <data name="ReminderCountMany" xml:space="preserve">
-    <value>{0:N0} 提醒</value>
+    <value>{0:N0} 条提醒</value>
   </data>
   <data name="ReminderCountOne" xml:space="preserve">
-    <value>{0} 提醒</value>
+    <value>{0} 条提醒</value>
   </data>
   <data name="ReminderListEmptyDescription" xml:space="preserve">
     <value>每当您需要时添加提醒。</value>
@@ -1690,7 +1690,7 @@
     <value>已准备好同步</value>
   </data>
   <data name="SidebarSampleData" xml:space="preserve">
-    <value>示例数据 · 无 iCloud 连接</value>
+    <value>示例数据 · 未连接 iCloud</value>
   </data>
   <data name="SignedIn" xml:space="preserve">
     <value>已登录</value>
@@ -2048,15 +2048,15 @@
     <value>你是最新的</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>欢迎使用提醒事项</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>您在 Windows 上的 iCloud 提醒。</value></data>
-  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>您的 iCloud 列表</value></data>
-  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>查看并更新 Apple 设备上的提醒。</value></data>
-  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>今天和即将到来的</value></data>
-  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>查看今天到期或接下来到期的内容。</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>在 Windows 上管理你的 iCloud 提醒事项。</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>同步 iCloud 列表</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>查看和编辑 Apple 设备上的提醒事项。</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>今天和即将到期</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>先看今天要做的事，再安排接下来的日程。</value></data>
   <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>离线访问</value></data>
-  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>离线使用下载的提醒。重新连接时更改同步。</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>断网时仍可编辑已下载的提醒，联网后自动同步。</value></data>
   <data name="WelcomeContinue.Content" xml:space="preserve"><value>开始使用</value></data>
-  <data name="WelcomeDemo.Content" xml:space="preserve"><value>尝试使用示例提醒</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>用示例数据体验</value></data>
   <data name="WelcomePrivacy.Content" xml:space="preserve"><value>隐私政策</value></data>
   <data name="ReplayAppTour" xml:space="preserve"><value>浏览应用程序</value></data>
   <data name="ReplayAppTourDescription" xml:space="preserve"><value>主要控件的快速指南。您可以跳过它或随时重播。</value></data>
@@ -2154,4 +2154,33 @@
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>已改用系统托盘提交，原通知返回</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>发送失败</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>在“设置”的“常规”中查看通知权限并发送测试通知。</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>iCloud 备忘录</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>全部备忘录</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>搜索标题或正文</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>新建备忘录</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>没有匹配的备忘录</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>第一行是标题，按回车继续写正文。</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>将首行设为标题</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>粗体 (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>斜体 (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>下划线 (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>只读预览。此备忘录受保护或包含暂不支持的内容。</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>当前仅显示缓存文本。联网后重新打开即可获取格式。</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>将这条备忘录移到 iCloud 的“最近删除”？</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>云端版本已更改。请刷新，或将当前编辑另存为副本。</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>另存副本</value></data>
+  <data name="NotesError" xml:space="preserve"><value>无法同步备忘录。请检查 iCloud 访问权限后重试。</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>列表和缩进</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>项目符号</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>破折号</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>编号</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>清单</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>增加缩进</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>减少缩进</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>切换完成状态</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>网页链接 (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>移除链接</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>打开链接</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>请在同一行内选择链接文字。</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>在侧栏打开备忘录，编辑富文本和列表、新建清单或添加网页链接。内容会缓存在本机。</value></data>
 </root>

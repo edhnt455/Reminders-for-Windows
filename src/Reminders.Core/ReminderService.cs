@@ -162,7 +162,7 @@ public sealed partial class ReminderService : IAsyncDisposable
         {
             case "ping": return J.Node(new { pong = true });
             case "auth_status":
-                var status = (JsonObject)Volatile.Read(ref authSnapshot).DeepClone(); status["signed_out"] = cache.Meta("signed_out") == "1"; status["has_cache"] = !status.Flag("signed_out") && cache.Lists.Count > 0; status["last_sync"] = cache.Meta("last_sync"); return status;
+                var status = (JsonObject)Volatile.Read(ref authSnapshot).DeepClone(); status["signed_out"] = cache.Meta("signed_out") == "1"; status["has_cache"] = !status.Flag("signed_out") && (cache.Lists.Count > 0 || cache.Meta("notes_cursor") is not null); status["last_sync"] = cache.Meta("last_sync"); return status;
             case "login":
                 if (IsLocalDemo) throw CoreException.Bad("Leave the local account before signing in again.").WithPresentation("ErrorLocalAccountStillActive");
                 var account = (p.Optional("apple_id", 320) ?? cache.Meta("apple_id") ?? "").Trim().ToLowerInvariant(); if (account.Length == 0) throw new CoreException("AUTH_REQUIRED", "No Apple ID provided").WithPresentation("ErrorNoAppleIDProvided");
@@ -200,7 +200,7 @@ public sealed partial class ReminderService : IAsyncDisposable
                 // across slow HTTP calls. Cancel them before waiting to sign out.
                 await CancelBackgroundWorkAsync();
                 await WithClient(() => { client.SignOut(); cache.SetMeta("signed_out", "1"); return Task.FromResult(true); }, token);
-                if (p.Flag("purge")) cache.SetMeta("sync_cursor", null); return J.Node(new { signed_out = true });
+                if (p.Flag("purge")) { cache.SetMeta("sync_cursor", null); cache.ClearNotes(); } return J.Node(new { signed_out = true });
             case "unsynced_reminders": return cache.UnsyncedReminders();
             case "discard_unsynced":
                 if (IsLocalDemo) throw CoreException.Bad("Local-account reminders have no iCloud copy to restore.").WithPresentation("ErrorLocalAccountCannotRestore");
@@ -232,6 +232,13 @@ public sealed partial class ReminderService : IAsyncDisposable
                     ResumeBackgroundWork();
                     if (!lifetime.IsCancellationRequested) await StartAsync(lifetime.Token);
                 }
+            case "notes": return cache.ReadNotes(p);
+            case "note": return cache.ReadNote(p);
+            case "fetch_note":
+            case "sync_notes":
+            case "save_note":
+            case "delete_note":
+                return await WithClient(() => client.Notes(cache, method, p, token), token);
             case "lists": return cache.Lists;
             case "reminders": return cache.Reminders(p);
             case "reminder": return cache.Reminder(cache.ResolveId(p.Required("id")));

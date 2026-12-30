@@ -46,6 +46,16 @@ internal static class AppleDocumentEditingChecks
     // not just decoding our own output back into the replacement string.
     private sealed record Node(string Identity, int Replica, ulong Clock, ulong Length, bool Deleted, int StyleReplica, ulong StyleClock);
     private sealed record Document(List<Node> Nodes, List<string> Replicas, List<ulong[]> Clocks);
+    internal static (string Id, string Stamp)[] LiveCharacters(string blob)
+    {
+        var doc = Inspect(blob);
+        var sorted = doc.Replicas.Order(StringComparer.Ordinal).ToArray();
+        return doc.Nodes.Where(n => !n.Deleted && n.Length != 0).SelectMany(n =>
+            Enumerable.Range(0, (int)n.Length).Select(i =>
+                (sorted[n.Replica - 1] + ":" + (n.Clock + (ulong)i),
+                 (n.StyleReplica == 0 ? "sentinel" : sorted[n.StyleReplica - 1]) + ":" + n.StyleClock))).ToArray();
+    }
+
     private static Document Inspect(string value)
     {
         var root = Fields(Expand(value)); var version = Fields(root.Single(f => f.Id == 2).Data);

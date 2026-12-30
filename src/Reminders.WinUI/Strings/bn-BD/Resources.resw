@@ -2154,4 +2154,33 @@
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>সিস্টেম ট্রের মাধ্যমে পাঠানো হয়েছে। আগের ফলাফল</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>পাঠানো যায়নি</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>সেটিংসের সাধারণ বিভাগে অনুমতি যাচাই করুন এবং পরীক্ষামূলক বিজ্ঞপ্তি পাঠান।</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>iCloud নোট</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>সব নোট</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>শিরোনাম ও লেখা খুঁজুন</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>নতুন নোট</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>কোনো নোট মেলেনি</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>প্রথম লাইনটি শিরোনাম। মূল লেখা শুরু করতে Enter চাপুন।</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>প্রথম লাইনকে শিরোনাম করুন</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>গাঢ় (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>তির্যক (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>নিচে দাগ (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>শুধু পড়া যাবে। নোটটি সুরক্ষিত বা এতে অসমর্থিত বিষয়বস্তু আছে।</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>শুধু ক্যাশ করা লেখা। বিন্যাস লোড করতে অনলাইনে আবার খুলুন।</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>এই নোটটি iCloud-এর সম্প্রতি মোছা হয়েছে ফোল্ডারে সরাবেন?</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>iCloud-এর সংস্করণ বদলেছে। রিফ্রেশ করুন বা একটি কপি সংরক্ষণ করুন।</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>কপি রাখুন</value></data>
+  <data name="NotesError" xml:space="preserve"><value>নোট সিঙ্ক করা যায়নি। iCloud অ্যাক্সেস পরীক্ষা করে আবার চেষ্টা করুন।</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>তালিকা ও ইন্ডেন্ট</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>বুলেট</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>ড্যাশ</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>নম্বর</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>চেকলিস্ট</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>ইন্ডেন্ট বাড়ান</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>ইন্ডেন্ট কমান</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>সম্পন্ন অবস্থা বদলান</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>ওয়েব লিংক (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>লিংক সরান</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>লিংক খুলুন</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>এক লাইনের মধ্যে লিংকের লেখা নির্বাচন করুন।</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>নোটে ফরম্যাট করা লেখা ও তালিকা সম্পাদনা করুন, চেকলিস্ট তৈরি করুন এবং ওয়েব লিংক যোগ করুন। বিষয়বস্তু এই পিসিতে ক্যাশ করা হয়।</value></data>
 </root>

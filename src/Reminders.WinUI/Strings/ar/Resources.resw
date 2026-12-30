@@ -2154,4 +2154,33 @@
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>أُرسل عبر علبة النظام بعد</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>فشل الإرسال</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>تحقق من الأذونات وأرسل إشعارًا تجريبيًا من القسم العام في الإعدادات.</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>ملاحظات iCloud</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>كل الملاحظات</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>البحث في العناوين والنصوص</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>ملاحظة جديدة</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>لا توجد ملاحظات مطابقة</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>السطر الأول هو العنوان. اضغط على Enter لبدء النص.</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>تنسيق السطر الأول كعنوان</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>غامق (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>مائل (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>تسطير (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>للقراءة فقط. الملاحظة محمية أو تتضمن محتوى غير مدعوم.</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>يتوفر النص المخزن مؤقتًا فقط. أعد فتح الملاحظة عند الاتصال لتحميل التنسيق.</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>نقل هذه الملاحظة إلى المحذوفة مؤخرًا في iCloud؟</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>تغيّر إصدار iCloud. حدّث القائمة أو احفظ نسخة من تعديلاتك.</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>حفظ نسخة</value></data>
+  <data name="NotesError" xml:space="preserve"><value>تعذرت مزامنة الملاحظات. تحقق من إمكانية الوصول إلى iCloud وحاول مجددًا.</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>القوائم والمسافة البادئة</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>نقاط</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>شرطات</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>ترقيم</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>قائمة تحقق</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>زيادة المسافة البادئة</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>تقليل المسافة البادئة</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>تبديل حالة الإكمال</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>رابط ويب (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>إزالة الرابط</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>فتح الرابط</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>حدد نص الرابط ضمن سطر واحد.</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>في الملاحظات يمكنك تحرير النص المنسق والقوائم وإنشاء قوائم تحقق وإضافة روابط ويب. يُخزّن المحتوى مؤقتًا على هذا الجهاز.</value></data>
 </root>

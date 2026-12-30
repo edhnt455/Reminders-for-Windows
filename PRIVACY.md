@@ -1,6 +1,6 @@
 # Privacy Policy for Reminders for Windows
 
-Effective date: October 5, 2026. Last updated: October 22, 2026.
+Effective date: October 5, 2026. Last updated: December 30, 2026.
 
 Paul Savvas maintains Reminders for Windows, an independent Windows app that works with Apple iCloud Reminders. This policy describes the app's handling of personal information. The app is not affiliated with Apple or Microsoft. For privacy questions, contact hello@paulsavvas.com.
 
@@ -9,6 +9,8 @@ Paul Savvas maintains Reminders for Windows, an independent Windows app that wor
 Account and sign-in information: the app accesses the Apple Account identifier you enter, your password during sign-in, verification codes, authentication cookies and session tokens, and account information returned by Apple. This can include masked trusted phone numbers and verification identifiers. The app also generates a client identifier used in requests to Apple. Authentication exchanges are sent directly to Apple over HTTPS, using Apple's password proof protocol. Saved passwords and sessions are stored in Windows Credential Manager to support later sign-ins.
 
 Reminder information: the app accesses and syncs your lists, reminders, titles, notes, tags, due dates, priorities, completion and deletion status, and associated identifiers and sync metadata. Reminder text may contain personal or sensitive information that you or someone sharing a list entered. A local cache also stores pending edits and versions needed to resolve sync conflicts.
+
+When you open iCloud Notes, the app uses your existing session to download private folders, note titles, available text and previews, record identifiers and sync metadata. It also caches the current readable inline document, which may include formatting, web addresses, checklist item identifiers and completion states, object references and editing metadata, with its iCloud version tag. These records share the unencrypted SQLite database used for reminders. They remain until replaced or removed by sync, clearing the app cache, or switching accounts or iCloud regions. Searches run on this PC. Saving sends note content, formatting, links and checklist changes to Apple. Opening a web link passes its address to the default browser. Deleting moves the note to Recently Deleted in iCloud. Unsaved note drafts stay in the open editor.
 
 Apple-device sign-in: an optional Microsoft Edge WebView2 window displays Apple's own iCloud sign-in page in an InPrivate profile. Apple handles password entry and device verification there. After verification, the app reads successful Apple account-login or validation exchanges and Apple cookies to save a verified session in Windows Credential Manager. It does not record browser passwords, verification codes, or sign-in page contents. The browser profile is separate from your normal browser.
 
@@ -34,7 +36,7 @@ If you contact the developer, the information you choose to send, such as your e
 
 ## Local storage and security
 
-For unpackaged installations, reminder data and the account identifier are normally stored in %LOCALAPPDATA%\RemindersSync\cache.db. Logs are in %LOCALAPPDATA%\RemindersSync\logs. Interface preferences and downloaded updates are under %LOCALAPPDATA%\RemindersForWindows. Windows may redirect these locations into package-specific storage for an MSIX installation.
+For unpackaged installations, reminder data, cached iCloud notes and the account identifier are normally stored in %LOCALAPPDATA%\RemindersSync\cache.db. Logs are in %LOCALAPPDATA%\RemindersSync\logs. Interface preferences and downloaded updates are under %LOCALAPPDATA%\RemindersForWindows. Windows may redirect these locations into package-specific storage for an MSIX installation.
 
 The reminder database is not encrypted by the app. Its protection depends on your Windows account, device security, and any disk encryption you enable. Passwords and session tokens are stored separately in Windows Credential Manager, not in the SQLite database. Network communication with Apple and GitHub uses HTTPS. No storage or transmission method can guarantee complete security.
 
@@ -46,7 +48,7 @@ You can view and edit your reminders in the app or through Apple's supported cli
 
 You can disable due-date notifications in Settings and adjust lock-screen notifications in Windows. Closing the app stops its running sync and update checks. An installation managed by Microsoft Store can still be updated by Windows independently.
 
-Settings → Account → Sign out removes the app's saved password, session cookies, and trust tokens while retaining cached reminders and queued edits. Settings → Sync & storage → Discard unsynced changes lets you select tasks with queued uploads or conflicts: new local-only tasks are removed locally, and existing tasks are restored from fresh iCloud copies. Settings → Sync & storage → Clear app cache removes the complete local reminder cache, including pending uploads and conflicts, while retaining saved sign-in and app preferences. These recovery actions require confirmation, do not delete records in iCloud, and do not erase logs, downloaded installers, or device backups.
+Settings → Account → Sign out removes the app's saved password, session cookies, and trust tokens while retaining cached reminders, cached notes and queued reminder edits. Settings → Sync & storage → Discard unsynced changes lets you select tasks with queued uploads or conflicts: new local-only tasks are removed locally, and existing tasks are restored from fresh iCloud copies. Settings → Sync & storage → Clear app cache removes cached notes and the complete local reminder cache, including pending uploads and conflicts, while retaining saved sign-in and app preferences. These recovery actions require confirmation, do not delete records in iCloud, and do not erase logs, downloaded installers, or device backups.
 
 To remove local app data, fully close the app first, and save or sync any edits you want to keep. Remove the app's RemindersSync and RemindersForWindows data folders, or the corresponding package-specific data. In Windows Credential Manager, remove only this app's generic credentials for your Apple Account: their names include .com.paulsavvas.reminders-sync.password or .com.paulsavvas.reminders-sync.session, including session chunk entries. Removing the cache discards unsynced edits and does not delete reminders already stored in iCloud. Contact the developer if you need help locating these files or entries.
 

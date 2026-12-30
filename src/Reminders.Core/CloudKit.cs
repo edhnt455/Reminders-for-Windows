@@ -46,12 +46,17 @@ internal sealed class CloudKit(AppleAuth auth)
         // restoration. They do not establish a rejected local edit.
         throw new CoreException("NETWORK", "iCloud rejected a reminder operation", code + ": " + error.Text("reason")).WithPresentation("ErrorReminderOperationRejected");
     }
-    private async Task<JsonNode> Post(string operation, JsonNode body, CancellationToken token)
+    internal async Task<JsonNode> Post(string operation, JsonNode body, CancellationToken token, bool notes = false)
     {
         static string? ServiceUrl(JsonNode? service) => service is JsonValue value && value.TryGetValue<string>(out var url) ? url : service.Text("url");
-        var services = auth.State["webservices"]; var raw = ServiceUrl(services?["ckdatabasews"]) ?? ServiceUrl(services?["reminders"]) ?? throw new CoreException("ERROR", "This iCloud session did not expose the Reminders service").WithPresentation("ErrorRemindersServiceUnavailable");
+        var services = auth.State["webservices"];
+        var raw = ServiceUrl(services?["ckdatabasews"]) ?? ServiceUrl(services?[notes ? "notes" : "reminders"]);
+        if (raw == null) throw new CoreException("ERROR", "Missing iCloud database service.")
+            .WithPresentation(notes ? "NotesError" : "ErrorRemindersServiceUnavailable");
         if (!Uri.TryCreate(raw, UriKind.Absolute, out var uri) || !auth.Region.IsCloudKitUri(uri)) throw new CoreException("ERROR", "iCloud returned an unsafe service URL").WithPresentation("ErrorUnsafeICloudServiceUrl");
-        var url = uri.GetLeftPart(UriPartial.Path).TrimEnd('/') + "/database/1/com.apple.reminders/production/private/" + operation + "?" + auth.Query + "&remapEnums=true&getCurrentSyncToken=true";
+        var container = notes ? "com.apple.notes" : "com.apple.reminders";
+        var url = uri.GetLeftPart(UriPartial.Path).TrimEnd('/') + $"/database/1/{container}/production/private/" + operation + "?" + auth.ClientQuery(notes);
+        if (!notes) url += "&remapEnums=true&getCurrentSyncToken=true";
         var response = await auth.SendAsync(auth.Request(HttpMethod.Post, url, body, false), 32 * 1024 * 1024, token);
         if (response.Status is < 200 or >= 300)
         {
@@ -70,7 +75,7 @@ internal sealed class CloudKit(AppleAuth auth)
             .Concat(result.Array("zones")).Concat(result.Array("zones").SelectMany(z => z.Array("records")));
         foreach (var status in statuses)
             if (status.Text("serverErrorCode") is { } code) auth.ReportCloudKitError(operation, code);
-        Reject([result]);
+        if (!notes) Reject([result]);
         return result;
     }
     private static void Advance(HashSet<string> seen, string? next)

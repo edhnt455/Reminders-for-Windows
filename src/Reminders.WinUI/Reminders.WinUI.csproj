@@ -20,7 +20,7 @@
     <NuGetLockFilePath>packages.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.4.10</Version>
+    <Version>1.4.11</Version>
     <Product>Reminders for Windows</Product>
     <Authors>Paul Savvas</Authors>
     <Company>paulsavvas.com</Company>
@@ -34,6 +34,7 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="Reminders.Windows.ThirdPartyNotices.md" />
     <EmbeddedResource Include="..\..\PRIVACY.md" LogicalName="Reminders.Windows.Privacy.md" />
     <Content Include="Assets\icon-v2.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\icon-v2.png" CopyToOutputDirectory="PreserveNewest" />

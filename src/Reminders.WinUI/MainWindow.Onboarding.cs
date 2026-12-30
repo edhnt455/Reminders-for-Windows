@@ -97,7 +97,7 @@ public sealed partial class MainWindow
             2 => AddButton,
             3 or 4 => ReminderHost.Visibility == Visibility.Visible ? (FrameworkElement)ReminderList : BackToReminders,
             _ when !IsAppleStyle => WindowsSyncItem,
-            _ => AppleSidebar.Visibility == Visibility.Visible ? AppleSyncStatus : ViewTitle
+            _ => AppleSplit.IsPaneOpen ? AppleSyncStatus : ViewTitle
         };
         AppTourTip.Target = target;
         AppTourTip.Title = L10n.Get(key + "Title");

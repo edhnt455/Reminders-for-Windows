@@ -39,3 +39,9 @@ CREATE TABLE IF NOT EXISTS conflicts (
   local_json TEXT NOT NULL, remote_json TEXT NOT NULL,
   detected_at TEXT NOT NULL, resolved INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS apple_notes (
+  id TEXT PRIMARY KEY, kind TEXT NOT NULL, folder TEXT, title TEXT NOT NULL,
+  body TEXT NOT NULL, snippet TEXT NOT NULL, modified INTEGER NOT NULL,
+  tag TEXT, editable INTEGER NOT NULL, document TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_apple_notes_folder ON apple_notes(kind, folder, modified DESC);

@@ -20,6 +20,20 @@ internal static class L10n
     internal static string Format(string key, params object[] arguments) =>
         string.Format(CultureInfo.CurrentCulture, Get(key), arguments);
 
+    // Use the interface language for weekday and month names, while keeping
+    // the user's Windows choice of short time (12/24 hours).
+    private static readonly Lazy<CultureInfo> DueDateCulture = new(() =>
+    {
+        var language = Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
+        if (language is not ("en-US" or "zh-CN")) return CultureInfo.CurrentCulture;
+        var culture = new CultureInfo(language);
+        culture.DateTimeFormat.ShortTimePattern = CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern;
+        return culture;
+    });
+
+    internal static string FormatDueDate(string key, DateTime due) =>
+        string.Format(DueDateCulture.Value, Get(key), due);
+
     internal static string Message(PresentationMessage message) => Format(message.Key, message.Arguments);
 
     internal static string Error(Exception exception) =>

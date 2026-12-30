@@ -139,6 +139,7 @@ internal static partial class AppleDocument
             }
             return result.ToArray();
         }
+        public bool Only(params ulong[] tags) => entries.All(e => tags.Contains(e.Tag));
         public byte[] Blob(ulong field) => entries.SingleOrDefault(e => e.Tag == ((field << 3) | 2))?.Data ?? throw new InvalidDataException();
         public WireMessage Message(ulong field) => Read(Blob(field));
         public List<WireMessage> Messages(ulong field) => entries.Where(e => e.Tag == ((field << 3) | 2)).Select(e => Read(e.Data)).ToList();
@@ -163,6 +164,6 @@ internal static partial class AppleDocument
         {
             Remove(field); foreach (var value in values) { var bytes = new List<byte>(); Put(bytes, value); entries.Add(new(field << 3, bytes.ToArray())); }
         }
-        private void Remove(ulong field) => entries.RemoveAll(e => e.Tag >> 3 == field);
+        public void Remove(ulong field) => entries.RemoveAll(e => e.Tag >> 3 == field);
     }
 }

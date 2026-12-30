@@ -60,6 +60,7 @@ public sealed partial class MainWindow
         AppleIdBox.Text = ""; PasswordBox.Password = ""; CodeBox.Text = "";
         _lastSignInFailure = null; _lastSyncRequest = DateTimeOffset.MinValue;
         _appleSmartCounts.Clear();
+        WindowsNotes.Visibility = AppleNotes.Visibility = Visibility.Collapsed;
         AppleConflicts.Visibility = ConflictItem.Visibility = Visibility.Collapsed;
         _idleSyncStatus = L10n.Get("SidebarReadyToSync");
         FinishSyncProgress(); AppInfoBar.IsOpen = false; GateError.IsOpen = false;

@@ -20,6 +20,15 @@ internal sealed partial class Cache : IDisposable
         using var stream = typeof(Cache).Assembly.GetManifestResourceStream("Reminders.Core.Schema.sql")!;
         using var reader = new StreamReader(stream);
         Execute(reader.ReadToEnd());
+        if (!Query("PRAGMA table_info(apple_notes)").Any(r => r.Text("name") == "document"))
+            Execute("ALTER TABLE apple_notes ADD COLUMN document TEXT");
+        // Older clients cached list/link notes as read-only. Refresh permissions
+        // from complete records on the next pull, retaining the offline cache.
+        if (Meta("notes_format_version") != "2")
+        {
+            SetMeta("notes_cursor", null);
+            SetMeta("notes_format_version", "2");
+        }
         var columns = Query("PRAGMA table_info(reminders)").Select(r => r.Text("name")).ToHashSet();
         foreach (var column in new[] { "recurrence", "recurrence_ids", "time_zone", "parent_id" })
             if (!columns.Contains(column)) Execute($"ALTER TABLE reminders ADD COLUMN {column} TEXT");
@@ -328,8 +337,8 @@ internal sealed partial class Cache : IDisposable
     }
     private void PurgeData()
     {
-        foreach (var table in new[] { "lists", "reminders", "tags", "outbox", "conflicts", "related_records" }) Execute($"DELETE FROM {table}");
-        foreach (var key in new[] { "sync_cursor", "last_sync", "last_full_sync", "cloudkit_read_protocol" }) SetMeta(key, null);
+        foreach (var table in new[] { "lists", "reminders", "tags", "outbox", "conflicts", "related_records", "apple_notes" }) Execute($"DELETE FROM {table}");
+        foreach (var key in new[] { "sync_cursor", "last_sync", "last_full_sync", "cloudkit_read_protocol", "notes_cursor", "notes_scope" }) SetMeta(key, null);
         Execute("DELETE FROM meta WHERE key GLOB 'id_alias:*'");
         SetMeta("disabled_tag_writes", null);
     }

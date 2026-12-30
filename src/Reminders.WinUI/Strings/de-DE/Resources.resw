@@ -2154,4 +2154,33 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>An den Infobereich übergeben nach</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>Versand fehlgeschlagen</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Unter Einstellungen › Allgemein können Sie Berechtigungen prüfen und eine Testbenachrichtigung senden.</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>iCloud-Notizen</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>Alle Notizen</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>Titel und Text durchsuchen</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>Neue Notiz</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>Keine passenden Notizen</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>Die erste Zeile ist der Titel. Mit der Eingabetaste beginnt der Text.</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>Erste Zeile als Titel formatieren</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>Fett (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>Kursiv (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>Unterstrichen (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>Schreibgeschützte Vorschau. Die Notiz ist geschützt oder enthält nicht unterstützte Inhalte.</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>Nur Text aus dem Cache. Zum Laden der Formatierung online erneut öffnen.</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>Diese Notiz in iCloud nach „Zuletzt gelöscht“ verschieben?</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>Die iCloud-Version hat sich geändert. Aktualisieren oder als Kopie sichern.</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>Kopie sichern</value></data>
+  <data name="NotesError" xml:space="preserve"><value>Synchronisierung fehlgeschlagen. Prüfe den iCloud-Zugriff und versuche es erneut.</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>Listen und Einzug</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>Aufzählungszeichen</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>Striche</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>Nummerierung</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>Checkliste</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>Einzug vergrößern</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>Einzug verkleinern</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>Erledigt umschalten</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>Weblink (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>Link entfernen</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>Link öffnen</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>Wähle den Linktext innerhalb einer Zeile aus.</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>Öffne Notizen in der Seitenleiste, bearbeite formatierten Text und Listen, erstelle Checklisten und füge Weblinks hinzu. Inhalte werden lokal zwischengespeichert.</value></data>
 </root>

@@ -2154,4 +2154,33 @@
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>Αποστολή μέσω της περιοχής ειδοποιήσεων μετά από</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>Αποτυχία αποστολής</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Ελέγξτε τα δικαιώματα και στείλτε δοκιμαστική ειδοποίηση στις Ρυθμίσεις › Γενικά.</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>Σημειώσεις iCloud</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>Όλες οι σημειώσεις</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>Αναζήτηση σε τίτλους και κείμενο</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>Νέα σημείωση</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>Δεν βρέθηκαν σημειώσεις</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>Η πρώτη γραμμή είναι ο τίτλος. Πατήστε Enter για το κείμενο.</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>Μορφοποίηση πρώτης γραμμής ως τίτλου</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>Έντονα (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>Πλάγια (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>Υπογράμμιση (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>Μόνο για ανάγνωση. Η σημείωση προστατεύεται ή περιέχει μη υποστηριζόμενο περιεχόμενο.</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>Μόνο αποθηκευμένο κείμενο. Ανοίξτε ξανά τη σημείωση με σύνδεση για να φορτώσετε τη μορφοποίηση.</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>Μετακίνηση της σημείωσης στις Πρόσφατες διαγραφές του iCloud;</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>Η έκδοση iCloud άλλαξε. Ανανεώστε ή αποθηκεύστε αντίγραφο.</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>Αποθήκευση αντιγράφου</value></data>
+  <data name="NotesError" xml:space="preserve"><value>Αποτυχία συγχρονισμού. Ελέγξτε την πρόσβαση στο iCloud και δοκιμάστε ξανά.</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>Λίστες και εσοχές</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>Κουκκίδες</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>Παύλες</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>Αρίθμηση</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>Λίστα ελέγχου</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>Αύξηση εσοχής</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>Μείωση εσοχής</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>Εναλλαγή ολοκλήρωσης</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>Σύνδεσμος ιστού (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>Κατάργηση συνδέσμου</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>Άνοιγμα συνδέσμου</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>Επιλέξτε το κείμενο του συνδέσμου σε μία γραμμή.</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>Στις Σημειώσεις μπορείτε να επεξεργαστείτε μορφοποιημένο κείμενο και λίστες, να δημιουργήσετε λίστες ελέγχου και να προσθέσετε συνδέσμους. Το περιεχόμενο αποθηκεύεται προσωρινά τοπικά.</value></data>
 </root>

@@ -2154,4 +2154,33 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>Inviata all’area di notifica dopo</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>Invio non riuscito</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Verifica i permessi e invia una notifica di prova in Impostazioni › Generale.</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>Note di iCloud</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>Tutte le note</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>Cerca nei titoli e nel testo</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>Nuova nota</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>Nessuna nota corrispondente</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>La prima riga è il titolo. Premi Invio per iniziare il testo.</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>Formatta la prima riga come titolo</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>Grassetto (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>Corsivo (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>Sottolineato (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>Sola lettura. La nota è protetta o contiene elementi non supportati.</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>Solo testo in cache. Riapri la nota online per caricare la formattazione.</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>Spostare questa nota in Eliminati di recente su iCloud?</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>La versione su iCloud è cambiata. Aggiorna o salva una copia.</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>Salva copia</value></data>
+  <data name="NotesError" xml:space="preserve"><value>Sincronizzazione non riuscita. Verifica l’accesso a iCloud e riprova.</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>Elenchi e rientri</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>Punti</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>Trattini</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>Numeri</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>Lista di controllo</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>Aumenta rientro</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>Riduci rientro</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>Seleziona o deseleziona</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>Link web (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>Rimuovi link</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>Apri link</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>Seleziona il testo del link su una sola riga.</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>In Note puoi modificare testo formattato ed elenchi, creare liste di controllo e aggiungere link web. I contenuti restano nella cache locale.</value></data>
 </root>

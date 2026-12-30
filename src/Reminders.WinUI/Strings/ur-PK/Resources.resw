@@ -2154,4 +2154,33 @@
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>سسٹم ٹرے سے بھیجا گیا۔ پچھلا نتیجہ</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>بھیجنے میں ناکامی</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>ترتیبات کے عمومی حصے میں اجازتیں دیکھیں اور آزمائشی اطلاع بھیجیں۔</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>iCloud نوٹس</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>تمام نوٹس</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>عنوان اور متن تلاش کریں</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>نیا نوٹ</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>کوئی متعلقہ نوٹ نہیں ملا</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>پہلی سطر عنوان ہے۔ متن شروع کرنے کے لیے Enter دبائیں۔</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>پہلی سطر کو عنوان بنائیں</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>جلی (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>ترچھی (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>خط کشیدہ (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>صرف پڑھنے کے لیے۔ نوٹ محفوظ ہے یا اس میں غیر معاون مواد ہے۔</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>صرف کیش شدہ متن۔ فارمیٹنگ لوڈ کرنے کے لیے آن لائن دوبارہ کھولیں۔</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>یہ نوٹ iCloud میں حال ہی میں حذف شدہ فولڈر میں منتقل کریں؟</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>iCloud کا ورژن بدل گیا ہے۔ ریفریش کریں یا اپنی تبدیلیوں کی نقل محفوظ کریں۔</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>نقل محفوظ کریں</value></data>
+  <data name="NotesError" xml:space="preserve"><value>نوٹس سنک نہیں ہو سکے۔ iCloud تک رسائی چیک کر کے دوبارہ کوشش کریں۔</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>فہرستیں اور حاشیہ</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>نقاط</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>ڈیش</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>نمبر</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>چیک لسٹ</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>حاشیہ بڑھائیں</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>حاشیہ گھٹائیں</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>تکمیل کی حالت بدلیں</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>ویب لنک (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>لنک ہٹائیں</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>لنک کھولیں</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>لنک کا متن ایک ہی سطر میں منتخب کریں۔</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>نوٹس میں فارمیٹ شدہ متن اور فہرستوں میں ترمیم کریں، چیک لسٹ بنائیں اور ویب لنک شامل کریں۔ مواد اس پی سی پر کیش ہوتا ہے۔</value></data>
 </root>

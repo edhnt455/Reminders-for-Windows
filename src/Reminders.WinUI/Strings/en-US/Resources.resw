@@ -127,7 +127,7 @@
     <value>Show completed</value>
   </data>
   <data name="AppleSidebarLists.Text" xml:space="preserve">
-    <value>LISTS</value>
+    <value>Lists</value>
   </data>
   <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Settings</value>
@@ -142,7 +142,7 @@
     <value>Sync now</value>
   </data>
   <data name="AppleSidebarTags.Text" xml:space="preserve">
-    <value>TAGS</value>
+    <value>Tags</value>
   </data>
   <data name="AppleSidebarTitle.Text" xml:space="preserve">
     <value>Reminders</value>
@@ -2154,4 +2154,33 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>Submitted via system tray after</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>Delivery failed</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Check permissions and send a test notification in Settings under General.</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>iCloud Notes</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>All notes</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>Search titles and text</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>New note</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>No matching notes</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>The first line is the title. Press Enter to start the body.</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>Format first line as title</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>Bold (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>Italic (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>Underline (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>Read-only preview. This note is protected or contains unsupported content.</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>Cached text only. Reopen while online to load formatting.</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>Move this note to Recently Deleted in iCloud?</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>The iCloud version changed. Refresh or save your edits as a copy.</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>Save a copy</value></data>
+  <data name="NotesError" xml:space="preserve"><value>Couldn’t sync notes. Check iCloud access and try again.</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>Lists and indentation</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>Bullets</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>Dashes</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>Numbers</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>Checklist</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>Increase indent</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>Decrease indent</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>Toggle completion</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>Web link (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>Remove link</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>Open link</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>Select link text within one line.</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>Open Notes in the sidebar to edit rich text and lists, create checklists and add web links. Content is cached on this PC.</value></data>
 </root>

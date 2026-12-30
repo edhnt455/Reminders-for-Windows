@@ -58,7 +58,15 @@ internal sealed class AppleAuth : IDisposable
     }
     public bool RequiresTwoFactor => State.Number("hsa_version") >= 2 && (State.Flag("challenge_required") || !State.Flag("trusted_session") && !browserSessionVerified);
     public JsonNode TwoFactorStatus => J.Node(new { method = route.Method, number = phones.FirstOrDefault(p => p.Number("id") == route.Id).Text("numberWithDialCode") ?? phones.FirstOrDefault(p => p.Number("id") == route.Id).Text("obfuscatedNumber"), notice, can_sms = phones.Count > 0, sent = sent.Count > 0 });
-    internal string Query => string.Join("&", new Dictionary<string, string?> { ["clientBuildNumber"] = "2534Project66", ["clientMasteringNumber"] = "2534B22", ["ckjsBuildVersion"] = "17DProjectDev77", ["clientId"] = State.Text("client_id"), ["dsid"] = State.Text("dsid") }.Where(p => p.Value is not null).Select(p => Uri.EscapeDataString(p.Key) + "=" + Uri.EscapeDataString(p.Value!)));
+    internal string Query => ClientQuery(false);
+    internal string ClientQuery(bool notes) => string.Join("&", new Dictionary<string, string?>
+    {
+        ["clientBuildNumber"] = notes ? "2624Build27" : "2534Project66",
+        ["clientMasteringNumber"] = notes ? "2624Build27" : "2534B22",
+        ["ckjsBuildVersion"] = notes ? "2310ProjectDev27" : "17DProjectDev77",
+        ["ckjsVersion"] = notes ? "2.6.4" : null,
+        ["clientId"] = State.Text("client_id"), ["dsid"] = State.Text("dsid")
+    }.Where(p => p.Value is not null).Select(p => Uri.EscapeDataString(p.Key) + "=" + Uri.EscapeDataString(p.Value!)));
     internal HttpRequestMessage Request(HttpMethod method, string url, JsonNode? body, bool auth, string accept = "application/json, text/javascript")
     {
         var uri = new Uri(url); if (!Region.IsAppleUri(uri)) throw new CoreException("ERROR", "An insecure iCloud URL was rejected").WithPresentation("ErrorInsecureICloudUrl");

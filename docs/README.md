@@ -27,6 +27,7 @@ schedules. Selective unsynced-change recovery is under Settings → Sync & stora
 | [Contributing](../CONTRIBUTING.md) | Development setup, checks, translations, and pull requests |
 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Community standards and private reporting |
 | [Native Windows frontend](native-windows-frontend.md) | Current controls, pane behavior, demo previews and manual UI checks |
+| [iCloud 备忘录第二、三阶段开发计划](icloud-notes-roadmap.md) | 富文本、清单、图片、表格、历史版本、冲突处理、附件上传与共享的实施顺序和验收标准 |
 | [Continuous integration](ci.md) | Tests, packaging, release tags and artifact boundaries |
 | [Website](../website/README.md) | Local development, shared policies and icon, release data, and Vercel setup |
 | [Microsoft Store distribution](microsoft-store.md) | Package identity, signing, Store submission and packaged launch |

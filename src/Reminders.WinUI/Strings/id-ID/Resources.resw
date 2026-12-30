@@ -2154,4 +2154,33 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="NotifyTrayAccepted" xml:space="preserve"><value>Dikirim melalui baki sistem setelah</value></data>
   <data name="NotifyFailed" xml:space="preserve"><value>Pengiriman gagal</value></data>
   <data name="WhatsNewNotificationTest" xml:space="preserve"><value>Periksa izin dan kirim notifikasi uji di Pengaturan › Umum.</value></data>
+  <data name="NotesTitle" xml:space="preserve"><value>Catatan iCloud</value></data>
+  <data name="NotesAll" xml:space="preserve"><value>Semua catatan</value></data>
+  <data name="NotesSearch" xml:space="preserve"><value>Cari judul dan teks</value></data>
+  <data name="NotesNew" xml:space="preserve"><value>Catatan baru</value></data>
+  <data name="NotesEmpty" xml:space="preserve"><value>Tidak ada catatan yang cocok</value></data>
+  <data name="NotesHint" xml:space="preserve"><value>Baris pertama adalah judul. Tekan Enter untuk mulai menulis isi.</value></data>
+  <data name="NotesTitleFormat" xml:space="preserve"><value>Jadikan baris pertama sebagai judul</value></data>
+  <data name="NotesBold" xml:space="preserve"><value>Tebal (Ctrl+B)</value></data>
+  <data name="NotesItalic" xml:space="preserve"><value>Miring (Ctrl+I)</value></data>
+  <data name="NotesUnderline" xml:space="preserve"><value>Garis bawah (Ctrl+U)</value></data>
+  <data name="NotesReadOnly" xml:space="preserve"><value>Hanya baca. Catatan dilindungi atau berisi konten yang tidak didukung.</value></data>
+  <data name="NotesNeedsDocument" xml:space="preserve"><value>Hanya teks dalam cache. Buka kembali saat online untuk memuat format.</value></data>
+  <data name="NotesTrash" xml:space="preserve"><value>Pindahkan catatan ini ke Baru Dihapus di iCloud?</value></data>
+  <data name="NotesConflict" xml:space="preserve"><value>Versi iCloud berubah. Muat ulang atau simpan salinan.</value></data>
+  <data name="NotesSaveCopy" xml:space="preserve"><value>Simpan salinan</value></data>
+  <data name="NotesError" xml:space="preserve"><value>Gagal menyelaraskan catatan. Periksa akses iCloud dan coba lagi.</value></data>
+  <data name="NotesLists" xml:space="preserve"><value>Daftar dan inden</value></data>
+  <data name="NotesBullet" xml:space="preserve"><value>Poin</value></data>
+  <data name="NotesDash" xml:space="preserve"><value>Tanda hubung</value></data>
+  <data name="NotesNumber" xml:space="preserve"><value>Nomor</value></data>
+  <data name="NotesChecklist" xml:space="preserve"><value>Daftar periksa</value></data>
+  <data name="NotesIndent" xml:space="preserve"><value>Tambah inden</value></data>
+  <data name="NotesOutdent" xml:space="preserve"><value>Kurangi inden</value></data>
+  <data name="NotesToggle" xml:space="preserve"><value>Centang atau hapus centang</value></data>
+  <data name="NotesLink" xml:space="preserve"><value>Tautan web (Ctrl+K)</value></data>
+  <data name="NotesUnlink" xml:space="preserve"><value>Hapus tautan</value></data>
+  <data name="NotesOpenLink" xml:space="preserve"><value>Buka tautan</value></data>
+  <data name="NotesLinkLine" xml:space="preserve"><value>Pilih teks tautan dalam satu baris.</value></data>
+  <data name="WhatsNewNotes" xml:space="preserve"><value>Di Catatan, edit teks berformat dan daftar, buat daftar periksa, dan tambahkan tautan web. Konten disimpan di cache lokal.</value></data>
 </root>

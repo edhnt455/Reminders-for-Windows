@@ -39,11 +39,26 @@ public sealed partial class MainWindow
                 ? Visibility.Visible : Visibility.Collapsed;
             BackToReminders.Visibility = sizes.Compact ? Visibility.Visible : Visibility.Collapsed;
             AddLabel.Visibility = IsAppleStyle || sizes.List < 400 ? Visibility.Collapsed : Visibility.Visible;
+            ArrangeReminderHeader(sizes.List);
             ArrangeDetailPair(DetailDateTime, DetailTime);
             ArrangeDetailPair(DetailRecurrence, DetailRepeatInterval);
             ArrangeDetailPair(DetailOptions, DetailFlagged);
         }
         finally { _updatingLayout = false; }
+    }
+
+    private void ArrangeReminderHeader(double width)
+    {
+        // Keep the full toolbar reachable even at the minimum split width.
+        var stacked = IsAppleStyle && width < 440;
+        Grid.SetRow(TitleBlock, stacked ? 1 : 0);
+        Grid.SetColumnSpan(TitleBlock, stacked ? 2 : 1);
+        Grid.SetColumn(ApplePaneButton, stacked ? 0 : 1);
+        ReminderCommands.Margin = IsAppleStyle && !stacked ? new Thickness(42, 0, 0, 0) : new Thickness(0);
+        ReminderHeader.RowSpacing = stacked ? 6 : 0;
+        ViewTitle.TextWrapping = stacked ? TextWrapping.Wrap : TextWrapping.NoWrap;
+        ViewTitle.MaxLines = stacked ? 2 : 1;
+        AppleShowCompleted.MaxWidth = Math.Max(100, width * 0.55);
     }
 
     private double? GetLayoutFraction(double? preference)
@@ -55,10 +70,12 @@ public sealed partial class MainWindow
             : preference;
     }
 
-    private void ArrangeDetailPair(Grid grid, FrameworkElement second)
+    private void ArrangeDetailPair(Grid grid, FrameworkElement second, double? minimumPairWidth = null)
     {
         // Two equal columns must each fit the native time picker's 242-DIP minimum.
-        var stacked = IsAppleStyle || grid.ActualWidth < 500;
+        var stacked = minimumPairWidth is double width
+            ? grid.ActualWidth < width
+            : IsAppleStyle || grid.ActualWidth < 500;
         var paired = second.Visibility == Visibility.Visible;
         grid.ColumnDefinitions[1].Width = new GridLength(stacked || !paired ? 0 : 1, stacked || !paired ? GridUnitType.Pixel : GridUnitType.Star);
         grid.RowSpacing = stacked && paired ? 10 : 0;

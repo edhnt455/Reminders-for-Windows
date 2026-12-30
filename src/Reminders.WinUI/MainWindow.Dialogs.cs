@@ -34,6 +34,7 @@ public sealed partial class MainWindow
         try
         {
             if (args.IsSettingsInvoked) { RestoreNavigationSelection(); await ShowSettingsAsync(); }
+            else if (args.InvokedItemContainer?.Tag?.ToString() == "notes") await ShowNotesAsync();
             else if (args.InvokedItemContainer?.Tag?.ToString() == "sync")
             {
                 RestoreNavigationSelection();

@@ -68,10 +68,10 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
         {
             if (!DateTimeOffset.TryParse(DueDate, out var value)) return "";
             var due = value.LocalDateTime;
-            if (AllDay) return due.Date == DateTime.Today ? L10n.Get("Today") : L10n.Format("DueDateAllDay", due);
-            if (due.Date == DateTime.Today) return L10n.Format("DueTodayAt", due);
-            if (due.Date == DateTime.Today.AddDays(1)) return L10n.Format("DueTomorrowAt", due);
-            return L10n.Format("DueDateAndTime", due);
+            if (AllDay) return due.Date == DateTime.Today ? L10n.Get("Today") : L10n.FormatDueDate("DueDateAllDay", due);
+            if (due.Date == DateTime.Today) return L10n.FormatDueDate("DueTodayAt", due);
+            if (due.Date == DateTime.Today.AddDays(1)) return L10n.FormatDueDate("DueTomorrowAt", due);
+            return L10n.FormatDueDate("DueDateAndTime", due);
         }
     }
     [JsonIgnore] public string PriorityMarks => FormatPriority(Priority);
@@ -86,14 +86,6 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
         _ => "NoPriority"
     });
 
-    [JsonIgnore] public Microsoft.UI.Xaml.Visibility AppleMetadataVisibility =>
-        PriorityMarks.Length > 0 || DueDate is not null || Recurrence is not null || Tags.Count > 0 || Dirty != 0
-            ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
-    [JsonIgnore] public string AppleScheduleText => Recurrence is null ? DueText
-        : DueText.Length == 0 ? Recurrence.Label : $"{DueText} · {Recurrence.Label}";
-    [JsonIgnore] public string AppleTags => string.Join("  ", Tags.Select(tag => "#" + tag));
-    [JsonIgnore] public string ApplePending => Dirty != 0 ? "•" : "";
-    [JsonIgnore] public string AppleSyncDescription => Dirty != 0 ? L10n.Get("WaitingToSync") : "";
     [JsonIgnore] public Microsoft.UI.Xaml.Media.Brush AppleDueBrush => new Microsoft.UI.Xaml.Media.SolidColorBrush(
         IsOverdue ? Microsoft.UI.ColorHelper.FromArgb(255, 255, 59, 48)
         : !Completed && DateTimeOffset.TryParse(DueDate, out var due) && due.LocalDateTime.Date <= DateTime.Today.AddDays(1)
@@ -118,7 +110,6 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
         PropertyChanged?.Invoke(this, new(nameof(Metadata)));
         PropertyChanged?.Invoke(this, new(nameof(MetadataVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(OverdueMetadataVisibility)));
-        PropertyChanged?.Invoke(this, new(nameof(AppleScheduleText)));
         PropertyChanged?.Invoke(this, new(nameof(AppleDueBrush)));
     }
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -130,10 +121,6 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
         PropertyChanged?.Invoke(this, new(nameof(DescriptionVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(PriorityMarks)));
         PropertyChanged?.Invoke(this, new(nameof(PriorityLabel)));
-        PropertyChanged?.Invoke(this, new(nameof(AppleMetadataVisibility)));
-        PropertyChanged?.Invoke(this, new(nameof(AppleTags)));
-        PropertyChanged?.Invoke(this, new(nameof(ApplePending)));
-        PropertyChanged?.Invoke(this, new(nameof(AppleSyncDescription)));
     }
 }
 

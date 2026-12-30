@@ -443,6 +443,8 @@ AppleSignInPolicyChecks.Run(Check);
 RecurrenceWireFormatChecks.Run(Check);
 await RecurrenceAndSyncChecks.RunAsync(Check);
 await NativeReminderWriteChecks.RunAsync(Check);
+await NotesChecks.RunAsync(Check);
+NoteFormattingChecks.Run(Check);
 await RecurrenceEditingChecks.RunAsync(Check);
 await ReadOnlyTagChecks.RunAsync(Check);
 await DemoAccountChecks.RunAsync(Check);

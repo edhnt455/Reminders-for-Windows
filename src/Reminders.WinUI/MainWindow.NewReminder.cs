@@ -7,7 +7,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private Grid EditorPair(FrameworkElement first, FrameworkElement second)
+    private Grid EditorPair(FrameworkElement first, FrameworkElement second, double? minimumPairWidth = null)
     {
         var grid = new Grid { ColumnSpacing = 12 };
         grid.ColumnDefinitions.Add(new()); grid.ColumnDefinitions.Add(new());
@@ -15,7 +15,7 @@ public sealed partial class MainWindow
         grid.RowDefinitions.Add(new() { Height = GridLength.Auto });
         Grid.SetColumn(second, 1);
         grid.Children.Add(first); grid.Children.Add(second);
-        grid.SizeChanged += EditorPair_SizeChanged;
+        grid.SizeChanged += (_, _) => ArrangeDetailPair(grid, second, minimumPairWidth);
         return grid;
     }
 
@@ -70,19 +70,24 @@ public sealed partial class MainWindow
             var flagged = new ToggleSwitch { Header = L10n.Get("Flagged") };
             var more = new Expander { Header = L10n.Get("MoreOptions"), HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = IsAppleStyle ? flagged : EditorPair(priority, flagged) };
-            var panel = new StackPanel { Spacing = 16 };
+            var panel = new StackPanel { Spacing = IsAppleStyle ? 12 : 16 };
             if (parent is not null) panel.Children.Add(new TextBlock { Text = L10n.Format("SubtaskOf", parent.DisplayTitle), TextWrapping = TextWrapping.Wrap });
-            panel.Children.Add(title); panel.Children.Add(notes); panel.Children.Add(list);
+            panel.Children.Add(title); panel.Children.Add(notes);
             if (IsAppleStyle)
             {
-                panel.Children.Add(priority);
+                panel.Children.Add(EditorPair(list, priority, minimumPairWidth: 360));
                 panel.Children.Add(schedule);
                 title.Header = L10n.Get("ReminderTitle");
                 var headerTemplate = (DataTemplate)Root.Resources["AppleFieldHeaderTemplate"];
                 title.HeaderTemplate = notes.HeaderTemplate = list.HeaderTemplate = priority.HeaderTemplate = headerTemplate;
+                date.HeaderTemplate = time.HeaderTemplate = repeat.HeaderTemplate = interval.HeaderTemplate = headerTemplate;
                 StyleAppleFields(AppleBrush("AppleSidebarBrush"), title, notes, list, priority, date, time, repeat, interval);
             }
-            else panel.Children.Add(new Border { Style = (Style)Application.Current.Resources["EditorSectionStyle"], Child = schedule });
+            else
+            {
+                panel.Children.Add(list);
+                panel.Children.Add(new Border { Style = (Style)Application.Current.Resources["EditorSectionStyle"], Child = schedule });
+            }
             panel.Children.Add(more);
             var scroll = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, HorizontalContentAlignment = HorizontalAlignment.Stretch,

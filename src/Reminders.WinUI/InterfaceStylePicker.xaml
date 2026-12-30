@@ -78,13 +78,16 @@
      <Viewbox Height="56" AutomationProperties.AccessibilityView="Raw">
       <Grid Width="168" Height="60" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" CornerRadius="5">
        <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Margin="46,0,0,0"/>
-       <Border Background="{ThemeResource SubtleFillColorTertiaryBrush}" Margin="4,8,126,40" CornerRadius="4"/>
-       <Ellipse Fill="#3478F6" Width="7" Height="7" Margin="8,10,153,43"/>
-       <Ellipse Fill="#FF493F" Width="7" Height="7" Margin="8,23,153,30"/>
-       <Ellipse Fill="#8490A2" Width="7" Height="7" Margin="8,36,153,17"/>
-       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Opacity="0.6" StrokeThickness="2" Data="M19,14 H36 M19,27 H32 M19,40 H36 M69,27 H136 M69,39 H118 M69,51 H143"/>
-       <Path Stroke="#3478F6" StrokeThickness="5" Data="M55,13 H95"/>
-       <Ellipse Fill="#3478F6" Width="10" Height="10" Margin="148,8,10,42"/>
+       <Border Background="#0862D4" Margin="4,5,146,41" CornerRadius="3"/>
+       <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Margin="25,5,125,41" CornerRadius="3"/>
+       <Ellipse Fill="White" Width="5" Height="5" Margin="6,7,157,48"/>
+       <Ellipse Fill="#BB2926" Width="5" Height="5" Margin="27,7,136,48"/>
+       <Ellipse Fill="#74747D" Width="6" Height="6" Margin="6,24,156,30"/>
+       <Ellipse Fill="#16854B" Width="6" Height="6" Margin="6,34,156,20"/>
+       <Ellipse Fill="#AF52DE" Width="6" Height="6" Margin="6,47,156,7"/>
+       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Opacity="0.6" StrokeThickness="2" Data="M16,27 H35 M16,37 H32 M16,50 H36 M69,27 H136 M69,39 H118 M69,51 H143"/>
+       <Path Stroke="#0862D4" StrokeThickness="5" Data="M55,13 H95"/>
+       <Ellipse Fill="#0862D4" Width="10" Height="10" Margin="148,8,10,42"/>
        <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Data="M55,27 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M55,39 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M55,51 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0"/>
       </Grid>
      </Viewbox>

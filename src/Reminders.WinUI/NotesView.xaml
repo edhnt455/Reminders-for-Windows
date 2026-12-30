@@ -1,0 +1,93 @@
+<UserControl x:Class="Reminders.Windows.NotesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.KeyboardAccelerators>
+  <KeyboardAccelerator Key="S" Modifiers="Control" Invoked="SaveShortcut"/>
+  <KeyboardAccelerator Key="N" Modifiers="Control" Invoked="NewShortcut"/>
+  <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="FindShortcut"/>
+ </UserControl.KeyboardAccelerators>
+ <Grid RowSpacing="8">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <StackPanel Spacing="4">
+   <ProgressBar x:Name="Progress" IsIndeterminate="True" Visibility="Collapsed"/>
+   <TextBlock x:Name="Status" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+  </StackPanel>
+  <Grid Grid.Row="1" x:Name="Panes" ColumnSpacing="16">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Grid x:Name="Browser" RowSpacing="8">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="5">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <ComboBox x:Name="Folders" HorizontalAlignment="Stretch" DisplayMemberPath="Label" SelectionChanged="FolderChanged"/>
+     <Button Grid.Column="1" x:Name="Refresh" Click="RefreshClicked"><FontIcon Glyph="&#xE895;" FontSize="16"/></Button>
+     <Button Grid.Column="2" x:Name="Add" Click="AddClicked" Style="{ThemeResource AccentButtonStyle}"><FontIcon Glyph="&#xE710;" FontSize="16"/></Button>
+    </Grid>
+    <TextBox Grid.Row="1" x:Name="Search" MaxLength="512" TextChanged="SearchChanged"/>
+    <ListView Grid.Row="2" x:Name="Items" SelectionChanged="NoteSelected" SelectionMode="Single" IsItemClickEnabled="True" ItemClick="NoteClicked">
+     <ListView.ItemContainerStyle>
+      <Style TargetType="ListViewItem">
+       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      </Style>
+     </ListView.ItemContainerStyle>
+     <ListView.ItemTemplate>
+      <DataTemplate>
+       <StackPanel Spacing="3" Margin="0,7">
+        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding Preview}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+       </StackPanel>
+      </DataTemplate>
+     </ListView.ItemTemplate>
+    </ListView>
+    <TextBlock Grid.Row="2" x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
+   </Grid>
+   <Grid Grid.Column="1" x:Name="Editor" RowSpacing="8">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="8">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Button x:Name="Back" Click="BackClicked"><FontIcon Glyph="&#xE72B;" FontSize="15"/></Button>
+     <TextBlock Grid.Column="1" x:Name="Header" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1" x:Name="Formatting" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+    <StackPanel Orientation="Horizontal" Spacing="4">
+     <ToggleButton x:Name="TitleFormat" Width="44" Content="Aa" FontSize="16" Click="FormatClicked"/>
+     <ToggleButton x:Name="BoldFormat" Width="40" Click="FormatClicked"><FontIcon Glyph="&#xE8DD;" FontSize="15"/></ToggleButton>
+     <ToggleButton x:Name="ItalicFormat" Width="40" Click="FormatClicked"><FontIcon Glyph="&#xE8DB;" FontSize="15"/></ToggleButton>
+     <ToggleButton x:Name="UnderlineFormat" Width="40" Click="FormatClicked"><FontIcon Glyph="&#xE8DC;" FontSize="15"/></ToggleButton>
+     <Button x:Name="ListFormat" Width="40"><FontIcon Glyph="&#xE8FD;" FontSize="16"/>
+      <Button.Flyout><MenuFlyout x:Name="ListMenu"/></Button.Flyout>
+     </Button>
+     <ToggleButton x:Name="CheckFormat" Width="40" Click="ChecklistClicked"><FontIcon Glyph="&#xE73A;" FontSize="16"/></ToggleButton>
+     <ToggleButton x:Name="LinkFormat" Width="40" Click="LinkClicked"><FontIcon Glyph="&#xE71B;" FontSize="16"/></ToggleButton>
+    </StackPanel>
+    </ScrollViewer>
+    <RichEditBox Grid.Row="2" x:Name="Body" AcceptsReturn="True" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" TextWrapping="Wrap" Padding="14" FontSize="16"
+                 VerticalAlignment="Stretch" VerticalContentAlignment="Top" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 PreviewKeyDown="EditorKeyDown" DisabledFormattingAccelerators="All" Paste="BodyPaste" TextChanged="BodyChanged" SelectionChanged="BodySelectionChanged">
+     <RichEditBox.KeyboardAccelerators>
+      <KeyboardAccelerator Key="B" Modifiers="Control" Invoked="FormatShortcut"/>
+      <KeyboardAccelerator Key="I" Modifiers="Control" Invoked="FormatShortcut"/>
+      <KeyboardAccelerator Key="U" Modifiers="Control" Invoked="FormatShortcut"/>
+      <KeyboardAccelerator Key="K" Modifiers="Control" Invoked="LinkShortcut"/>
+     </RichEditBox.KeyboardAccelerators>
+    </RichEditBox>
+    <Canvas Grid.Row="2" x:Name="Markers" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+    <Grid Grid.Row="3" ColumnSpacing="6">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Button x:Name="Delete">
+      <FontIcon Glyph="&#xE74D;" FontSize="16"/>
+      <Button.Flyout>
+       <Flyout Opening="TrashOpening" Closed="TrashClosed">
+        <StackPanel Spacing="12" MaxWidth="280">
+         <TextBlock x:Name="TrashPrompt" TextWrapping="Wrap"/>
+         <Button x:Name="ConfirmDelete" Click="ConfirmDeleteClicked"/>
+        </StackPanel>
+       </Flyout>
+      </Button.Flyout>
+     </Button>
+     <Button Grid.Column="1" x:Name="Discard" HorizontalAlignment="Right" Click="DiscardClicked"/>
+     <Button Grid.Column="2" x:Name="Save" Style="{ThemeResource AccentButtonStyle}" Click="SaveClicked"/>
+    </Grid>
+   </Grid>
+  </Grid>
+ </Grid>
+</UserControl>
