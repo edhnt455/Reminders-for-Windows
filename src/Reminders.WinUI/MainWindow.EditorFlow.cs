@@ -172,6 +172,7 @@ public sealed partial class MainWindow
     {
         if (_allowWindowClose || _syncDisposedForUpdate) return;
         var hideToTray = _uiPreferences.CloseToTray && _tray?.EnsureVisible() == true;
+        if (!hideToTray && _quickWindow is not null) { args.Cancel = true; _quickWindow.ShowAndFocus(); return; }
         if (!hideToTray && !_detailDirty && !_savingDetail && !_dialogOpen && !_widgetWritePending) return;
 
         args.Cancel = true;

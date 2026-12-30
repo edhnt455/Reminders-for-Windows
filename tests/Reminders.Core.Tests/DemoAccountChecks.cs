@@ -57,14 +57,25 @@ internal static class DemoAccountChecks
                 check((await Call(demo, "reminder", new { id })).Text("list_id") == "demo-personal", "local demo can move existing tasks between lists");
                 check((await Call(demo, "reminders", new { search = "Edited flight", sort = "title" })).AsArray().Count == 1, "local edit and search");
                 var notifications = await Call(demo, "due_notifications");
-                check(notifications.Array("toasts").SelectMany(t => t.Array("items")).Any(n => n.Text("id") == id), "local due notifications");
+                check(notifications.Array("planned_ids").Any(n => n?.GetValue<string>() == id), "local due notifications");
                 await Call(demo, "update_reminder", new { id, completed = true });
                 check((await Call(demo, "reminders", new { scope = "completed" })).AsArray().Any(n => n.Text("id") == id && n.Text("completed_date") is not null), "local completion date saved");
+                async Task<JsonArray> Calendar() => (await Call(demo, "reminders", new { scope = "calendar" })).AsArray();
+                var scheduled = await Calendar();
+                check(scheduled.All(n => n.Text("due_date") is not null && !n.Flag("deleted")) &&
+                    scheduled.Any(n => n.Text("id") == id && n.Flag("completed") && n.Text("list_id") == "demo-personal"),
+                    "calendar includes dated completed reminders with their current list");
+                check(!(await Call(demo, "reminders", new { scope = "upcoming" })).AsArray().Any(n => n.Flag("completed")),
+                    "upcoming still excludes completed reminders");
+                check(!(await Call(demo, "reminders", new { scope = "calendar", limit = 1 })).AsArray().Single().Flag("completed"),
+                    "completed history cannot crowd out active calendar rows at the query limit");
                 await Call(demo, "delete_reminder", new { id });
+                check(!(await Calendar()).Any(n => n.Text("id") == id), "deleting a completed reminder clears its calendar entry");
                 check((await Call(demo, "reminders", new { scope = "deleted" })).AsArray().Any(n => n.Text("id") == id), "local delete");
                 await Call(demo, "restore_reminder", new { id });
                 check(!(await Call(demo, "reminder", new { id })).Flag("deleted"), "local restore");
                 await Call(demo, "update_reminder", new { id, completed = false });
+                check((await Calendar()).Any(n => n.Text("id") == id && !n.Flag("completed")), "reopened reminder returns to its active calendar state");
                 check((await Call(demo, "reminder", new { id })).Text("completed_date") is null, "local uncomplete clears completion date");
                 await Call(demo, "set_settings", new { theme = "dark", default_list_id = "demo-work" });
                 check(!(await Call(demo, "sync", new { full = true })).Flag("queued"), "demo never schedules cloud sync");

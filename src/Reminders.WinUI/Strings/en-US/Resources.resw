@@ -151,7 +151,7 @@
     <value>Connecting your Apple session to the app…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple sign-in could not open. Check Microsoft Edge WebView2 Runtime, or cancel and use text verification.</value>
+    <value>Apple sign-in couldn’t open ({0}). Choose Reload to try again or Back to use text verification.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Apple sign-in · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>Apple's page finished verification, but the app could not connect to iCloud to save the session. Reload Apple sign-in and try again, or cancel and use text verification.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple has not finished verifying this session. Finish signing in on Apple's page, then choose Continue in app.</value>
+    <value>Apple is still verifying this session. Finish signing in on Apple’s page and try again.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud did not accept the session returned by Apple's page. Reload Apple sign-in and try again.</value>
@@ -172,7 +172,7 @@
     <value>Apple requires updated iCloud terms. Finish those on Apple's page, then try again.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Sign in on Apple's page below. Choose Trust when offered to remember this PC. The window will close when connected; if your reminders appear here, choose Continue in app.</value>
+    <value>Once your reminders appear, choose {0}.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>This page cannot open in Apple sign-in. Return to the sign-in page or cancel and use text verification.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple is limiting sign-in requests (HTTP 429). Wait a little, then reload Apple sign-in.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Install or update Microsoft Edge WebView2 Runtime, then choose Reload. Or go back to use text verification.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Apple's sign-in service returned HTTP {0}. Reload Apple sign-in to try again, or cancel and use text verification.</value>
@@ -335,7 +338,7 @@
     <value>Contact Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continue in app</value>
+    <value>Open in app</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@ Any subtasks will also be deleted.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Done</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Download WebView2 from Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Downloading update</value>
@@ -2183,4 +2189,35 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="NotesOpenLink" xml:space="preserve"><value>Open link</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Select link text within one line.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>Open Notes in the sidebar to edit rich text and lists, create checklists and add web links. Content is cached on this PC.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Exit Reminders</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Check Startup apps in Windows Settings.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Complete</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Snooze 10 min</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>All-day alert time</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Notification sound</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows default</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Keep running in the system tray when closed</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Quick add from any app</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Overdue count on taskbar</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Show reminder titles in the Today widget</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows integration</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Quick add shortcut</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Modifier keys</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Shortcut key</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Reset to {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} is unavailable. Choose another shortcut.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Couldn’t enable the tray icon or shortcut.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Calendar</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Edit multiple reminders</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} selected</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Flag</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Move to list</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Undo completion or deletion</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Remove flag</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>If Apple sign-in cannot open, you can download WebView2 when needed and reload the page.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Check reminders in the list to review them here.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Deselect {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Pick a day in the sidebar calendar to see or add reminders. Dots match list colors. Gray means completed.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu, select reminders in the list and review your selection before saving.</value></data>
 </root>

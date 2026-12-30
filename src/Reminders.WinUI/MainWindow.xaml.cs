@@ -76,10 +76,13 @@ public sealed partial class MainWindow : Window
     private bool _updateBusy;
     private bool _syncDisposedForUpdate;
     private bool _accountBusy;
+    private readonly int _fixedNavigationCount;
 
     public MainWindow()
     {
         InitializeComponent();
+        _fixedNavigationCount = Navigation.MenuItems.Count;
+        CalendarNavigation.Content = L10n.Get("CalendarView");
         InitializeICloudRegionChoices();
         WindowsNotes.Content = AppleNotesLabel.Text = L10n.Get("NotesTitle");
         AutomationProperties.SetName(WindowsSyncItem, L10n.Get("SyncNow"));
@@ -121,7 +124,7 @@ public sealed partial class MainWindow : Window
                     await LoadRemindersAsync();
                     await RefreshDesktopWidgetAsync();
                 }
-                else RebuildReminderSections();
+                else if (!IsCalendar) RebuildReminderSections();
             }
             await RefreshStatusAsync();
         };
@@ -142,6 +145,7 @@ public sealed partial class MainWindow : Window
         Activated += MainWindow_Activated;
         Closed += MainWindow_Closed;
         TryRegisterNotifications();
+        InitializeTools();
     }
 
     private void SetWindowSize()
@@ -179,6 +183,14 @@ public sealed partial class MainWindow : Window
         if (_bootStarted) return;
         _bootStarted = true;
 #if DEBUG
+        if (Environment.GetCommandLineArgs().Contains("--preview-quick-add", StringComparer.OrdinalIgnoreCase))
+        {
+            LoadDemo();
+            ApplyTheme(Environment.GetCommandLineArgs().Contains("--preview-light", StringComparer.OrdinalIgnoreCase) ? "light" : "dark");
+            AppInfoBar.IsOpen = false;
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, OpenQuickAdd);
+            return;
+        }
         if (Environment.GetCommandLineArgs().Contains("--preview-welcome", StringComparer.OrdinalIgnoreCase))
         {
             ApplyTheme(Environment.GetCommandLineArgs().Contains("--preview-light", StringComparer.OrdinalIgnoreCase) ? "light" : "dark");
@@ -286,8 +298,10 @@ public sealed partial class MainWindow : Window
                 await RefreshAllAsync();
                 if (_accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
                 _notificationTimer.Interval = TimeSpan.FromSeconds(30);
+                ConfigureDesktop();
                 _statusTimer.Start(); _notificationTimer.Start(); _syncTimer.Start();
-                _ = CheckNotificationsAsync();
+                await DrainActionsAsync();
+                await CheckNotificationsAsync();
                 if (status.Flag("authenticated")) await RequestSyncAsync(automatic: true);
                 if (!status.Flag("authenticated") && !status.Flag("restoring")) ShowInfo(L10n.Get("SignInToResumeSyncing"), L10n.Get("CachedRemindersAvailable"), InfoBarSeverity.Warning);
                 OfferFirstAppTour(status.Flag("authenticated"));
@@ -429,7 +443,9 @@ public sealed partial class MainWindow : Window
         {
             var query = new Dictionary<string, object?> { ["include_completed"] = ShowCompleted.IsOn, ["include_parents"] = true, ["search"] = string.IsNullOrWhiteSpace(SearchBox.Text) ? null : SearchBox.Text.Trim(), ["sort"] = _sort };
             query[_view.Kind switch { NavKind.List => "list_id", NavKind.Tag => "tag", _ => "scope" }] = _view.Key;
-            await _reminderLoads.RunAsync(() => _sync.CallAsync<List<ReminderItem>>("reminders", query), rows =>
+            // Calendar covers every scheduled list regardless of the previous list's search and sort.
+            object request = IsCalendar ? new { scope = "calendar", limit = 10000 } : query;
+            await _reminderLoads.RunAsync(() => _sync.CallAsync<List<ReminderItem>>("reminders", request), rows =>
             {
                 if (_windowClosed || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || _completing.Count > 0) return;
                 SetReminderRows(rows);
@@ -439,16 +455,16 @@ public sealed partial class MainWindow : Window
     }
     private void UpdateRows()
     {
-        ReminderList.CanReorderItems = _view.Kind == NavKind.List && _sort == "manual"
+        ReminderList.CanReorderItems = !_bulkEditing && _view.Kind == NavKind.List && _sort == "manual"
             && string.IsNullOrWhiteSpace(SearchBox.Text) && !ShowCompleted.IsOn;
         RebuildReminderSections(force: true);
-        EmptyState.Visibility = _reminders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyState.Visibility = ReminderList.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);
         var archived = _view.Kind == NavKind.Smart && _view.Key is "completed" or "deleted";
         var canAdd = _view.Kind == NavKind.List || (_view.Kind == NavKind.Smart && _view.Key is "today" or "all");
         EmptyStateIcon.Glyph = searching ? "\uE721" : archived ? (_view.Key == "completed" ? "\uE73E" : "\uE74D") : "\uE90C";
         EmptyStateAction.Content = L10n.Get(searching ? "ClearSearch" : "AddReminder");
-        EmptyStateAction.Visibility = searching || canAdd ? Visibility.Visible : Visibility.Collapsed;
+        EmptyStateAction.Visibility = searching || (canAdd && !_bulkEditing) ? Visibility.Visible : Visibility.Collapsed;
         EmptyStateTitle.Text = searching ? L10n.Get("NoMatchingReminders") : L10n.Get("NoRemindersHere");
         EmptyStateMessage.Text = searching ? L10n.Get("SearchEmptyDescription")
             : archived
@@ -477,11 +493,27 @@ public sealed partial class MainWindow : Window
 
     private void SetReminderRows(IEnumerable<ReminderItem> rows)
     {
+        if (_demo)
+        {
+            var children = _demoRows.Where(row => row.ParentId != null && !row.Deleted).ToLookup(row => row.ParentId);
+            foreach (var row in _demoRows)
+            {
+                row.ChildTotal = children[row.Id].Count();
+                row.ChildDone = children[row.Id].Count(child => child.Completed);
+            }
+        }
         var selectedId = _selected?.Id;
         var preserveEditor = _detailDirty && _selected is not null;
         _regrouping = true;
         try { _reminders.Clear(); foreach (var row in rows) _reminders.Add(row); }
         finally { _regrouping = false; }
+        _reminderDate = DateTime.Today;
+        if (IsCalendar)
+        {
+            RefreshCalendar();
+            if (selectedId is not null && !preserveEditor) ShowDetail(_reminders.FirstOrDefault(row => row.Id == selectedId));
+            return;
+        }
         if (!string.IsNullOrWhiteSpace(SearchBox.Text) || _view.Kind == NavKind.Tag)
         {
             var byId = _reminders.ToDictionary(row => row.Id);
@@ -495,7 +527,6 @@ public sealed partial class MainWindow : Window
                 }
             }
         }
-        _reminderDate = DateTime.Today;
         UpdateRows();
         if (selectedId is not null)
         {
@@ -508,29 +539,44 @@ public sealed partial class MainWindow : Window
     }
     private void RebuildReminderSections(bool force = false)
     {
-        var families = ReminderHierarchy.Build(_reminders, _collapsedSubtasks);
+        var families = ReminderHierarchy.Build(_bulkEditing
+            ? _reminders.Where(row => !row.Deleted && !row.Completed) : _reminders, _collapsedSubtasks);
         List<ReminderItem> Visible(ReminderFamily<ReminderItem> family) => family.Rows.Where(row => !row.Hidden).Select(row =>
         {
-            row.Item.ConfigureHierarchy(row.Depth, row.HasChildren, !_collapsedSubtasks.Contains(row.Item.Id)); return row.Item;
+            row.Item.ConfigureHierarchy(row.Depth, row.HasChildren, !_collapsedSubtasks.Contains(row.Item.Id), _bulkEditing);
+            return row.Item;
         }).ToList();
+        string signature;
+        List<ReminderSection>? sections = null;
         if (_view.Kind != NavKind.Smart || _view.Key is not ("today" or "upcoming"))
         {
-            var flatSignature = ReminderHierarchy.FlatSignature(families);
-            if (!force && flatSignature == _sectionSignature) return;
-            _regrouping = true;
-            try { var visible = families.SelectMany(Visible).ToList(); SetReminderListItemsSource(visible); ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); _sectionSignature = flatSignature; }
-            finally { _regrouping = false; }
-            return;
+            signature = ReminderHierarchy.FlatSignature(families);
+            if (!force && signature == _sectionSignature) return;
         }
-        var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
-        var signature = JsonSerializer.Serialize(groups.Select(group => new { group.Section, Ids = group.Items.SelectMany(family => family.Rows).Select(row => new { row.Item.Id, row.Hidden, row.Depth }) }));
-        if (!force && signature == _sectionSignature) return;
+        else
+        {
+            var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
+            signature = JsonSerializer.Serialize(groups.Select(group => new { group.Section, Ids = group.Items.SelectMany(family => family.Rows).Select(row => new { row.Item.Id, row.Hidden, row.Depth }) }));
+            if (!force && signature == _sectionSignature) return;
+            sections = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
+        }
+        // The grouped view drops selection as soon as its source changes. Reapply
+        // only IDs still visible after a sync, search, sort or subtask collapse.
+        var checkedIds = _bulkEditing ? ReminderList.SelectedItems.OfType<ReminderItem>().Select(row => row.Id).ToHashSet() : null;
         _regrouping = true;
         try
         {
-            _sectionView.Source = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
-            SetReminderListItemsSource(_sectionView.View);
-            ReminderList.SelectedItem = _reminders.FirstOrDefault(row => row.Id == _selected?.Id);
+            if (sections is not null) _sectionView.Source = sections;
+            SetReminderListItemsSource(sections is null ? families.SelectMany(Visible).ToList() : _sectionView.View);
+            var visible = ReminderList.Items.OfType<ReminderItem>();
+            if (checkedIds is null)
+                ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id);
+            else
+            {
+                ReminderList.SelectedItems.Clear();
+                foreach (var row in visible.Where(row => checkedIds.Contains(row.Id))) ReminderList.SelectedItems.Add(row);
+                UpdateBulkEditor();
+            }
             _sectionSignature = signature;
         }
         finally { _regrouping = false; }
@@ -582,6 +628,7 @@ public sealed partial class MainWindow : Window
         var accountEpoch = _accountEpoch;
         try
         {
+            await RefreshDesktopAsync();
             var status = await _sync.CallAsync("sync_status", new { });
             if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
             _settingsSyncStatusChanged?.Invoke(status);
@@ -604,11 +651,11 @@ public sealed partial class MainWindow : Window
         try
         {
             var manager = AppNotificationManager.Default;
-            manager.NotificationInvoked += NotificationInvoked;
+            manager.NotificationInvoked += AlertInvoked;
             try { manager.Register(); }
             catch
             {
-                manager.NotificationInvoked -= NotificationInvoked;
+                manager.NotificationInvoked -= AlertInvoked;
                 throw;
             }
             _notificationsRegistered = true;
@@ -622,9 +669,6 @@ public sealed partial class MainWindow : Window
             AppLog.Error("Notification registration failed; local delivery will still be attempted", error);
         }
     }
-
-    private void NotificationInvoked(AppNotificationManager sender, AppNotificationActivatedEventArgs args)
-        => DispatcherQueue.TryEnqueue(() => { if (!_windowClosed) ShowMainWindow(); });
 
     private async Task CheckNotificationsAsync()
     {
@@ -648,8 +692,9 @@ public sealed partial class MainWindow : Window
                 try
                 {
                     var (title, body) = NotificationText(toast);
-                    if (!TryShowNotification(title, body)) continue;
-                    await sync.CallAsync("ack_notification", new { items = toast.GetProperty("items") });
+                    var tokens = toast.GetProperty("tokens");
+                    if (!TryShowNotification(title, body, tokens: tokens)) continue;
+                    await sync.CallAsync("ack_notification", new { tokens });
                 }
                 catch (Exception error) { AppLog.Error("Could not deliver or acknowledge notification", error); }
             }
@@ -669,7 +714,7 @@ public sealed partial class MainWindow : Window
             if (row.Completed || row.Deleted || !DateTimeOffset.TryParse(row.DueDate, CultureInfo.InvariantCulture,
                 DateTimeStyles.AssumeLocal, out var due)) continue;
             due = due.ToLocalTime();
-            if (row.AllDay ? due.LocalDateTime.Date.AddHours(9) > now.LocalDateTime : due > now) continue;
+            if (row.AllDay ? due.LocalDateTime.Date.AddMinutes(AllDayMinutes) > now.LocalDateTime : due > now) continue;
             try
             {
                 var body = L10n.Format(row.AllDay ? "NotifyAllDayDate" : "NotifyTimedDate", due);
@@ -935,8 +980,15 @@ public sealed partial class MainWindow : Window
             RestoreNavigationSelection();
             if (!await ConfirmLeaveDetailAsync()) return;
         }
+        SetBulkEditing(false);
         _reminderLoads.Invalidate();
+        if (IsCalendar) ClearCalendar();
         _view = target;
+        if (IsCalendar)
+        {
+            _searchTimer.Stop();
+            OpenCalendar();
+        }
         RestoreNavigationSelection();
         ViewTitle.Text = _view.Label;
         ViewSubtitle.Text = _view.Kind == NavKind.Tag ? L10n.Get("FilteredByTag") : "";
@@ -1057,17 +1109,23 @@ public sealed partial class MainWindow : Window
     private async void ShowCompleted_Toggled(object sender, RoutedEventArgs e) { if (Root.IsLoaded) await LoadRemindersAsync(); }
     private async void Complete_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not CheckBox checkbox || checkbox.DataContext is not ReminderItem reminder) return;
-        if (!_completing.Add(reminder.Id)) return;
+        if (sender is not CheckBox checkbox) return;
+        var reminder = checkbox.DataContext is AgendaItem entry ? entry.Reminder : checkbox.DataContext as ReminderItem;
+        if (reminder is null || !_completing.Add(reminder.Id)) return;
         checkbox.IsEnabled = false;
         var completed = reminder.Completed;
         var saved = false;
         try
         {
-            if (_demo) CompleteDemoFamily(reminder, completed);
+            if (completed)
+            {
+                if (_demo) reminder.Completed = false;
+                await ApplyActionsAsync([reminder], "complete");
+            }
+            else if (_demo) CompleteDemoFamily(reminder, false);
             else await _sync.CallAsync("update_reminder", new { id = reminder.Id, completed });
             saved = true;
-            if (completed) await AnimateCompletionAsync(reminder);
+            if (completed && !IsCalendar) await AnimateCompletionAsync(reminder);
             _completing.Remove(reminder.Id);
             if (_demo) { LoadDemoRows(); await RefreshDesktopWidgetAsync(); } else await RefreshAllAsync();
         }
@@ -1078,7 +1136,8 @@ public sealed partial class MainWindow : Window
 
     private async void ReminderList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_regrouping) return;
+        if (_regrouping || IsCalendar) return;
+        if (_bulkEditing) { UpdateBulkEditor(); return; }
         var target = ReminderList.SelectedItem as ReminderItem;
         if (target?.Id == _selected?.Id) return;
         if (_savingDetail || _detailTransition || _dialogOpen) { RestoreReminderSelection(); return; }
@@ -1178,12 +1237,7 @@ public sealed partial class MainWindow : Window
         {
             var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("DeleteReminder"), Content = L10n.Format("DeleteReminderDetails", target.DisplayTitle), PrimaryButtonText = L10n.Get("Delete"), CloseButtonText = L10n.Get("Cancel"), DefaultButton = ContentDialogButton.Close };
             if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-            if (_demo)
-            {
-                var children = DemoDescendants(target.Id); target.Deleted = true;
-                foreach (var child in children) child.Deleted = true;
-            }
-            else await _sync.CallAsync("delete_reminder", new { id = target.Id });
+            await ApplyActionsAsync([target], "delete");
             if (_selected?.Id == target.Id) ShowDetail(null);
             await LoadRemindersAsync();
         }
@@ -1192,7 +1246,14 @@ public sealed partial class MainWindow : Window
     }
     private async void Add_Click(object sender, RoutedEventArgs e) => await ShowNewReminderAsync();
     private async void NewAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; await ShowNewReminderAsync(); }
-    private void SearchAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; if (!_dialogOpen && AuthGate.Visibility == Visibility.Collapsed && SetupGuide.Visibility == Visibility.Collapsed && WelcomeScreen.Visibility == Visibility.Collapsed && !AppTourActive) RevealSearch(); }
+    private async void SearchAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        args.Handled = true;
+        if (AuthGate.Visibility != Visibility.Collapsed || SetupGuide.Visibility != Visibility.Collapsed
+            || WelcomeScreen.Visibility != Visibility.Collapsed || AppTourActive || _dialogOpen) return;
+        if (IsCalendar) await SelectViewAsync(new(L10n.Get("AllNavigationViewItem/Content"), "", NavKind.Smart, "all"));
+        if (!IsCalendar) RevealSearch();
+    }
     private async void SettingsAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; await ShowSettingsAsync(); }
     private async Task ResolveConflictsAsync()
     {
@@ -1203,12 +1264,13 @@ public sealed partial class MainWindow : Window
             var conflicts = await _sync.CallAsync<List<ConflictItem>>("conflicts", new { });
             foreach (var conflict in conflicts)
             {
-                var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("ResolveSyncConflict"), Content = L10n.Get("ResolveConflictDescription"), PrimaryButtonText = L10n.Get("KeepThisPC"), SecondaryButtonText = L10n.Get("KeepICloud"), CloseButtonText = L10n.Get("Later") };
+                var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("ResolveSyncConflict"), RequestedTheme = Root.RequestedTheme, Content = ConflictComparison(conflict), PrimaryButtonText = L10n.Get("KeepThisPC"), SecondaryButtonText = L10n.Get("KeepICloud"), CloseButtonText = L10n.Get("Later") };
                 var result = await dialog.ShowAsync(); if (result == ContentDialogResult.None) break;
                 await _sync.CallAsync("resolve_conflict", new { id = conflict.Id, keep = result == ContentDialogResult.Primary ? "local" : "remote" });
             }
             await RefreshAllAsync();
         }
+        catch (Exception error) { ShowInfo(L10n.Get("ResolveSyncConflict"), L10n.Error(error), InfoBarSeverity.Error); }
         finally { _dialogOpen = false; }
     }
     private void ApplyTheme(string theme)
@@ -1437,14 +1499,15 @@ public sealed partial class MainWindow : Window
         EndAppTour(remember: false);
         _statusTimer.Stop(); _notificationTimer.Stop(); _syncTimer.Stop(); _paneHoverOpenTimer.Stop(); _paneHoverCloseTimer.Stop();
         _updateTimer.Stop(); _updateLifetime.Cancel();
+        ResetDesktop();
         if (_notificationsRegistered)
         {
             try
             {
-                AppNotificationManager.Default.NotificationInvoked -= NotificationInvoked;
+                AppNotificationManager.Default.NotificationInvoked -= AlertInvoked;
                 AppNotificationManager.Default.Unregister();
             }
-            catch (Exception error) { AppLog.Error("Could not unregister notifications", error); }
+            catch (Exception error) { AppLog.Error("Notification cleanup failed", error); }
         }
         if (!_syncDisposedForUpdate) await _sync.DisposeAsync();
     }

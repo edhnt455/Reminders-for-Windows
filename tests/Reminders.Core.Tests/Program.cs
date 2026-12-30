@@ -102,6 +102,7 @@ secrets.Delete("test"); Equal<string?>(null, secrets.Session("test"), "sign out 
 var root = Path.Combine(Path.GetTempPath(), "reminders-core-tests-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(root);
 try
 {
+    await DesktopChangesChecks.RunAsync(Path.Combine(root, "desktop"), Check);
     using (var cache = new Cache(Path.Combine(root, "cache-test.db")))
     {
         cache.SetMeta("cursor", "token"); cache.SetMeta("cursor", null); Equal<string?>(null, cache.Meta("cursor"), "meta clears");
@@ -168,14 +169,15 @@ try
         finally { CultureInfo.CurrentCulture = originalCulture; }
         Equal("Due", individual[0].GetProperty("raw_title").GetString(), "notification keeps the reminder title separate");
         Equal(TimeUtil.Parse("2026-01-01T00:00:00Z"), individual[0].GetProperty("due_at").GetDateTimeOffset(), "notification preserves due instant");
-        Equal(1, (await Call("due_notifications", new { now = "2026-01-01T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "retry after failed delivery");
-        await Call("ack_notification", individual[0]);
+        var retry = (await Call("due_notifications", new { now = "2026-01-01T00:30:00Z" })).GetProperty("toasts");
+        Equal(individual[0].GetProperty("tokens")[0].GetString(), retry[0].GetProperty("tokens")[0].GetString(), "failed submission remains eligible");
+        await Call("ack_notification", new { tokens = individual[0].GetProperty("tokens") });
         Equal(0, (await Call("due_notifications", new { now = "2026-01-01T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "notification deduplication");
         await Call("create_reminder", new { list_id = "list", title = "Missed", due_date = "2026-01-01T00:00:00Z" });
         var singleMissed = (await Call("due_notifications", new { now = "2026-01-01T02:00:00Z" })).GetProperty("toasts");
         Equal(1, singleMissed.GetArrayLength(), "one overdue reminder yields one summary");
         Equal("1 reminder was due while you were away", singleMissed[0].GetProperty("title").GetString(), "missed summary fallback uses singular wording");
-        await Call("ack_notification", singleMissed[0]);
+        await Call("ack_notification", new { tokens = singleMissed[0].GetProperty("tokens") });
         for (var index = 0; index < 6; index++)
             await Call("create_reminder", new { list_id = "list", title = $"Reminder {index}", due_date = index < 4 ? "2026-01-01T00:00:00Z" : "2026-01-02T00:00:00Z" });
         var summaries = (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z", max_individual = 1 })).GetProperty("toasts");
@@ -185,9 +187,9 @@ try
         Equal(3, summaries[0].GetProperty("names").GetArrayLength(), "missed summary includes only the first three names");
         Equal("due", summaries[1].GetProperty("summary_kind").GetString(), "current summary kind");
         Equal(2, summaries[1].GetProperty("count").GetInt32(), "current summary count");
-        await Call("ack_notification", summaries[0]);
-        Equal(2, (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "only retry undelivered reminders");
-        await Call("ack_notification", summaries[1]);
+        await Call("ack_notification", new { tokens = summaries[0].GetProperty("tokens") });
+        Equal(1, (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z", max_individual = 1 })).GetProperty("toasts").GetArrayLength(), "only failed summary retries");
+        await Call("ack_notification", new { tokens = summaries[1].GetProperty("tokens") });
         Equal(0, (await Call("due_notifications", new { now = "2026-01-02T00:30:00Z" })).GetProperty("toasts").GetArrayLength(), "summaries also deduplicate notifications");
         await Call("update_reminder", new { id = individual[0].GetProperty("reminder_id").GetString(), due_date = "2026-01-02T00:15:00Z" });
         await Call("ack_notification", individual[0]);

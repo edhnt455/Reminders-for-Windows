@@ -20,10 +20,10 @@
     <NuGetLockFilePath>packages.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.4.11</Version>
+    <Version>1.6.0</Version>
     <Product>Reminders for Windows</Product>
     <Authors>Paul Savvas</Authors>
-    <Company>paulsavvas.com</Company>
+    <Company>Paul Savvas</Company>
     <Description>An independent native Windows client compatible with Apple iCloud Reminders.</Description>
     <PackageProjectUrl>https://paulsavvas.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Psavvas/Reminders-for-Windows</RepositoryUrl>
@@ -36,6 +36,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="Reminders.Windows.ThirdPartyNotices.md" />
     <EmbeddedResource Include="..\..\PRIVACY.md" LogicalName="Reminders.Windows.Privacy.md" />
+    <Content Include="Assets\Chime.wav" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\icon-v2.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\icon-v2.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

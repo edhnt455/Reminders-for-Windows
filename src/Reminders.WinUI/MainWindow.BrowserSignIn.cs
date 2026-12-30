@@ -10,52 +10,129 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
+    private void AppleToolbar_SizeChanged(object sender, SizeChangedEventArgs args)
+    {
+        var compact = args.NewSize.Width < 640;
+        Grid.SetRow(AppleBrowserLabel, compact ? 1 : 0);
+        Grid.SetColumn(AppleBrowserLabel, compact ? 0 : 1);
+        Grid.SetColumnSpan(AppleBrowserLabel, compact ? 4 : 1);
+        AppleToolbar.RowSpacing = compact ? 6 : 0;
+    }
+
+    private static async Task InitializeSignInViewAsync(WebView2 view, CoreWebView2Environment environment,
+        CoreWebView2ControllerOptions options, CancellationToken token)
+    {
+        // The full-window host can still be waiting for its first layout.
+        if (!view.IsLoaded)
+        {
+            var loaded = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            void OnLoaded(object sender, RoutedEventArgs args) => loaded.TrySetResult();
+            view.Loaded += OnLoaded;
+            try { await loaded.Task.WaitAsync(token); }
+            finally { view.Loaded -= OnLoaded; }
+        }
+        token.ThrowIfCancellationRequested();
+
+        // WinUI can report controller creation errors only through this
+        // event and complete EnsureCoreWebView2Async with a null core.
+        Exception? failure = null;
+        void OnInitialized(WebView2 sender, CoreWebView2InitializedEventArgs args) => failure = args.Exception;
+        view.CoreWebView2Initialized += OnInitialized;
+        try { await view.EnsureCoreWebView2Async(environment, options); }
+        finally { view.CoreWebView2Initialized -= OnInitialized; }
+        token.ThrowIfCancellationRequested();
+        if (failure is not null) throw failure;
+        if (view.CoreWebView2 is null) throw new InvalidOperationException("WebView2 did not create a sign-in controller.");
+    }
+
+    private static bool? DetectWebView2Runtime()
+    {
+        // ERROR_FILE_NOT_FOUND can also refer to another dependency. Probe
+        // only after a failure and keep the original HRESULT if probing fails.
+        try { return !string.IsNullOrWhiteSpace(CoreWebView2Environment.GetAvailableBrowserVersionString()); }
+        catch (Exception error) when (AppleSignInPolicy.IsRuntimeMissingError(error)) { return false; }
+        catch (Exception) { return null; }
+    }
+
     private async void BrowserSignIn_Click(object sender, RoutedEventArgs args)
     {
         if (_dialogOpen || _verificationBusy) return;
         _dialogOpen = true;
         var region = SelectedICloudRegion;
         using var lifetime = new CancellationTokenSource();
-        var host = new Grid { Width = Math.Clamp(Root.ActualWidth - 100, 320, 850), Height = Math.Clamp(Root.ActualHeight - 210, 300, 620) };
-        var browser = new WebView2(); host.Children.Add(browser);
-        var views = new List<WebView2> { browser };
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var host = AppleWebHost;
+        WebView2? browser = null;
+        var views = new List<WebView2>();
         var parents = new Dictionary<WebView2, WebView2>();
         var pendingPopups = new List<Task>();
-        var message = new TextBlock { Text = L10n.Get("AppleSignInInstructions"), TextWrapping = TextWrapping.Wrap };
-        var panel = new StackPanel { Spacing = 12 }; panel.Children.Add(message); panel.Children.Add(host);
-        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.ForRegion(L10n.Get("AppleSignInDialogTitle"), region), Content = panel,
-            CloseButtonText = L10n.Get("Cancel"), PrimaryButtonText = L10n.Get("ContinueInApp"), IsPrimaryButtonEnabled = false,
-            SecondaryButtonText = L10n.Get("Reload"), IsSecondaryButtonEnabled = false };
-        dialog.Resources["ContentDialogMaxWidth"] = 1000d;
+        var openLabel = L10n.Get("ContinueInApp");
+        var instructions = L10n.Format("AppleSignInInstructions", openLabel);
+        var address = new Uri(region.RemindersUrl).Host;
 #if DEBUG
-        if (AppleSignInPreview.Enabled) dialog.Title = L10n.Get("AccountFreePopupTest");
+        if (AppleSignInPreview.Enabled) address = L10n.Get("AccountFreePopupTest");
 #endif
+        var status = instructions;
+        void SetStatus(string text)
+        {
+            status = text;
+            AppleBrowserLabel.Text = $"{address}  ·  {text}";
+        }
+        AppleBack.Content = L10n.Get("Back");
+        AppleReload.Content = L10n.Get("Reload");
+        AppleOpen.Content = openLabel;
         var importing = false; var finished = false; var closed = false; var remindersObserved = false;
         var authHeaders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         Task import = Task.CompletedTask; Task initialization = Task.CompletedTask;
         CoreWebView2Environment? environment = null;
         CoreWebView2ControllerOptions? options = null;
 
-        void NavigateStart()
+        void UpdateAddress(WebView2 view)
+        {
+            if (closed || view.Visibility != Visibility.Visible || !Uri.TryCreate(view.CoreWebView2.Source, UriKind.Absolute, out var uri)
+                || !region.IsAppleUri(uri)) return;
+            address = uri.Host;
+            SetStatus(status);
+        }
+
+        void NavigateStart(WebView2 view)
         {
 #if DEBUG
-            if (AppleSignInPreview.Enabled) { browser.CoreWebView2.NavigateToString(AppleSignInPreview.Html); return; }
+            if (AppleSignInPreview.Enabled) { view.CoreWebView2.NavigateToString(AppleSignInPreview.Html); return; }
 #endif
-            browser.CoreWebView2.Navigate(region.RemindersUrl);
+            view.CoreWebView2.Navigate(region.RemindersUrl);
         }
 
         void ShowFailure(AppleSignInFailure failure)
         {
             AppLog.Info(failure.Diagnostic);
-            if (!closed && !finished) message.Text = L10n.Message(failure.Message);
+            if (!closed && !finished)
+            {
+                AppleBrowserProgress.Visibility = Visibility.Collapsed;
+                var message = L10n.Message(failure.Message);
+                if (failure.RuntimeSetupCode is { } code)
+                {
+                    SetStatus(code);
+                    AppleRuntimeHelp.Visibility = Visibility.Visible;
+                    AppleRuntimeMessage.Text = message;
+                }
+                else SetStatus(message);
+            }
+        }
+
+        void RemoveView(WebView2 view)
+        {
+            host.Children.Remove(view); views.Remove(view); view.Close();
         }
 
         void ReturnToParent(WebView2 view)
         {
             if (!parents.Remove(view, out var parent)) return;
-            host.Children.Remove(view); views.Remove(view); view.Close();
+            RemoveView(view);
             parent.Visibility = Visibility.Visible;
-            dialog.SecondaryButtonText = parents.ContainsKey(parent) ? L10n.Get("Back") : L10n.Get("Reload");
+            UpdateAddress(parent);
+            AppleBrowserProgress.Visibility = Visibility.Collapsed;
+            parent.Focus(FocusState.Programmatic);
         }
 
         void CheckNavigation(CoreWebView2NavigationCompletedEventArgs e)
@@ -72,6 +149,8 @@ public sealed partial class MainWindow
             core.Settings.IsPasswordAutosaveEnabled = false; core.Settings.IsGeneralAutofillEnabled = false;
             core.NavigationStarting += (_, e) =>
             {
+                if (closed) { e.Cancel = true; return; }
+                if (view.Visibility == Visibility.Visible) AppleBrowserProgress.Visibility = Visibility.Visible;
 #if DEBUG
                 // NavigateToString uses a generated URI. This fixture contains
                 // only local markup and a blank child; there are no remote links.
@@ -83,16 +162,21 @@ public sealed partial class MainWindow
                     ShowFailure(new(new("AppleSignInNavigationBlocked"), "apple sign-in: stage=navigation blocked_destination"));
                 }
             };
-            core.NavigationCompleted += (_, e) => CheckNavigation(e);
+            core.SourceChanged += (_, _) => UpdateAddress(view);
+            core.NavigationCompleted += (_, e) =>
+            {
+                if (!closed && !importing && view.Visibility == Visibility.Visible) AppleBrowserProgress.Visibility = Visibility.Collapsed;
+                CheckNavigation(e);
+            };
             core.FrameCreated += (_, e) => e.Frame.NavigationCompleted += (_, completion) => CheckNavigation(completion);
             core.NewWindowRequested += (_, e) =>
             {
                 e.Handled = true;
-                if (closed || importing || !AppleSignInPolicy.IsPopupUri(e.Uri, region)) return;
+                if (closed || importing || views.Count >= 4 || !AppleSignInPolicy.IsPopupUri(e.Uri, region)) return;
                 var deferral = e.GetDeferral();
                 pendingPopups.Add(OpenPopupAsync(view, e, deferral));
             };
-            core.WindowCloseRequested += (_, _) => ReturnToParent(view);
+            core.WindowCloseRequested += (_, _) => { if (!closed) ReturnToParent(view); };
             core.PermissionRequested += (_, e) => e.State = CoreWebView2PermissionState.Deny;
             core.WebResourceResponseReceived += (_, e) =>
             {
@@ -117,25 +201,42 @@ public sealed partial class MainWindow
             };
         }
 
+        async Task<WebView2> AddViewAsync()
+        {
+            var view = new WebView2();
+            views.Add(view);
+            try
+            {
+                host.Children.Add(view);
+                await InitializeSignInViewAsync(view, environment!, options!, lifetime.Token);
+                return view;
+            }
+            catch
+            {
+                RemoveView(view);
+                throw;
+            }
+        }
+
         async Task OpenPopupAsync(WebView2 parent, CoreWebView2NewWindowRequestedEventArgs e, global::Windows.Foundation.Deferral deferral)
         {
             WebView2? child = null;
             try
             {
-                child = new WebView2(); views.Add(child); host.Children.Add(child);
-                await child.EnsureCoreWebView2Async(environment!, options!);
+                child = await AddViewAsync();
                 if (closed) return;
                 Configure(child);
                 // Assign the child to the request, rather than navigating the
                 // parent. This preserves window.opener and Apple's messages.
                 e.NewWindow = child.CoreWebView2;
                 parents.Add(child, parent); parent.Visibility = Visibility.Collapsed;
-                dialog.SecondaryButtonText = L10n.Get("Back");
+                child.Focus(FocusState.Programmatic);
                 AppLog.Info("apple sign-in: stage=popup opened");
             }
+            catch (OperationCanceledException) when (closed) { }
             catch (Exception error)
             {
-                if (child is not null) { host.Children.Remove(child); views.Remove(child); child.Close(); }
+                if (child is not null) RemoveView(child);
                 ShowFailure(new(new("AppleSignInPopupFailed"),
                     $"apple sign-in: stage=popup type={error.GetType().Name} hresult=0x{error.HResult:X8}"));
             }
@@ -178,8 +279,9 @@ public sealed partial class MainWindow
             try
             {
                 importing = true;
-                message.Text = L10n.Get("AppleSignInConnecting");
-                dialog.IsPrimaryButtonEnabled = false; dialog.IsSecondaryButtonEnabled = false;
+                SetStatus(L10n.Get("AppleSignInConnecting"));
+                AppleBrowserProgress.Visibility = Visibility.Visible;
+                AppleOpen.IsEnabled = AppleReload.IsEnabled = false;
                 AppLog.Info("apple sign-in: stage=import started");
                 var cookies = await core.CookieManager.GetCookiesAsync("");
                 var state = new JsonObject
@@ -196,19 +298,44 @@ public sealed partial class MainWindow
                 finished = true;
                 AppLog.Info("apple sign-in: stage=import completed");
                 PasswordBox.Password = ""; CodeBox.Text = "";
-                dialog.Hide();
+                done.TrySetResult();
             }
             catch (OperationCanceledException) when (closed) { }
             catch (Exception error) { ShowFailure(AppleSignInPolicy.ImportFailure(error)); }
             finally
             {
                 importing = false;
-                if (!closed && !finished) { dialog.IsPrimaryButtonEnabled = true; dialog.IsSecondaryButtonEnabled = true; }
+                if (!closed && !finished)
+                {
+                    AppleBrowserProgress.Visibility = Visibility.Collapsed;
+                    AppleOpen.IsEnabled = AppleReload.IsEnabled = true;
+                }
             }
         }
 
         async Task InitializeAsync()
         {
+            AppleReload.IsEnabled = AppleOpen.IsEnabled = false;
+            AppleRuntimeHelp.Visibility = Visibility.Collapsed;
+            AppleBrowserProgress.Visibility = Visibility.Visible;
+            SetStatus(instructions);
+            var step = AppleSignInStartupStep.Sync;
+
+            async Task<WebView2> CreateBrowserAsync(string folder)
+            {
+                step = AppleSignInStartupStep.Folder;
+                Directory.CreateDirectory(folder);
+                step = AppleSignInStartupStep.Environment;
+                environment = await CoreWebView2Environment.CreateWithOptionsAsync(null, folder, new CoreWebView2EnvironmentOptions());
+                lifetime.Token.ThrowIfCancellationRequested();
+                step = AppleSignInStartupStep.Options;
+                options = environment.CreateCoreWebView2ControllerOptions();
+                options.ProfileName = region == ICloudRegion.MainlandChina ? "AppleSignInChina" : "AppleSignIn";
+                options.IsInPrivateModeEnabled = true;
+                step = AppleSignInStartupStep.Controller;
+                return await AddViewAsync();
+            }
+
             try
             {
                 // The backend must be ready even when this is opened before a
@@ -217,61 +344,110 @@ public sealed partial class MainWindow
                 if (!AppleSignInPreview.Enabled)
 #endif
                 await _sync.StartAsync(lifetime.Token);
+                if (closed) return;
+                step = AppleSignInStartupStep.Folder;
                 var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemindersForWindows", "AppleSignIn");
 #if DEBUG
                 if (AppleSignInPreview.Enabled && Environment.GetEnvironmentVariable("REMINDERS_DATA_DIR") is { Length: > 0 } previewData)
                     folder = Path.Combine(previewData, "WebView2");
 #endif
-                environment = await CoreWebView2Environment.CreateWithOptionsAsync(null, folder, new CoreWebView2EnvironmentOptions());
+                try { browser = await CreateBrowserAsync(folder); }
+                catch (Exception error) when (!closed && AppleSignInPolicy.CanRetryWithAlternateFolder(step, error))
+                {
+                    // Retry once in a separate, bounded location. Never delete
+                    // the original folder or fall back to a regular profile.
+                    AppLog.Info(AppleSignInPolicy.InitializationFailure(step, error).Diagnostic + " retry=alternate_folder");
+                    browser = await CreateBrowserAsync(folder + "-Recovery");
+                }
                 if (closed) return;
-                options = environment.CreateCoreWebView2ControllerOptions(); options.ProfileName = region == ICloudRegion.MainlandChina ? "AppleSignInChina" : "AppleSignIn"; options.IsInPrivateModeEnabled = true;
-                await browser.EnsureCoreWebView2Async(environment, options);
-                if (closed) return;
+                step = AppleSignInStartupStep.Configure;
                 Configure(browser);
-                dialog.IsPrimaryButtonEnabled = true; dialog.IsSecondaryButtonEnabled = true;
+                step = AppleSignInStartupStep.Navigate;
                 AppLog.Info("apple sign-in: stage=page opening handoff=2");
-                NavigateStart();
+                NavigateStart(browser);
+                AppleOpen.IsEnabled = AppleReload.IsEnabled = true;
             }
             catch (OperationCanceledException) when (closed) { }
             catch (Exception error)
             {
-                ShowFailure(new(new("AppleSignInCouldNotOpen"),
-                    $"apple sign-in: stage=initialization type={error.GetType().Name} hresult=0x{error.HResult:X8}"));
+                if (closed) return;
+                if (browser is not null) { RemoveView(browser); browser = null; }
+                var detected = step == AppleSignInStartupStep.Environment ? DetectWebView2Runtime() : null;
+                ShowFailure(AppleSignInPolicy.InitializationFailure(step, error, detected));
+                AppleReload.IsEnabled = true;
             }
         }
 
-        dialog.Opened += (_, _) => initialization = InitializeAsync();
-        dialog.Closing += (_, _) => { closed = true; lifetime.Cancel(); };
-        dialog.PrimaryButtonClick += (_, e) =>
+        void EndSignIn()
         {
-            e.Cancel = true;
+            closed = true;
+            lifetime.Cancel();
+            done.TrySetResult();
+        }
+        void WindowClosed(object sender, WindowEventArgs e) => EndSignIn();
+        void GoBack(object sender, RoutedEventArgs e)
+        {
+            if (closed || finished) return;
+            var current = views.LastOrDefault(v => v.Visibility == Visibility.Visible);
+            if (current is not null && parents.ContainsKey(current)) ReturnToParent(current);
+            else EndSignIn();
+        }
+        void OpenInApp(object sender, RoutedEventArgs e)
+        {
             if (importing || closed || finished) return;
+#if DEBUG
+            if (AppleSignInPreview.Enabled) return;
+#endif
             var current = views.LastOrDefault(v => v.Visibility == Visibility.Visible);
             if (current?.CoreWebView2 is not { } core) return;
             AppLog.Info("apple sign-in: stage=import manual_continue");
             import = QueueCookieImportAsync(import, core);
-        };
-        dialog.SecondaryButtonClick += (_, e) =>
+        }
+        void Reload(object sender, RoutedEventArgs e)
         {
-            e.Cancel = true;
+            if (closed || finished || importing || !initialization.IsCompleted) return;
+            if (browser is null) { initialization = InitializeAsync(); return; }
             var current = views.LastOrDefault(v => v.Visibility == Visibility.Visible);
-            if (current is not null && parents.ContainsKey(current)) { ReturnToParent(current); return; }
-            authHeaders.Clear(); remindersObserved = false; message.Text = L10n.Get("AppleSignInInstructions");
+            SetStatus(instructions);
+            if (current is not null && parents.ContainsKey(current)) { current.CoreWebView2.Reload(); return; }
+            authHeaders.Clear(); remindersObserved = false;
             AppLog.Info("apple sign-in: stage=page reload");
-            NavigateStart();
-        };
-        try { await dialog.ShowAsync(); }
+            NavigateStart(browser);
+        }
+        var navigationEnabled = Navigation.IsEnabled;
+        Closed += WindowClosed;
+        AppleBack.Click += GoBack;
+        AppleOpen.Click += OpenInApp;
+        AppleReload.Click += Reload;
+        try
+        {
+            Navigation.IsEnabled = false;
+            SignInChoices.Visibility = Visibility.Collapsed;
+            AppleBrowser.Visibility = Visibility.Visible;
+            AppleBack.Focus(FocusState.Programmatic);
+            initialization = InitializeAsync();
+            await done.Task;
+        }
         finally
         {
+            Closed -= WindowClosed;
+            AppleBack.Click -= GoBack;
+            AppleOpen.Click -= OpenInApp;
+            AppleReload.Click -= Reload;
             closed = true; lifetime.Cancel();
             try { await initialization; await Task.WhenAll(pendingPopups); await import; }
             finally
             {
                 _dialogOpen = false;
+                host.Children.Clear();
                 foreach (var view in views.ToArray()) view.Close();
+                AppleBrowser.Visibility = Visibility.Collapsed;
+                Navigation.IsEnabled = navigationEnabled;
+                SignInChoices.Visibility = Visibility.Visible;
+                if (!_windowClosed && !finished && sender is Control origin) origin.Focus(FocusState.Programmatic);
             }
         }
-        if (finished) { _lastSignInFailure = null; await BootAsync(); }
+        if (finished && !_windowClosed) { _lastSignInFailure = null; await BootAsync(); }
     }
 
     private static JsonArray JsonSerializerNode(IEnumerable<CoreWebView2Cookie> cookies, ICloudRegion region) => new(cookies

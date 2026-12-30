@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppNotifications;
@@ -34,7 +35,7 @@ public sealed partial class MainWindow
         catch (Exception error) { return (null, $"{L10n.Get("NotifyUnknown")} (0x{error.HResult:X8})"); }
     }
 
-    private bool TryShowNotification(string title, string body, bool test = false)
+    private bool TryShowNotification(string title, string body, bool test = false, JsonElement tokens = default)
     {
         var permission = ReadPermission();
         var availability = permission.Setting switch
@@ -45,7 +46,26 @@ public sealed partial class MainWindow
         };
         var delivery = NotificationDelivery.Send(availability, () =>
         {
-            var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
+            var builder = new AppNotificationBuilder().AddText(title).AddText(body);
+            switch (_settings.Number("sound"))
+            {
+                case 1: builder.SetAudioEvent(AppNotificationSoundEvent.Reminder); break;
+                case 2: builder.SetAudioEvent(AppNotificationSoundEvent.IM); break;
+                case 3: builder.MuteAudio(); break;
+                case 4 when DesktopIntegration.Packaged:
+                    builder.SetAudioUri(new Uri("ms-appx:///Assets/Chime.wav"));
+                    break;
+            }
+            if (tokens.ValueKind == JsonValueKind.Array && tokens.GetArrayLength() == 1)
+            {
+                var token = tokens[0].GetString()!;
+                void Add(string label, string action) => builder.AddButton(new AppNotificationButton(L10n.Get(label))
+                    .AddArgument("action", action).AddArgument("token", token));
+                Add("CompleteAction", "complete");
+                Add("SnoozeAction", "snooze");
+                Add("ReminderSectionTomorrow", "tomorrow");
+            }
+            var notification = builder.BuildNotification();
             AppNotificationManager.Default.Show(notification);
             return notification.Id;
         }, () => _tray?.TryNotify(title, body) == true);

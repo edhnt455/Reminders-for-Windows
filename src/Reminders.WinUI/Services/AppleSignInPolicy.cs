@@ -4,10 +4,47 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Reminders.Windows.Services;
 
-internal sealed record AppleSignInFailure(PresentationMessage Message, string Diagnostic);
+internal sealed record AppleSignInFailure(PresentationMessage Message, string Diagnostic, string? RuntimeSetupCode = null);
+internal enum AppleSignInStartupStep { Sync, Folder, Environment, Options, Controller, Configure, Navigate }
 
 internal static class AppleSignInPolicy
 {
+    public static bool CanRetryWithAlternateFolder(AppleSignInStartupStep step, Exception error)
+    {
+        if (step == AppleSignInStartupStep.Folder) return error is IOException or UnauthorizedAccessException;
+        if (step is not (AppleSignInStartupStep.Environment or AppleSignInStartupStep.Controller)) return false;
+
+        // A browser process with different options can still own the folder
+        // after a view closes. WinUI sometimes only reports E_FAIL or no core.
+        return (uint)error.HResult switch
+        {
+            0x80070005 or 0x80070020 or 0x80070021 => true, // Access denied or locked
+            0x80070050 or 0x800700B7 or 0x80070570 => true, // Conflicting file or corruption
+            0x8007139F or 0x80004005 => true, // ERROR_INVALID_STATE or E_FAIL
+            _ => step == AppleSignInStartupStep.Controller && error is InvalidOperationException
+        };
+    }
+
+    public static bool IsRuntimeMissingError(Exception error) =>
+        (uint)error.HResult is 0x80070002 or 0x8007064E; // FILE_NOT_FOUND or PRODUCT_UNINSTALLED
+
+    public static AppleSignInFailure InitializationFailure(AppleSignInStartupStep step, Exception error, bool? runtimeDetected = null)
+    {
+        var hresult = $"0x{error.HResult:X8}";
+        var diagnostic = $"apple sign-in: stage=initialization step={step} type={error.GetType().Name} hresult={hresult}";
+        if (runtimeDetected.HasValue) diagnostic += $" runtime_detected={runtimeDetected.Value}";
+        if (step == AppleSignInStartupStep.Environment && runtimeDetected != true && IsRuntimeMissingError(error))
+            return new(new("AppleSignInRuntimeUnavailable"), diagnostic, hresult);
+
+        var message = step switch
+        {
+            AppleSignInStartupStep.Sync => new PresentationMessage("SyncServiceUnavailable"),
+            AppleSignInStartupStep.Navigate => new PresentationMessage("AppleSignInNavigationFailed"),
+            _ => new PresentationMessage("AppleSignInCouldNotOpen", hresult)
+        };
+        return new(message, diagnostic);
+    }
+
     public static bool IsRemindersResponse(Uri uri, int status, ICloudRegion? region = null)
     {
         region ??= ICloudRegion.Worldwide;

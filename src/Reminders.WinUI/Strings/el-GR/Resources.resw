@@ -151,7 +151,7 @@
     <value>Σύνδεση της περιόδου λειτουργίας της Apple στην εφαρμογή…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Η σύνδεση της Apple δεν ήταν δυνατό να ανοίξει. Επιλέξτε Microsoft Edge WebView2 Runtime ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+    <value>Δεν ήταν δυνατό το άνοιγμα της σελίδας σύνδεσης της Apple ({0}). Φορτώστε ξανά τη σελίδα ή επιλέξτε «Πίσω» για επαλήθευση μέσω SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Είσοδος στην Apple · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>Η σελίδα της Apple ολοκλήρωσε την επαλήθευση, αλλά η εφαρμογή δεν μπόρεσε να συνδεθεί στο iCloud για αποθήκευση της περιόδου σύνδεσης. Επαναλάβετε τη φόρτωση της σύνδεσης στην Apple και δοκιμάστε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Η Apple δεν έχει ολοκληρώσει την επαλήθευση αυτής της περιόδου σύνδεσης. Ολοκληρώστε τη σύνδεση στη σελίδα της Apple και, στη συνέχεια, επιλέξτε Συνέχεια στην εφαρμογή.</value>
+    <value>Η Apple εξακολουθεί να επαληθεύει τη συνεδρία. Ολοκληρώστε τη σύνδεση στη σελίδα της Apple και δοκιμάστε ξανά.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>Ο iCloud δεν αποδέχτηκε την περίοδο λειτουργίας που επιστράφηκε από τη σελίδα της Apple. Επαναλάβετε τη φόρτωση της σύνδεσης στην Apple και δοκιμάστε ξανά.</value>
@@ -172,7 +172,7 @@
     <value>Η Apple απαιτεί ενημερωμένους iCloud όρους. Ολοκληρώστε τα στη σελίδα της Apple και μετά δοκιμάστε ξανά.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Συνδεθείτε στην παρακάτω σελίδα της Apple. Επιλέξτε Trust όταν σας προσφέρεται να θυμάστε αυτόν τον υπολογιστή. Το παράθυρο θα κλείσει όταν συνδεθεί. εάν οι υπενθυμίσεις σας εμφανίζονται εδώ, επιλέξτε Συνέχεια στην εφαρμογή.</value>
+    <value>Μόλις εμφανιστούν οι υπομνήσεις σας, επιλέξτε «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Αυτή η σελίδα δεν μπορεί να ανοίξει κατά την είσοδο στην Apple. Επιστρέψτε στη σελίδα σύνδεσης ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Η Apple περιορίζει τα αιτήματα εισόδου (HTTP 429). Περιμένετε λίγο και, στη συνέχεια, φορτώστε ξανά τη σύνδεση Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Εγκαταστήστε ή ενημερώστε το Microsoft Edge WebView2 Runtime και φορτώστε ξανά τη σελίδα. Μπορείτε επίσης να επιστρέψετε για επαλήθευση μέσω SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Η υπηρεσία σύνδεσης της Apple επέστρεψε το HTTP {0}. Επαναλάβετε τη φόρτωση της σύνδεσης Apple για να προσπαθήσετε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
@@ -335,7 +338,7 @@
     <value>Επικοινωνήστε με τον Παύλο Σάββα</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Συνέχεια στην εφαρμογή</value>
+    <value>Άνοιγμα στην εφαρμογή</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@
   </data>
   <data name="Done" xml:space="preserve">
     <value>Τέλος</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Λήψη του WebView2 από τη Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Λήψη ενημέρωσης</value>
@@ -2183,4 +2189,35 @@
   <data name="NotesOpenLink" xml:space="preserve"><value>Άνοιγμα συνδέσμου</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Επιλέξτε το κείμενο του συνδέσμου σε μία γραμμή.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>Στις Σημειώσεις μπορείτε να επεξεργαστείτε μορφοποιημένο κείμενο και λίστες, να δημιουργήσετε λίστες ελέγχου και να προσθέσετε συνδέσμους. Το περιεχόμενο αποθηκεύεται προσωρινά τοπικά.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Έξοδος από τις Υπομνήσεις</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Ελέγξτε τις εφαρμογές εκκίνησης στις ρυθμίσεις των Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Ολοκλήρωση</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Αναβολή 10 λεπτών</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Ώρα ειδοποίησης ολοήμερων υπομνήσεων</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Ήχος ειδοποίησης</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Προεπιλογή Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Παραμονή στην περιοχή ειδοποιήσεων μετά το κλείσιμο</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Γρήγορη προσθήκη από κάθε εφαρμογή</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Πλήθος εκπρόθεσμων στη γραμμή εργασιών</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Εκκίνηση με τα Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Εμφάνιση τίτλων στο γραφικό στοιχείο Σήμερα</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Ενσωμάτωση στα Windows</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Συντόμευση γρήγορης προσθήκης</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Πλήκτρα τροποποίησης</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Πλήκτρο συντόμευσης</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Επαναφορά σε {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>Η συντόμευση {0} δεν είναι διαθέσιμη. Επιλέξτε άλλη.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Δεν ήταν δυνατή η ενεργοποίηση του εικονιδίου ή της συντόμευσης.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Ημερολόγιο</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Επεξεργασία πολλών υπομνήσεων</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Επιλεγμένα ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Σήμανση</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Μετακίνηση σε λίστα</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Αναίρεση ολοκλήρωσης ή διαγραφής</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Αφαίρεση σημαίας</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Αν δεν ανοίγει η σελίδα σύνδεσης της Apple, μπορείτε να κάνετε λήψη του WebView2 αν χρειάζεται και να φορτώσετε ξανά τη σελίδα.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Επιλέξτε υπομνήσεις στη λίστα για να τις δείτε εδώ.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Αποεπιλογή της υπόμνησης «{0}»</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Επιλέξτε ημέρα στο ημερολόγιο της πλαϊνής γραμμής για προβολή ή προσθήκη υπομνήσεων. Οι κουκκίδες έχουν τα χρώματα των λιστών. Το γκρι δηλώνει ολοκλήρωση.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Ανοίξτε το μενού …, επιλέξτε υπομνήσεις στη λίστα και ελέγξτε την επιλογή σας πριν από την αποθήκευση.</value></data>
 </root>

@@ -151,7 +151,7 @@
     <value>آپ کے Apple سیشن کو ایپ سے منسلک کیا جا رہا ہے…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple سائن ان نہیں کھل سکا۔ Microsoft Edge WebView2 Runtime کو چیک کریں، یا منسوخ کریں اور متن کی تصدیق کا استعمال کریں۔</value>
+    <value>Apple سائن ان نہیں کھل سکا ({0})۔ دوبارہ کوشش کرنے کے لیے ”دوبارہ لوڈ کریں“ یا ایس ایم ایس کے ذریعے تصدیق کے لیے ”واپس“ منتخب کریں۔</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>ایپل سائن ان · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>ایپل کے صفحہ نے تصدیق مکمل کر لی، لیکن ایپ سیشن کو محفوظ کرنے کے لیے iCloud سے منسلک نہیں ہو سکی۔ Apple سائن ان کو دوبارہ لوڈ کریں اور دوبارہ کوشش کریں، یا منسوخ کریں اور متن کی توثیق کا استعمال کریں۔</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>ایپل نے اس سیشن کی توثیق مکمل نہیں کی ہے۔ ایپل کے صفحہ پر سائن ان کرنا مکمل کریں، پھر ایپ میں جاری رکھیں کو منتخب کریں۔</value>
+    <value>Apple اب بھی اس سیشن کی تصدیق کر رہا ہے۔ Apple کے صفحے پر سائن ان مکمل کر کے دوبارہ کوشش کریں۔</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud نے ایپل کے صفحہ کے ذریعہ واپس کردہ سیشن کو قبول نہیں کیا۔ Apple سائن ان کو دوبارہ لوڈ کریں اور دوبارہ کوشش کریں۔</value>
@@ -172,7 +172,7 @@
     <value>Apple کو اپ ڈیٹ کردہ iCloud شرائط درکار ہیں۔ ایپل کے صفحہ پر ان کو ختم کریں، پھر دوبارہ کوشش کریں۔</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>نیچے ایپل کے صفحے پر سائن ان کریں۔ جب اس پی سی کو یاد رکھنے کی پیشکش کی جائے تو اعتماد کا انتخاب کریں۔ منسلک ہونے پر ونڈو بند ہو جائے گی۔ اگر آپ کی یاد دہانیاں یہاں ظاہر ہوتی ہیں تو ایپ میں جاری رکھیں کو منتخب کریں۔</value>
+    <value>یاد دہانیاں نظر آنے پر «{0}» منتخب کریں۔</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>یہ صفحہ Apple سائن ان میں نہیں کھل سکتا۔ سائن ان صفحہ پر واپس جائیں یا منسوخ کریں اور متن کی تصدیق کا استعمال کریں۔</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>ایپل سائن ان کی درخواستوں کو محدود کر رہا ہے (HTTP 429)۔ تھوڑا انتظار کریں، پھر ایپل سائن ان کو دوبارہ لوڈ کریں۔</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Microsoft Edge WebView2 Runtime انسٹال یا اپ ڈیٹ کریں، پھر ”دوبارہ لوڈ کریں“ منتخب کریں۔ آپ ایس ایم ایس کے ذریعے تصدیق کے لیے واپس بھی جا سکتے ہیں۔</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>ایپل کی سائن ان سروس نے HTTP {0} واپس کر دیا۔ دوبارہ کوشش کرنے کے لیے ایپل سائن ان کو دوبارہ لوڈ کریں، یا منسوخ کریں اور متن کی توثیق کا استعمال کریں۔</value>
@@ -335,7 +338,7 @@
     <value>پال ساواس سے رابطہ کریں۔</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>ایپ میں جاری رکھیں</value>
+    <value>ایپ میں کھولیں</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@
   </data>
   <data name="Done" xml:space="preserve">
     <value>ہو گیا</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Microsoft سے WebView2 ڈاؤن لوڈ کریں</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>اپ ڈیٹ ڈاؤن لوڈ ہو رہا ہے۔</value>
@@ -2183,4 +2189,35 @@
   <data name="NotesOpenLink" xml:space="preserve"><value>لنک کھولیں</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>لنک کا متن ایک ہی سطر میں منتخب کریں۔</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>نوٹس میں فارمیٹ شدہ متن اور فہرستوں میں ترمیم کریں، چیک لسٹ بنائیں اور ویب لنک شامل کریں۔ مواد اس پی سی پر کیش ہوتا ہے۔</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>یاد دہانیاں بند کریں</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Windows کی ترتیبات میں اسٹارٹ اپ ایپس دیکھیں۔</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>مکمل کریں</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>۱۰ منٹ ملتوی کریں</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>پورے دن کے الرٹ کا وقت</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>اطلاع کی آواز</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows کی طے شدہ آواز</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>بند کرنے کے بعد سسٹم ٹرے میں چلتا رہنے دیں</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>کسی بھی ایپ سے فوری اضافہ</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>ٹاسک بار پر تاخیر کی تعداد</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Windows کے ساتھ شروع کریں</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>آج کے ویجٹ میں یاد دہانیوں کے عنوان دکھائیں</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows سے انضمام</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>فوری اضافے کا شارٹ کٹ</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>موڈیفائر کلیدیں</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>شارٹ کٹ کی کلید</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>{0} پر بحال کریں</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} دستیاب نہیں۔ دوسرا شارٹ کٹ منتخب کریں۔</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ٹرے کا آئیکن یا شارٹ کٹ فعال نہیں ہو سکا۔</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>کیلنڈر</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>متعدد یاد دہانیوں میں ترمیم کریں</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} منتخب</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>جھنڈا لگائیں</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>فہرست میں منتقل کریں</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>تکمیل یا حذف کو کالعدم کریں</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>جھنڈا ہٹائیں</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>اگر Apple کا سائن ان صفحہ نہ کھلے تو ضرورت کے مطابق WebView2 ڈاؤن لوڈ کریں اور صفحہ دوبارہ لوڈ کریں۔</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>یہاں جائزہ لینے کے لیے فہرست میں یاد دہانیاں منتخب کریں۔</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>{0} کا انتخاب ختم کریں</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>یاد دہانیاں دیکھنے یا شامل کرنے کے لیے سائیڈ بار کے کیلنڈر میں دن چنیں۔ نقطے فہرستوں کے رنگ دکھاتے ہیں۔ سرمئی رنگ تکمیل کی علامت ہے۔</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>… مینیو کھولیں، فہرست سے یاد دہانیاں منتخب کریں اور محفوظ کرنے سے پہلے اپنا انتخاب دیکھ لیں۔</value></data>
 </root>

@@ -1,6 +1,7 @@
-using Microsoft.Windows.AppLifecycle;
 using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
+using Microsoft.Windows.AppLifecycle;
+using Microsoft.Windows.AppNotifications;
 
 namespace Reminders.Windows;
 
@@ -30,6 +31,12 @@ public partial class App : Application
     {
         try
         {
+            var arguments = Environment.GetCommandLineArgs();
+            if (arguments.Contains("--widget-provider"))
+            {
+                TodayWidget.StartServer();
+                return;
+            }
             var instanceKey = "RemindersForWindows";
 #if DEBUG
             // Development sessions may intentionally use an isolated data directory.
@@ -43,7 +50,7 @@ public partial class App : Application
             // Register notification activation before reading the launch arguments.
             if (_instance.IsCurrent) _window = new MainWindow();
             var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
-            var background = activation.Kind == ExtendedActivationKind.StartupTask || Environment.GetCommandLineArgs().Contains("--background", StringComparer.OrdinalIgnoreCase);
+            var background = activation.Kind == ExtendedActivationKind.StartupTask || arguments.Contains("--background", StringComparer.OrdinalIgnoreCase) || arguments.Contains("--startup");
             if (_window is null)
             {
                 if (!background)
@@ -57,6 +64,7 @@ public partial class App : Application
 
             _instance.Activated += Instance_Activated;
             _window.Closed += (_, _) => _instance.Activated -= Instance_Activated;
+            if (activation.Data is AppNotificationActivatedEventArgs alert) _window.HandleActivation(alert);
 #if DEBUG
             if (Environment.GetCommandLineArgs().Contains("--preview-editor", StringComparer.OrdinalIgnoreCase))
                 _window.Title = Services.L10n.Get("EditorPreviewWindowTitle");
@@ -74,7 +82,7 @@ public partial class App : Application
     private void Instance_Activated(object? sender, AppActivationArguments args)
     {
         var window = _window;
-        window?.DispatcherQueue.TryEnqueue(window.ShowMainWindow);
+        window?.DispatcherQueue.TryEnqueue(() => window.HandleActivation(args.Data as AppNotificationActivatedEventArgs));
     }
 
     [DllImport("user32.dll")]

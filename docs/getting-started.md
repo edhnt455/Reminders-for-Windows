@@ -92,6 +92,16 @@ Keep the publish folder together; it contains the WinUI and .NET runtimes, SQLit
 native library, resources and `Reminders.Core.dll`. ARM64 output is under
 `dist-windows-arm64`. The Inno installer supports existing installations/updaters.
 
+Interactive Setup offers the WebView2 Runtime when missing. Leave it selected
+to download and install the runtime before launching Reminders. Silent installs
+and in-app updates skip this step. Portable users can use the
+[download link on the sign-in screen](authentication.md#apple-device-sign-in).
+
+Building Setup downloads Microsoft's Evergreen Bootstrapper and verifies its
+signature before packaging it. For offline builds, pass `-WebView2Bootstrapper`
+with the path to a previously downloaded copy. The bootstrapper still needs
+internet access on the target machine.
+
 ## Verification and troubleshooting
 
 ```powershell
@@ -103,7 +113,7 @@ dotnet build .\src\Reminders.WinUI\Reminders.WinUI.csproj -c Release -p:Platform
 Choose **Sign in with an Apple device** for Apple's hosted verification page.
 Apple offers the methods available for your account. Choose **Trust** when offered;
 the app saves the verified session in Windows Credential Manager. After sign-in,
-the window returns to the native app; use **Continue in app** if needed. Native
+the window returns to the native app. Use **Open in app** if needed. Native
 email/password sign-in also supports **Text me a code**, using the latest SMS.
 App-specific passwords cannot replace this flow. See [sign-in options](authentication.md).
 

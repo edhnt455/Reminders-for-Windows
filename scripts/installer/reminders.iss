@@ -1,9 +1,7 @@
 ; Inno Setup script for Reminders for Windows.
 ;
-; The app is built unpackaged and self-contained (WindowsPackageType=None,
-; WindowsAppSDKSelfContained=true), so installing is genuinely just laying down
-; the publish output plus shortcuts and an uninstaller. There is no runtime to
-; chain in and no Windows App SDK dependency to install first.
+; The app includes .NET and the Windows App SDK. Apple device sign-in also
+; needs the separately installed Evergreen WebView2 Runtime.
 ;
 ; Driven by scripts/build-installer.ps1, which supplies AppVersion, Arch,
 ; SourceDir, OutputDir, IconFile and LanguageDir. Do not run ISCC against this file directly.
@@ -34,7 +32,7 @@ AppId={{7C4E1E2A-9F3B-4D5C-8A61-2B0E7F9C4A13}
 AppName=Reminders for Windows
 AppVersion={#AppVersion}
 AppVerName=Reminders for Windows {#AppVersion}
-AppPublisher=paulsavvas.com
+AppPublisher=Paul Savvas
 AppPublisherURL=https://paulsavvas.com
 AppSupportURL=https://github.com/Psavvas/Reminders-for-Windows/issues
 AppUpdatesURL=https://github.com/Psavvas/Reminders-for-Windows/releases
@@ -86,12 +84,14 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 Name: "startup"; Description: "Start Reminders for Windows when I sign in"; GroupDescription: "Startup"; Flags: unchecked
+Name: "webview2"; Description: "Install Microsoft Edge WebView2 Runtime (requires internet)"; GroupDescription: "Apple device sign-in"; Check: OfferWebView2
 
 [Files]
 ; The selected resource index is installed with the same name as the portable index.
 Source: "{#SourceDir}\*"; Excludes: "\Reminders.pri,\installed-language.txt"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#SourceDir}\Reminders.pri"; DestDir: "{app}"; Flags: ignoreversion; Check: InstallLanguage('all')
 #include AddBackslash(LanguageDir) + "language-files.iss"
+Source: "{#LanguageDir}\MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Tasks: webview2
 
 [InstallDelete]
 ; Remove only this app's old shortcuts when upgrading to the new display name.
@@ -111,6 +111,7 @@ Name: "{autodesktop}\Reminders for Windows"; Filename: "{app}\Reminders.exe"; Ta
 Name: "{userstartup}\Reminders for Windows"; Filename: "{app}\Reminders.exe"; Parameters: "--background"; Tasks: startup
 
 [Run]
+Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2 Runtime..."; Tasks: webview2; Flags: skipifsilent waituntilterminated; Check: OfferWebView2; AfterInstall: CheckWebView2Install
 Filename: "{app}\Reminders.exe"; Description: "{cm:LaunchProgram,Reminders for Windows}"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\Reminders.exe"; Flags: nowait; Check: IsAppUpdate
 
@@ -131,6 +132,35 @@ begin
   for I := 1 to ParamCount do
     if CompareText(ParamStr(I), '/UPDATE') = 0 then
       Result := True;
+end;
+
+function HasWebView2(Root: Integer): Boolean;
+var
+  Version: String;
+  PackedVersion: Int64;
+begin
+  Result := RegQueryStringValue(Root,
+    'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', Version)
+    and StrToVersion(Version, PackedVersion) and (PackedVersion > 0);
+end;
+
+function WebView2Installed: Boolean;
+begin
+  { EdgeUpdate uses the 32-bit registry view for machine-wide installs. }
+  Result := HasWebView2(HKLM32) or HasWebView2(HKCU);
+end;
+
+function OfferWebView2: Boolean;
+begin
+  Result := not WizardSilent and not IsAppUpdate and not WebView2Installed;
+end;
+
+procedure CheckWebView2Install;
+begin
+  if not WebView2Installed then
+    SuppressibleMsgBox('Reminders was installed, but WebView2 setup did not finish. ' +
+      'To sign in with an Apple device, connect to the internet and use the WebView2 download link in Reminders.',
+      mbInformation, MB_OK, IDOK);
 end;
 
 procedure AddAppLanguage(const Tag, DisplayName: String);

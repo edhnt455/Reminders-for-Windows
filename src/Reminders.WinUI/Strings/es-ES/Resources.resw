@@ -151,7 +151,7 @@
     <value>Conectando su sesión de Apple a la aplicación...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>No se pudo abrir el inicio de sesión de Apple. Marque Microsoft Edge WebView2 Runtime o cancele y utilice la verificación de texto.</value>
+    <value>No se pudo abrir el inicio de sesión de Apple ({0}). Elige «Recargar» para volver a intentarlo o «Atrás» para verificar por SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Iniciar sesión con Apple · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>La página de Apple finalizó la verificación, pero la aplicación no pudo conectarse a iCloud para guardar la sesión. Vuelva a cargar el inicio de sesión de Apple e inténtelo nuevamente, o cancele y use la verificación de texto.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple no ha terminado de verificar esta sesión. Termine de iniciar sesión en la página de Apple y luego elija Continuar en la aplicación.</value>
+    <value>Apple aún está verificando esta sesión. Termina de iniciar sesión en la página de Apple y vuelve a intentarlo.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud no aceptó la sesión devuelta por la página de Apple. Vuelva a cargar el inicio de sesión de Apple e inténtelo de nuevo.</value>
@@ -172,7 +172,7 @@
     <value>Apple requiere términos iCloud actualizados. Termine los de la página de Apple y vuelva a intentarlo.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Inicie sesión en la página de Apple a continuación. Elija Confiar cuando se le ofrezca recordar esta PC. La ventana se cerrará cuando esté conectado; Si tus recordatorios aparecen aquí, elige Continuar en la aplicación.</value>
+    <value>Cuando veas tus recordatorios, elige «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Esta página no se puede abrir al iniciar sesión en Apple. Regrese a la página de inicio de sesión o cancele y use la verificación de texto.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple está limitando las solicitudes de inicio de sesión (HTTP 429). Espere un poco y luego vuelva a cargar el inicio de sesión de Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Instala o actualiza Microsoft Edge WebView2 Runtime y elige «Recargar». También puedes volver atrás para verificar por SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>El servicio de inicio de sesión de Apple devolvió HTTP {0}. Vuelve a cargar el inicio de sesión de Apple para volver a intentarlo, o cancela y usa la verificación de texto.</value>
@@ -334,7 +337,7 @@
     <value>Contactar con Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continuar en la aplicación</value>
+    <value>Abrir en la aplicación</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -550,6 +553,9 @@ También se eliminarán todas las subtareas.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Listo</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Descargar WebView2 de Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Descargando actualización</value>
@@ -2182,4 +2188,35 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="NotesOpenLink" xml:space="preserve"><value>Abrir enlace</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Selecciona el texto del enlace en una sola línea.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>En Notas puedes editar texto con formato y listas, crear listas de comprobación y añadir enlaces web. El contenido se guarda en la caché local.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Salir de Recordatorios</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Revisa las aplicaciones de inicio en la configuración de Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Completar</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Posponer 10 min</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Hora de aviso de todo el día</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Sonido de notificación</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Predeterminado de Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Seguir en la bandeja del sistema al cerrar</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Añadir desde cualquier aplicación</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Vencidos en la barra de tareas</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Mostrar títulos en el widget Hoy</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integración con Windows</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Atajo para añadir rápidamente</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Teclas modificadoras</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tecla del atajo</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Restablecer a {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} no está disponible. Elige otro atajo.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>No se pudo activar el icono de la bandeja o el atajo.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Editar varios recordatorios</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Selección ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Marcar</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Mover a una lista</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Deshacer finalización o eliminación</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Quitar marca</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Si no se abre la página de inicio de sesión de Apple, puedes descargar WebView2 si hace falta y recargar la página.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Marca recordatorios en la lista para revisarlos aquí.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Elige un día en el calendario de la barra lateral para ver o añadir recordatorios. Los puntos usan los colores de tus listas. El gris indica que se han completado.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú …, selecciona recordatorios en la lista y revisa tu selección antes de guardar.</value></data>
 </root>

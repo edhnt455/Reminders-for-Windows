@@ -15,6 +15,13 @@ internal static class PaneSizingChecks
         check(narrow.Compact && narrow.List == 647 && narrow.Details == 647, "Automatic sizing uses full-width single panes in narrow windows");
         var boundary = PaneSizing.Calculate(648, null);
         check(!boundary.Compact && boundary.List == 320 && boundary.Details == 320, "Automatic panes fit exactly at minimum width");
+        var wideCalendar = PaneSizing.CalendarHeights(balanced, 720);
+        check(wideCalendar.Month > 352 && wideCalendar.Agenda == 0, "Side-by-side calendar expands the month and reserves no bottom row");
+        var stacked = PaneSizing.CalendarHeights(narrow, 680);
+        check(stacked.Agenda >= 200 && stacked.Month >= 352 && stacked.Month + stacked.Agenda + 84 <= 680,
+            "Stacked calendar fits six weeks and the selected day's agenda");
+        var shortCalendar = PaneSizing.CalendarHeights(narrow, 400);
+        check(shortCalendar.Month == 352 && shortCalendar.Agenda == 144, "Short windows keep the agenda usable while the month scrolls");
         foreach (var fraction in new double?[] { null, 0, 0.001, 0.05, 0.2, 0.8, 0.999, 1, -1, 2, double.NaN, double.PositiveInfinity })
         {
             foreach (var width in new[] { 648d, 649, 808, 1008, 2008 })

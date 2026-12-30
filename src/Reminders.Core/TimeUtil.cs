@@ -47,5 +47,5 @@ internal static class TimeUtil
         if (allDay) instant = Anchor(TimeZoneInfo.ConvertTime(instant, Zone()).Date, Zone());
         return Iso(instant);
     }
-    public static DateTimeOffset NotifyAt(string due, bool allDay) => allDay ? Anchor(TimeZoneInfo.ConvertTime(Parse(due), Zone()).Date.AddHours(9), Zone()) : Parse(due);
+    public static DateTimeOffset NotifyAt(string due, bool allDay, int minutes = 540) => allDay ? Anchor(TimeZoneInfo.ConvertTime(Parse(due), Zone()).Date.AddMinutes(Math.Clamp(minutes, 0, 1439)), Zone()) : Parse(due);
 }

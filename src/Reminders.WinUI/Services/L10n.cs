@@ -54,10 +54,18 @@ internal static class L10n
         _ => argument.ToString()
     };
 
+    internal static bool IsPackaged
+    {
+        get
+        {
+            uint length = 0;
+            return GetCurrentPackageFullName(ref length, IntPtr.Zero) != AppModelErrorNoPackage;
+        }
+    }
+
     private static ResourceManager CreateManager()
     {
-        uint length = 0;
-        return GetCurrentPackageFullName(ref length, IntPtr.Zero) == AppModelErrorNoPackage
+        return !IsPackaged
             ? new ResourceManager(Path.Combine(AppContext.BaseDirectory, "Reminders.pri"))
             : new ResourceManager();
     }

@@ -7,7 +7,8 @@ internal sealed partial class Cache
     internal IReadOnlyList<JsonObject> Descendants(string id, bool sameFamilyOnly = false)
     {
         var root = Reminder(id);
-        var children = Query("SELECT * FROM reminders WHERE parent_id IS NOT NULL").OfType<JsonObject>()
+        if (Query("SELECT 1 FROM reminders WHERE parent_id=@p0 LIMIT 1", id).Count == 0) return [];
+        var children = Query("SELECT id,parent_id,list_id,deleted FROM reminders WHERE parent_id IS NOT NULL").OfType<JsonObject>()
             .GroupBy(row => row.Required("parent_id")).ToDictionary(group => group.Key, group => group.ToArray());
         var seen = new HashSet<string> { id }; var pending = new Queue<string>(); var result = new List<JsonObject>();
         pending.Enqueue(id);

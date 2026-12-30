@@ -16,14 +16,29 @@ public sealed partial class MainWindow
 
     private void ReminderLayout_SizeChanged(object sender, SizeChangedEventArgs args) => UpdatePaneLayout();
 
+    private void TitleLayoutChanged(object sender, SizeChangedEventArgs args)
+    {
+        if (HeaderButtons is null || ReminderHeader.ActualWidth <= 0) return;
+        // Viewbox measures the unscaled title. Give long names the whole row before
+        // falling back to ellipsis at body text size, even with the Apple toolbar.
+        var scale = 14 / ViewTitle.FontSize;
+        ViewTitle.MaxWidth = ReminderHeader.ActualWidth / scale;
+        var available = ReminderHeader.ActualWidth - HeaderButtons.ActualWidth - ReminderHeader.ColumnSpacing;
+        var stack = (IsAppleStyle && ReminderHeader.ActualWidth < 440) || ViewTitle.ActualWidth * scale > available;
+        Grid.SetColumnSpan(TitleSlot, stack ? 2 : 1);
+        ReminderHeader.RowSpacing = stack ? 6 : 0;
+        Grid.SetRow(HeaderButtons, stack ? 1 : 0);
+    }
+
     private void UpdatePaneLayout()
     {
         if (_updatingLayout || DetailsHost is null || ReminderLayout.ActualWidth <= 0) return;
         _updatingLayout = true;
         try
         {
-            var sizes = PaneSizing.Calculate(ReminderLayout.ActualWidth, GetLayoutFraction(_uiPreferences.DetailPaneFraction),
+            var sizes = PaneSizing.Calculate(ReminderLayout.ActualWidth, IsCalendar ? .43 : GetLayoutFraction(_uiPreferences.DetailPaneFraction),
                 detailSelected: _selected is not null && !_draggingPane);
+            if (_bulkEditing && sizes.Details == 0) sizes = PaneSizing.Calculate(ReminderLayout.ActualWidth, null);
             // Star columns can shrink during measure; fixed pixel columns keep the
             // parent's desired width too large to deliver a smaller SizeChanged.
             ReminderColumn.Width = new GridLength(sizes.Compact ? 1 : sizes.List, GridUnitType.Star);
@@ -32,12 +47,36 @@ public sealed partial class MainWindow
             Grid.SetColumn(DetailsHost, sizes.Compact ? 0 : 2);
             ReminderHost.MaxWidth = sizes.List;
             DetailsHost.MaxWidth = sizes.Details;
-            ReminderHost.Visibility = !sizes.Compact || _selected is null ? Visibility.Visible : Visibility.Collapsed;
-            DetailsHost.Visibility = (sizes.Compact ? _selected is not null : sizes.Details > 0) ? Visibility.Visible : Visibility.Collapsed;
-            PaneDivider.Visibility = sizes.Compact ? Visibility.Collapsed : Visibility.Visible;
+            var showList = !sizes.Compact || _selected is null;
+            ReminderHost.Visibility = !IsCalendar && showList ? Visibility.Visible : Visibility.Collapsed;
+            DetailsHost.Visibility = !_bulkEditing && (sizes.Compact || IsCalendar ? _selected is not null : sizes.Details > 0) ? Visibility.Visible : Visibility.Collapsed;
+            CalendarMonth.Visibility = IsCalendar && showList ? Visibility.Visible : Visibility.Collapsed;
+            CalendarAgenda.Visibility = IsCalendar && _selected is null ? Visibility.Visible : Visibility.Collapsed;
+            if (IsCalendar)
+            {
+                var heights = PaneSizing.CalendarHeights(sizes, ReminderLayout.ActualHeight);
+                MonthFrame.Height = heights.Month;
+                Grid.SetColumn(CalendarAgenda, sizes.Compact ? 0 : 2);
+                Grid.SetRow(CalendarAgenda, sizes.Compact ? 1 : 0);
+                CalendarAgenda.Height = sizes.Compact ? heights.Agenda : double.NaN;
+            }
+            if (_bulkEditing)
+            {
+                var below = sizes.Compact;
+                var compactOptions = below || ReminderLayout.ActualHeight < 480;
+                Grid.SetColumn(BulkEditor, below ? 0 : 2);
+                Grid.SetRow(BulkEditor, below ? 1 : 0);
+                BulkEditor.RowSpacing = below ? 6 : 12;
+                BulkOptionsScroll.MaxHeight = Math.Max(48, below ? ReminderLayout.ActualHeight * .45 - 84 : ReminderLayout.ActualHeight - 170);
+                BulkHeading.Visibility = below ? Visibility.Collapsed : Visibility.Visible;
+                BulkReview.Visibility = below ? Visibility.Collapsed : Visibility.Visible;
+                BulkActionCard.Visibility = compactOptions ? Visibility.Collapsed : Visibility.Visible;
+                BulkOperation.Visibility = compactOptions ? Visibility.Visible : Visibility.Collapsed;
+            }
+            PaneDivider.Visibility = sizes.Compact || IsCalendar ? Visibility.Collapsed : Visibility.Visible;
             ApplePaneSeparator.Visibility = IsAppleStyle && !sizes.Compact && sizes.Details > 0
                 ? Visibility.Visible : Visibility.Collapsed;
-            BackToReminders.Visibility = sizes.Compact ? Visibility.Visible : Visibility.Collapsed;
+            BackToReminders.Visibility = sizes.Compact || IsCalendar ? Visibility.Visible : Visibility.Collapsed;
             AddLabel.Visibility = IsAppleStyle || sizes.List < 400 ? Visibility.Collapsed : Visibility.Visible;
             ArrangeReminderHeader(sizes.List);
             ArrangeDetailPair(DetailDateTime, DetailTime);
@@ -49,15 +88,6 @@ public sealed partial class MainWindow
 
     private void ArrangeReminderHeader(double width)
     {
-        // Keep the full toolbar reachable even at the minimum split width.
-        var stacked = IsAppleStyle && width < 440;
-        Grid.SetRow(TitleBlock, stacked ? 1 : 0);
-        Grid.SetColumnSpan(TitleBlock, stacked ? 2 : 1);
-        Grid.SetColumn(ApplePaneButton, stacked ? 0 : 1);
-        ReminderCommands.Margin = IsAppleStyle && !stacked ? new Thickness(42, 0, 0, 0) : new Thickness(0);
-        ReminderHeader.RowSpacing = stacked ? 6 : 0;
-        ViewTitle.TextWrapping = stacked ? TextWrapping.Wrap : TextWrapping.NoWrap;
-        ViewTitle.MaxLines = stacked ? 2 : 1;
         AppleShowCompleted.MaxWidth = Math.Max(100, width * 0.55);
     }
 

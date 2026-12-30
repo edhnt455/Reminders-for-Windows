@@ -31,6 +31,7 @@ public sealed partial class MainWindow
         {
             // Local/sample accounts do not own the saved iCloud credentials.
             if (!_demo && !_sync.IsLocalDemo) await _sync.CallAsync("sign_out", new { });
+            if (_settings.Flag("widget")) await TodayWidget.RefreshAsync();
             await _sync.DisposeAsync();
             _demo = false;
             ClearAccountView();
@@ -51,6 +52,10 @@ public sealed partial class MainWindow
 
     private void ClearAccountView()
     {
+        ResetDesktop();
+        SetBulkEditing(false);
+        ClearCalendar();
+        _calendarDay = DateTimeOffset.Now;
         _accountEpoch++; _reminderLoads.Invalidate(); _navigationLoads.Invalidate();
         ShowDetail(null); _lists.Clear(); _tags.Clear(); _demoRows.Clear(); _collapsedSubtasks.Clear();
         DetailListName.Text = "";

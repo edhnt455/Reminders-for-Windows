@@ -8,6 +8,115 @@
    <ResourceDictionary>
     <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="AppleTheme.xaml"/></ResourceDictionary.MergedDictionaries>
     <DataTemplate x:Key="WrappedButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate>
+    <Style x:Key="AgendaDayStyle" TargetType="CalendarViewDayItem">
+     <Setter Property="Padding" Value="0"/>
+     <Setter Property="Template">
+      <Setter.Value>
+       <ControlTemplate TargetType="CalendarViewDayItem">
+        <!-- Keep the native date, focus and full hit area. Match the date's bottom inset. -->
+        <Grid IsHitTestVisible="False" MaxHeight="46" DataContext="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+         <VisualStateManager.VisualStateGroups>
+          <VisualStateGroup x:Name="CommonStates">
+           <VisualState x:Name="Normal"/>
+           <VisualState x:Name="PointerOver">
+            <VisualState.Setters><Setter Target="DayHover.Opacity" Value="0.65"/></VisualState.Setters>
+           </VisualState>
+           <VisualState x:Name="Pressed">
+            <VisualState.Setters><Setter Target="DayHover.Opacity" Value="1"/></VisualState.Setters>
+           </VisualState>
+          </VisualStateGroup>
+         </VisualStateManager.VisualStateGroups>
+         <Viewbox Visibility="{Binding AppleHighlights, FallbackValue=Collapsed}" Margin="0,0,0,8"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" StretchDirection="DownOnly">
+          <Grid Width="34" Height="34">
+           <Ellipse x:Name="DayHover" Fill="{ThemeResource AppleHoverBrush}" Opacity="0"/>
+           <Ellipse Visibility="{Binding AppleToday, FallbackValue=Collapsed}" Fill="{ThemeResource AppleCalendarTodayFillBrush}"/>
+           <Ellipse Visibility="{Binding AppleSelection, FallbackValue=Collapsed}" Stroke="{ThemeResource AppleCalendarBlueBrush}" StrokeThickness="1.5"/>
+          </Grid>
+         </Viewbox>
+         <Viewbox HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="1,0,1,1" StretchDirection="DownOnly">
+          <ItemsControl ItemsSource="{Binding Dots}">
+           <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="2"/></ItemsPanelTemplate>
+           </ItemsControl.ItemsPanel>
+           <ItemsControl.ItemTemplate>
+            <DataTemplate><Ellipse Width="5" Height="5" Fill="{Binding}" Stroke="{ThemeResource ControlStrokeColorDefaultBrush}" StrokeThickness="0.5"/></DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </Viewbox>
+        </Grid>
+       </ControlTemplate>
+      </Setter.Value>
+     </Setter>
+    </Style>
+    <Style x:Key="AgendaRowStyle" TargetType="ListViewItem">
+     <Setter Property="Padding" Value="0"/>
+     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+     <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <DataTemplate x:Key="AgendaTemplate" x:DataType="local:AgendaItem">
+     <Grid Padding="8,10" ColumnSpacing="10">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <CheckBox x:Uid="MarkReminderCompleteCheckBox" MinWidth="0" Width="24" IsChecked="{x:Bind Reminder.Completed, Mode=TwoWay}" Click="Complete_Click"/>
+      <StackPanel Grid.Column="1" Spacing="4">
+       <TextBlock Text="{x:Bind Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+       <Grid ColumnSpacing="6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Ellipse Width="8" Height="8" Fill="{x:Bind ListBrush}"/>
+        <TextBlock Grid.Column="1" Text="{x:Bind Subtitle}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+       </Grid>
+      </StackPanel>
+      <FontIcon Grid.Column="2" FontSize="12" Glyph="&#xE76C;" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw"/>
+     </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="AppleAgendaTemplate" x:DataType="local:AgendaItem">
+     <Grid Padding="4,0,8,0" ColumnSpacing="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <CheckBox x:Uid="AppleCompletionButton" Style="{StaticResource AppleCheckBoxStyle}" VerticalAlignment="Top" Margin="0,8,0,0"
+                IsChecked="{x:Bind Reminder.Completed, Mode=TwoWay}" Click="Complete_Click"/>
+      <StackPanel Grid.Column="1" Padding="0,10,0,12" Spacing="3">
+       <TextBlock Text="{x:Bind Title}" FontSize="16" Foreground="{ThemeResource AppleTextBrush}" TextWrapping="Wrap"/>
+       <Grid ColumnSpacing="6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Ellipse Width="8" Height="8" Fill="{x:Bind ListBrush}"/>
+        <TextBlock Grid.Column="1" Text="{x:Bind Subtitle}" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+       </Grid>
+      </StackPanel>
+      <Border Grid.Column="1" Height="1" Background="{ThemeResource AppleDividerBrush}" VerticalAlignment="Bottom"/>
+     </Grid>
+    </DataTemplate>
+    <Style x:Key="BulkRowStyle" TargetType="ListViewItem">
+     <Setter Property="Margin" Value="4,2"/>
+     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+     <Setter Property="UseSystemFocusVisuals" Value="True"/>
+     <Setter Property="Template">
+      <Setter.Value>
+       <ControlTemplate TargetType="ListViewItem">
+        <Grid x:Name="Row" Background="Transparent" CornerRadius="8">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/></Grid.ColumnDefinitions>
+         <VisualStateManager.VisualStateGroups>
+          <VisualStateGroup x:Name="CommonStates">
+           <VisualState x:Name="Normal"/>
+           <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/></VisualState.Setters></VisualState>
+           <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}"/></VisualState.Setters></VisualState>
+           <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="Highlight.Opacity" Value="1"/></VisualState.Setters></VisualState>
+           <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="Highlight.Opacity" Value="1"/><Setter Target="Row.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/></VisualState.Setters></VisualState>
+           <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Highlight.Opacity" Value="1"/><Setter Target="Row.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}"/></VisualState.Setters></VisualState>
+          </VisualStateGroup>
+         </VisualStateManager.VisualStateGroups>
+         <Grid x:Name="Highlight" Grid.ColumnSpan="2" Opacity="0" IsHitTestVisible="False">
+          <Border Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.12"/>
+          <Border Background="{ThemeResource AccentFillColorDefaultBrush}" Width="4" CornerRadius="2" Margin="0,7" HorizontalAlignment="Left"/>
+         </Grid>
+         <CheckBox IsChecked="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                   IsHitTestVisible="False" IsTabStop="False" AutomationProperties.AccessibilityView="Raw"
+                   MinWidth="0" Width="22" Margin="6,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch"/>
+        </Grid>
+       </ControlTemplate>
+      </Setter.Value>
+     </Setter>
+    </Style>
     <DataTemplate x:Key="DeviceSignInLabel">
      <Grid ColumnSpacing="10">
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
@@ -24,10 +133,10 @@
     <DataTemplate x:Key="AppleReminderTemplate" x:DataType="local:ReminderItem">
      <Grid Margin="{x:Bind HierarchyIndent, Mode=OneWay}">
       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <CheckBox Margin="6,5,0,0" IsChecked="{Binding Completed, Mode=TwoWay}" Click="Complete_Click" Style="{StaticResource AppleCheckBoxStyle}"
+      <CheckBox Visibility="{x:Bind CompletionVisibility, Mode=OneWay}" Margin="6,5,0,0" IsChecked="{Binding Completed, Mode=TwoWay}" Click="Complete_Click" Style="{StaticResource AppleCheckBoxStyle}"
                 VerticalAlignment="Top" x:Uid="AppleCompletionButton" AutomationProperties.HelpText="{x:Bind DisplayTitle, Mode=OneWay}"/>
       <StackPanel Grid.Column="1" Padding="{x:Bind RowPadding, Mode=OneWay}" Spacing="3" MinHeight="40" VerticalAlignment="Center">
-       <TextBlock Text="{x:Bind DisplayTitle, Mode=OneWay}" FontSize="16" Foreground="{ThemeResource AppleTextBrush}"
+       <TextBlock Text="{x:Bind RowTitle, Mode=OneWay}" FontSize="16" Foreground="{ThemeResource AppleTextBrush}"
                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind DisplayTitle, Mode=OneWay}"/>
        <TextBlock Text="{x:Bind Description, Mode=OneWay}" Visibility="{x:Bind DescriptionVisibility, Mode=OneWay}"
                   Foreground="{ThemeResource AppleSecondaryBrush}" FontSize="13" TextTrimming="CharacterEllipsis"/>
@@ -63,7 +172,8 @@
    </NavigationView.Resources>
    <NavigationView.MenuItems>
     <NavigationViewItem x:Uid="TodayNavigationViewItem" Tag="smart:today"><NavigationViewItem.Icon><FontIcon Glyph="&#xE823;"/></NavigationViewItem.Icon></NavigationViewItem>
-    <NavigationViewItem x:Uid="UpcomingNavigationViewItem" Tag="smart:upcoming"><NavigationViewItem.Icon><FontIcon Glyph="&#xE787;"/></NavigationViewItem.Icon></NavigationViewItem>
+    <NavigationViewItem x:Uid="UpcomingNavigationViewItem" Tag="smart:upcoming"><NavigationViewItem.Icon><FontIcon Glyph="&#xE8C0;"/></NavigationViewItem.Icon></NavigationViewItem>
+    <NavigationViewItem x:Name="CalendarNavigation" Tag="smart:calendar"><NavigationViewItem.Icon><FontIcon Glyph="&#xE787;"/></NavigationViewItem.Icon></NavigationViewItem>
     <NavigationViewItem x:Uid="AllNavigationViewItem" Tag="smart:all"><NavigationViewItem.Icon><FontIcon Glyph="&#xE8FD;"/></NavigationViewItem.Icon></NavigationViewItem>
     <NavigationViewItem x:Uid="CompletedNavigationViewItem" Tag="smart:completed"><NavigationViewItem.Icon><FontIcon Glyph="&#xE73E;"/></NavigationViewItem.Icon></NavigationViewItem>
     <NavigationViewItem x:Uid="DeletedNavigationViewItem" Tag="smart:deleted"><NavigationViewItem.Icon><FontIcon Glyph="&#xE74D;"/></NavigationViewItem.Icon></NavigationViewItem>
@@ -139,22 +249,71 @@
      </StackPanel>
     </Grid>
      </SplitView.Pane>
-    <Grid x:Name="ReminderLayout" SizeChanged="ReminderLayout_SizeChanged" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Grid x:Name="ReminderLayout" SizeChanged="ReminderLayout_SizeChanged" KeyDown="ReminderLayout_KeyDown" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <Grid.ColumnDefinitions><ColumnDefinition x:Name="ReminderColumn"/><ColumnDefinition x:Name="SplitterColumn" Width="8"/><ColumnDefinition x:Name="DetailsColumn"/></Grid.ColumnDefinitions>
+     <ScrollViewer x:Name="CalendarMonth" Visibility="Collapsed" HorizontalScrollBarVisibility="Disabled"
+                   VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
+      <StackPanel Padding="12,0,12,12" Spacing="8">
+       <Grid MinHeight="64" ColumnSpacing="8">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Button x:Name="CalendarSidebarToggle" x:Uid="ApplePaneButton" Visibility="Collapsed" Style="{StaticResource AppleToolbarButtonStyle}" Click="ApplePane_Click"><FontIcon Glyph="&#xE700;" FontSize="18"/></Button>
+        <Viewbox Grid.Column="1" HorizontalAlignment="Left" StretchDirection="DownOnly">
+         <TextBlock x:Name="CalendarTitle" Style="{ThemeResource TitleTextBlockStyle}" TextWrapping="NoWrap"/>
+        </Viewbox>
+        <Button x:Name="CalendarToday" Grid.Column="2" VerticalAlignment="Center" Click="CalendarToday_Click"/>
+       </Grid>
+       <Border x:Name="MonthFrame" HorizontalAlignment="Stretch">
+        <Border.Resources>
+         <Thickness x:Key="CalendarViewWeekDayPadding">2,10</Thickness>
+         <Thickness x:Key="CalendarViewHeaderNavigationButtonMargin">0,6,3,7</Thickness>
+         <Thickness x:Key="CalendarViewNavigationNextButtonMargin">3,6,0,7</Thickness>
+         <x:Double x:Key="CalendarViewHeaderNavigationButtonFontSize">16</x:Double>
+        </Border.Resources>
+       </Border>
+      </StackPanel>
+     </ScrollViewer>
+     <Grid x:Name="CalendarAgenda" Grid.Column="2" Visibility="Collapsed" Padding="16,0,16,12" RowSpacing="8">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Grid MinHeight="64" ColumnSpacing="12" Padding="8,8,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel VerticalAlignment="Center" Spacing="3">
+        <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+         <TextBlock x:Name="AgendaDate" Style="{ThemeResource SubtitleTextBlockStyle}" MaxWidth="344" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </Viewbox>
+        <TextBlock x:Name="AgendaCount" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+       </StackPanel>
+       <Button x:Name="AgendaAdd" Grid.Column="1" Width="36" Height="36" Padding="0" Click="Add_Click"><FontIcon Glyph="&#xE710;" FontSize="14"/></Button>
+      </Grid>
+      <ListView x:Name="AgendaList" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="AgendaList_ItemClick"/>
+      <StackPanel x:Name="AgendaEmpty" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" Spacing="10">
+       <FontIcon Glyph="&#xE787;" FontSize="28" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw"/>
+       <TextBlock x:Name="AgendaEmptyLabel" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+      </StackPanel>
+     </Grid>
      <Grid x:Name="ReminderHost" Style="{StaticResource WindowsReminderHostStyle}">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-      <Grid x:Name="ReminderHeader" Margin="24,0,24,12" VerticalAlignment="Center" MinHeight="64" ColumnSpacing="12">
-       <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid x:Name="ReminderHeader" Margin="24,0,24,12" MinHeight="64" ColumnSpacing="12" SizeChanged="TitleLayoutChanged">
        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-       <StackPanel x:Name="TitleBlock" VerticalAlignment="Center"><TextBlock x:Uid="ViewTitle" x:Name="ViewTitle" TextTrimming="CharacterEllipsis"
-                  AutomationProperties.HeadingLevel="Level1" ToolTipService.ToolTip="{Binding Text, ElementName=ViewTitle}" Style="{ThemeResource TitleTextBlockStyle}"/><TextBlock x:Name="ViewSubtitle" TextWrapping="Wrap" Visibility="Collapsed" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/></StackPanel>
-       <Button x:Name="ApplePaneButton" Grid.Column="1" HorizontalAlignment="Left" Visibility="Collapsed"
-               Style="{StaticResource AppleToolbarButtonStyle}" Click="ApplePane_Click" x:Uid="ApplePaneButton">
-        <FontIcon Glyph="&#xE700;" FontSize="18"/>
-       </Button>
-       <StackPanel x:Name="ReminderCommands" Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+       <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <StackPanel x:Name="TitleSlot" VerticalAlignment="Center">
+        <Viewbox HorizontalAlignment="Left" Stretch="Uniform" StretchDirection="DownOnly">
+         <TextBlock x:Uid="ViewTitle" x:Name="ViewTitle" AutomationProperties.HeadingLevel="Level1" TextWrapping="NoWrap" MaxLines="1" SizeChanged="TitleLayoutChanged"
+                    TextTrimming="CharacterEllipsis" Style="{ThemeResource TitleTextBlockStyle}" ToolTipService.ToolTip="{Binding Text, ElementName=ViewTitle}"/>
+        </Viewbox>
+        <TextBlock x:Name="ViewSubtitle" Visibility="Collapsed" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+       </StackPanel>
+       <StackPanel x:Name="HeaderButtons" Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Right" SizeChanged="TitleLayoutChanged">
+        <Button x:Name="ApplePaneButton" Visibility="Collapsed" Style="{StaticResource AppleToolbarButtonStyle}" Click="ApplePane_Click" x:Uid="ApplePaneButton"><FontIcon Glyph="&#xE700;" FontSize="18"/></Button>
         <Button x:Name="AppleSearchButton" Visibility="Collapsed" Style="{StaticResource AppleToolbarButtonStyle}" Click="AppleSearch_Click" x:Uid="AppleSearchButton"><FontIcon Glyph="&#xE721;" FontSize="18"/></Button>
         <Button x:Name="AppleSortButton" Visibility="Collapsed" Style="{StaticResource AppleToolbarButtonStyle}" Click="AppleSort_Click" x:Uid="AppleSortButton"><FontIcon Glyph="&#xE8CB;" FontSize="18"/></Button>
+        <Button x:Name="ToolsButton" Width="36" Height="36" Padding="0" Background="Transparent" BorderThickness="0">
+         <Button.Flyout><MenuFlyout Placement="Bottom">
+          <MenuFlyoutItem x:Name="BulkAction" Click="Bulk_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE762;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+          <MenuFlyoutItem x:Name="UndoAction" Click="Undo_Click" KeyboardAcceleratorTextOverride="Ctrl+Z" IsEnabled="False"><MenuFlyoutItem.Icon><SymbolIcon Symbol="Undo"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+         </MenuFlyout></Button.Flyout>
+         <FontIcon Glyph="&#xE712;" FontSize="16"/>
+        </Button>
         <Button x:Uid="AddButton" x:Name="AddButton" Height="36" MinWidth="36" VerticalAlignment="Center" Style="{ThemeResource AccentButtonStyle}" Click="Add_Click"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE710;" FontSize="14"/><TextBlock x:Uid="AddLabel" x:Name="AddLabel"/></StackPanel></Button>
        </StackPanel>
       </Grid>
@@ -172,7 +331,7 @@
                       Click="AppleShowCompleted_Click"/>
        </Grid>
       </StackPanel>
-      <ListView x:Name="ReminderList" Grid.Row="2" ContainerContentChanging="ReminderList_ContainerContentChanging" SelectionChanged="ReminderList_SelectionChanged" IsItemClickEnabled="False" Padding="8,0"
+      <ListView x:Name="ReminderList" Grid.Row="2" ContainerContentChanging="ReminderList_ContainerContentChanging" SelectionChanged="ReminderList_SelectionChanged" IsMultiSelectCheckBoxEnabled="False" Padding="8,0"
                 CanDragItems="True" AllowDrop="True" DragItemsStarting="ReminderList_DragItemsStarting" DragItemsCompleted="ReminderList_DragItemsCompleted">
        <ListView.GroupStyle><GroupStyle HidesIfEmpty="True">
         <GroupStyle.HeaderContainerStyle><Style TargetType="ListViewHeaderItem"><Setter Property="MinHeight" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0,0,0,2"/></Style></GroupStyle.HeaderContainerStyle>
@@ -184,9 +343,9 @@
         <DataTemplate x:DataType="local:ReminderItem">
          <Grid Padding="{x:Bind RowPadding, Mode=OneWay}" Margin="{x:Bind HierarchyIndent, Mode=OneWay}" MinHeight="40">
           <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-          <CheckBox x:Uid="MarkReminderCompleteCheckBox" AutomationProperties.HelpText="{x:Bind DisplayTitle, Mode=OneWay}" IsChecked="{x:Bind Completed, Mode=TwoWay}" Click="Complete_Click" VerticalAlignment="Top"/>
+          <CheckBox x:Uid="MarkReminderCompleteCheckBox" Visibility="{x:Bind CompletionVisibility, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind DisplayTitle, Mode=OneWay}" IsChecked="{x:Bind Completed, Mode=TwoWay}" Click="Complete_Click" VerticalAlignment="Top"/>
           <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-           <TextBlock Text="{x:Bind DisplayTitle, Mode=OneWay}" FontWeight="{x:Bind RowTitleWeight, Mode=OneWay}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind DisplayTitle, Mode=OneWay}"/>
+           <TextBlock Text="{x:Bind RowTitle, Mode=OneWay}" FontWeight="{x:Bind RowTitleWeight, Mode=OneWay}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind DisplayTitle, Mode=OneWay}"/>
            <TextBlock Text="{x:Bind Metadata, Mode=OneWay}" Visibility="{x:Bind MetadataVisibility, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis"/>
            <TextBlock Text="{x:Bind Metadata, Mode=OneWay}" Visibility="{x:Bind OverdueMetadataVisibility, Mode=OneWay}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis"/>
            <TextBlock Text="{x:Bind Description, Mode=OneWay}" Visibility="{x:Bind DescriptionVisibility, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis"/>
@@ -213,6 +372,54 @@
        </StackPanel>
       </ScrollViewer>
       <Grid x:Name="ReminderFooter" Grid.Row="3" Padding="24,12,24,16" ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><ToggleSwitch x:Uid="ShowCompleted" x:Name="ShowCompleted" MinWidth="0" VerticalAlignment="Center" Toggled="ShowCompleted_Toggled"/><TextBlock x:Name="RowCount" Grid.Column="1" Style="{ThemeResource CaptionTextBlockStyle}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/></Grid>
+      <Grid x:Name="BulkSelectionBar" Grid.Row="3" Visibility="Collapsed" Padding="20,8" ColumnSpacing="10">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <CheckBox x:Name="BulkSelectAll" Click="BulkSelectAll_Click" MinWidth="0"/>
+       <TextBlock x:Name="BulkCount" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" Style="{ThemeResource BodyStrongTextBlockStyle}"/>
+      </Grid>
+     </Grid>
+     <Grid x:Name="BulkEditor" Grid.Column="2" Visibility="Collapsed" MaxWidth="620" Padding="20,12,20,16" RowSpacing="12">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <ScrollViewer x:Name="BulkOptionsScroll" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto">
+       <StackPanel Spacing="12">
+        <TextBlock x:Name="BulkHeading" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap"/>
+        <Border x:Name="BulkActionCard" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="12,6">
+         <RadioButtons x:Name="BulkChoices" MaxColumns="1" SelectionChanged="BulkOptionChanged"/>
+        </Border>
+        <ComboBox x:Name="BulkOperation" Visibility="Collapsed" HorizontalAlignment="Stretch" SelectionChanged="BulkOptionChanged"/>
+        <ComboBox x:Name="BulkDestination" HorizontalAlignment="Stretch" Visibility="Collapsed" DisplayMemberPath="Title"
+                  SelectedValuePath="Id" SelectionChanged="BulkOptionChanged"/>
+        <CalendarDatePicker x:Name="BulkDate" HorizontalAlignment="Stretch" Visibility="Collapsed" DateChanged="BulkOptionChanged"/>
+       </StackPanel>
+      </ScrollViewer>
+      <Grid x:Name="BulkReview" Grid.Row="1" RowSpacing="6">
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+       <TextBlock x:Name="BulkReviewHeading" Style="{ThemeResource BodyStrongTextBlockStyle}"/>
+       <TextBlock x:Name="BulkHint" Grid.Row="1" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+       <ListView x:Name="BulkPreview" Grid.Row="1" SelectionMode="None">
+        <ListView.ItemContainerStyle><Style TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/></Style></ListView.ItemContainerStyle>
+        <ListView.ItemTemplate>
+         <DataTemplate x:DataType="local:ReminderItem">
+          <Grid ColumnSpacing="8" Padding="4,4,0,4">
+           <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+           <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{x:Bind RowTitle}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind RowTitle}"/>
+            <TextBlock Text="{x:Bind DueText}" Visibility="{x:Bind BulkDueVisibility}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+           </StackPanel>
+           <Button Grid.Column="1" Click="BulkRemove_Click" Style="{ThemeResource SubtleButtonStyle}" Width="32" Height="32" Padding="0"
+                   AutomationProperties.Name="{x:Bind DeselectLabel}" ToolTipService.ToolTip="{x:Bind DeselectLabel}"><FontIcon Glyph="&#xE711;" FontSize="12"/></Button>
+          </Grid>
+         </DataTemplate>
+        </ListView.ItemTemplate>
+       </ListView>
+      </Grid>
+      <Grid Grid.Row="2" ColumnSpacing="8">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Button x:Name="BulkCancel" HorizontalAlignment="Stretch" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="BulkCancel_Click"/>
+       <Button x:Name="BulkSave" Grid.Column="1" HorizontalAlignment="Stretch" ContentTemplate="{StaticResource WrappedButtonLabel}"
+               Style="{ThemeResource AccentButtonStyle}" IsEnabled="False" Click="BulkSave_Click"/>
+      </Grid>
      </Grid>
      <Border x:Name="ApplePaneSeparator" Grid.Column="1" Width="1" HorizontalAlignment="Center"
              Background="{ThemeResource AppleDividerBrush}" Visibility="Collapsed" IsHitTestVisible="False"/>
@@ -302,7 +509,8 @@
   </NavigationView>
 
   <ContentControl x:Name="AuthGate" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-   <ScrollViewer Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" HorizontalScrollBarVisibility="Disabled"
+   <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+   <ScrollViewer x:Name="SignInChoices" HorizontalScrollBarVisibility="Disabled"
                  VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
    <Grid>
    <Border x:Name="AuthCard" Style="{StaticResource EntryCardStyle}" MaxWidth="456" Translation="0,0,24">
@@ -373,6 +581,31 @@
    </Border>
    </Grid>
    </ScrollViewer>
+   <Grid x:Name="AppleBrowser" Visibility="Collapsed" TabFocusNavigation="Cycle">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid x:Name="AppleToolbar" Padding="12,8" ColumnSpacing="10" BorderThickness="0,0,0,1"
+          BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" SizeChanged="AppleToolbar_SizeChanged">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+     </Grid.ColumnDefinitions>
+     <Button x:Name="AppleBack"/>
+     <TextBlock x:Name="AppleBrowserLabel" Grid.Column="1" FontSize="13" TextWrapping="Wrap"
+                VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+     <Button x:Name="AppleReload" Grid.Column="2"/>
+     <Button x:Name="AppleOpen" Grid.Column="3" Style="{ThemeResource AccentButtonStyle}"/>
+    </Grid>
+    <Grid x:Name="AppleWebHost" Grid.Row="1"/>
+    <StackPanel x:Name="AppleRuntimeHelp" Grid.Row="1" Visibility="Collapsed" MaxWidth="420" Margin="24"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+     <TextBlock x:Name="AppleRuntimeMessage" TextAlignment="Center" TextWrapping="Wrap"
+                AutomationProperties.LiveSetting="Polite"/>
+     <HyperlinkButton x:Uid="DownloadWebView2" Style="{StaticResource GateLink}"
+                      NavigateUri="https://go.microsoft.com/fwlink/p/?LinkId=2124703"/>
+    </StackPanel>
+    <ProgressBar x:Name="AppleBrowserProgress" Grid.Row="1" VerticalAlignment="Top" IsIndeterminate="True"/>
+   </Grid>
+   </Grid>
   </ContentControl>
 
   <Grid x:Name="WelcomeScreen" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" TabFocusNavigation="Cycle">

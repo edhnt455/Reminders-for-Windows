@@ -151,7 +151,7 @@
     <value>Conectando sua sessão da Apple ao aplicativo…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>O login da Apple não pôde ser aberto. Marque Microsoft Edge WebView2 Runtime ou cancele e use a verificação de texto.</value>
+    <value>Não foi possível abrir a página de login da Apple ({0}). Selecione “Recarregar” para tentar de novo ou “Voltar” para verificar por SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Login da Apple · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>A página da Apple concluiu a verificação, mas o aplicativo não conseguiu se conectar a iCloud para salvar a sessão. Recarregue o login da Apple e tente novamente ou cancele e use a verificação de texto.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>A Apple não concluiu a verificação desta sessão. Conclua o login na página da Apple e escolha Continuar no aplicativo.</value>
+    <value>A Apple ainda está verificando esta sessão. Termine de iniciar sessão na página da Apple e tente novamente.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud não aceitou a sessão retornada pela página da Apple. Recarregue o login da Apple e tente novamente.</value>
@@ -172,7 +172,7 @@
     <value>A Apple exige termos iCloud atualizados. Conclua aqueles na página da Apple e tente novamente.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Faça login na página da Apple abaixo. Escolha Confiar quando solicitado a lembrar deste PC. A janela será fechada quando conectado; se seus lembretes aparecerem aqui, escolha Continuar no aplicativo.</value>
+    <value>Quando os lembretes aparecerem, escolha {0}.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Esta página não pode abrir no login da Apple. Retorne à página de login ou cancele e use a verificação de texto.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>A Apple está limitando as solicitações de login (HTTP 429). Espere um pouco e recarregue o login da Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Instale ou atualize o Microsoft Edge WebView2 Runtime e selecione “Recarregar”. Você também pode voltar para verificar por SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>O serviço de login da Apple retornou HTTP {0}. Recarregue o login da Apple para tentar novamente ou cancele e use a verificação de texto.</value>
@@ -335,7 +338,7 @@
     <value>Contato Paulo Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continuar no aplicativo</value>
+    <value>Abrir no aplicativo</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@ Quaisquer subtarefas também serão excluídas.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Concluir</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Baixar o WebView2 da Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Baixando atualização</value>
@@ -2183,4 +2189,35 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="NotesOpenLink" xml:space="preserve"><value>Abrir link</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Selecione o texto do link em uma só linha.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>Em Notas, edite texto formatado e listas, crie listas de verificação e adicione links da Web. O conteúdo fica no cache local.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Sair de Lembretes</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Confira os aplicativos de inicialização nas configurações do Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Concluir</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Adiar 10 min</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Hora do alerta de dia inteiro</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Som da notificação</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Padrão do Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Continuar na bandeja do sistema ao fechar</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Adição rápida de qualquer aplicativo</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Atrasados na barra de tarefas</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Iniciar com o Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Mostrar títulos no widget Hoje</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integração com o Windows</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Atalho de adição rápida</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Teclas modificadoras</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tecla de atalho</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Restaurar {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} não está disponível. Escolha outro atalho.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Não foi possível ativar o ícone da bandeja ou o atalho.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Calendário</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Editar vários lembretes</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Seleção ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Sinalizar</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Mover para uma lista</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Desfazer conclusão ou exclusão</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Remover sinalização</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Se a página de login da Apple não abrir, você pode baixar o WebView2 se necessário e recarregar a página.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Marque lembretes na lista para revisá-los aqui.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Escolha um dia no calendário da barra lateral para ver ou adicionar lembretes. Os pontos usam as cores das listas. Cinza indica lembretes concluídos.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Abra o menu …, selecione lembretes na lista e confira sua seleção antes de salvar.</value></data>
 </root>

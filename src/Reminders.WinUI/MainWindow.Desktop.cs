@@ -50,6 +50,7 @@ public sealed partial class MainWindow
         if (_windowClosed) return;
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
             presenter.Restore();
+        AppWindow.Show();
         Activate();
         DesktopForeground.Activate(WinRT.Interop.WindowNative.GetWindowHandle(this));
     }
@@ -63,6 +64,8 @@ public sealed partial class MainWindow
             new(L10n.Get(settings.Visible && _widgetAttached ? "DesktopHideWidget" : "DesktopShowWidget"),
                 () => Queue(() => SetWidgetVisible(!settings.Visible || !_widgetAttached)))
         };
+        if (CanShowWidget && !_demo && !_sync.IsLocalDemo)
+            items.Insert(1, new(L10n.Get("NewReminder"), () => Queue(OpenQuickAdd)));
         if (settings.Visible && settings.LockMode != "none")
             items.Add(new(L10n.Get("DesktopUnlock"), () => Queue(() =>
             {
@@ -80,6 +83,7 @@ public sealed partial class MainWindow
     private async Task ExitFromTrayAsync()
     {
         if (_windowClosed || _exitPending || _syncDisposedForUpdate || _widgetWritePending) return;
+        if (_quickWindow is not null) { _quickWindow.ShowAndFocus(); return; }
         _exitPending = true;
         try
         {
@@ -390,6 +394,7 @@ public sealed partial class MainWindow
         if (!CanShowWidget || _dialogOpen || !await ConfirmLeaveDetailAsync()) return;
         var list = _lists.FirstOrDefault(candidate => candidate.Id == reminder.ListId);
         if (list is null) return;
+        SetBulkEditing(false);
         _searchTimer.Stop();
         SearchBox.Text = "";
         await SelectViewAsync(new NavEntry(list.Title, "", NavKind.List, list.Id));
@@ -424,5 +429,74 @@ public sealed partial class MainWindow
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(nint window);
+    }
+
+    private DesktopIntegration? _desktop;
+    private QuickAddWindow? _quickWindow;
+    private int AllDayMinutes => _settings.Property("all_day_minutes").ValueKind == System.Text.Json.JsonValueKind.Number
+        ? (int)Math.Clamp(_settings.Number("all_day_minutes"), 0, 1439) : 540;
+
+    private QuickAddShortcut SavedShortcut => QuickAddShortcut.FromSetting(_settings.Text("quick_add_shortcut"));
+
+    private DesktopIntegration GetDesktop() => _desktop ??= new DesktopIntegration(
+        WinRT.Interop.WindowNative.GetWindowHandle(this), OpenQuickAdd);
+
+    private void ConfigureDesktop()
+    {
+        if (_demo || _sync.IsLocalDemo || _windowClosed || AuthGate.Visibility != Visibility.Collapsed) return;
+        try
+        {
+            var quick = _settings.Flag("quick_add");
+            if (quick || _desktop is not null)
+            {
+                var desktop = GetDesktop();
+                var registered = desktop.Shortcut.Apply(quick ? SavedShortcut : null);
+                if (!registered)
+                    ShowInfo(L10n.Get("QuickAddOption"), L10n.Format("ShortcutUnavailable", SavedShortcut), InfoBarSeverity.Warning);
+            }
+        }
+        catch (Exception error)
+        {
+            AppLog.Error("Desktop integration failed", error);
+            ShowInfo(L10n.Get("DesktopSettings"), L10n.Get("ShellUnavailable"), InfoBarSeverity.Warning);
+        }
+    }
+
+    private int _badgeCount;
+    private bool _widgetEnabled;
+    private long _desktopGeneration;
+
+    private void SetOverdueBadge(int count)
+    {
+        if (count == _badgeCount) return;
+        try
+        {
+            TaskbarBadge.Set(WinRT.Interop.WindowNative.GetWindowHandle(this), count);
+            _badgeCount = count;
+        }
+        catch (Exception error) { AppLog.Error("Taskbar badge unavailable", error); }
+    }
+
+    private async Task RefreshDesktopAsync()
+    {
+        if (!_sync.IsRunning || _demo || _sync.IsLocalDemo || _accountBusy || _windowClosed || AuthGate.Visibility != Visibility.Collapsed) return;
+        var generation = ++_desktopGeneration;
+        var count = _settings.Flag("overdue_badge") ? (await _sync.CallAsync("overdue_count")).Number("count") : 0;
+        if (generation != _desktopGeneration) return;
+        SetOverdueBadge((int)Math.Min(count, 100));
+        var widget = _settings.Flag("widget");
+        if (widget || _widgetEnabled) await TodayWidget.RefreshAsync();
+        _widgetEnabled = widget;
+    }
+
+    private void ResetDesktop()
+    {
+        _desktopGeneration++;
+        _desktop?.Dispose();
+        _desktop = null;
+        _quickWindow?.Close();
+        _actions.Clear();
+        SetUndo(null);
+        SetOverdueBadge(0);
     }
 }

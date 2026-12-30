@@ -1,7 +1,7 @@
 # Legal and service notice
 
-Reminders for Windows is an independent community project maintained by
-Paul Savvas and published under the `paulsavvas.com` identity.
+Reminders for Windows is an independent community project maintained and
+published by Paul Savvas.
 It is not authorized, sponsored, endorsed, or otherwise approved by Apple Inc.
 or Microsoft Corporation.
 

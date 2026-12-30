@@ -63,11 +63,16 @@ If the GitHub API is unavailable, both pages link to GitHub Releases.
 
 ## Screenshots and assets
 
-The gallery shows [v1.4.0](https://github.com/Psavvas/Reminders-for-Windows/releases/tag/v1.4.0)
-demo sessions. To refresh it on Windows, run `Reminders.exe --demo` and capture
-Today, Upcoming, All reminders, Task details, and New reminder at both window
-sizes. Save the PNGs in [public/previews/](public/previews/) with the `-compact`
-suffix for narrow windows. Check the dimensions and alt text in
+The gallery shows [v1.6.0](https://github.com/Psavvas/Reminders-for-Windows/releases/tag/v1.6.0)
+in demo mode with custom sample data for a trip to Lisbon, work, and home.
+To refresh it on Windows, run `Reminders.exe --demo`, dismiss the demo banner,
+and set up sample reminders with subtasks, tags, and recurring due dates.
+Capture Today, Calendar, Upcoming, Task details, and New reminder in the Windows
+layout in light mode. Use the Apple-style layout in dark mode for All.
+
+Save the app windows as PNGs in [public/previews/](public/previews/) at
+1406 × 813 and 536 × 728, using the `-compact` suffix for narrow windows.
+Keep the window title bar and leave out the desktop. Check the dimensions and alt text in
 [ReminderPreview.astro](src/components/ReminderPreview.astro).
 
 The Microsoft Store badge comes from the

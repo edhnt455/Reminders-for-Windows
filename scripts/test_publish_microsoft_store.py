@@ -203,6 +203,40 @@ class SubmissionTests(unittest.TestCase):
         with self.assertRaisesRegex(store.PublishError, "submission 2 is PreProcessingFailed"):
             store.wait_for_ingestion(status_call, "/submissions/2", "2")
 
+    @patch.object(store.time, "sleep")
+    @patch.object(store, "report")
+    def test_processing_can_outlast_the_status_check(self, report, sleep):
+        for state in ("CommitStarted", "PreProcessing", "PendingPublication"):
+            with self.subTest(state=state):
+                store.wait_for_ingestion(lambda method, path: {"status": state}, "/submissions/2", "2")
+                self.assertIn(f"submission 2 is still {state}", report.call_args.args[0])
+                self.assertIn("final result", report.call_args.args[0])
+
+    @patch.object(store.time, "sleep")
+    def test_uncommitted_draft_late_rejection_and_unknown_status_still_fail(self, sleep):
+        for state in ("PendingCommit", "PreProcessingFailed", "CertificationFailed", "Unknown"):
+            with self.subTest(state=state):
+                statuses = iter(["PendingCommit", "PreProcessing" if state != "PendingCommit" else state])
+                with self.assertRaisesRegex(store.PublishError, state):
+                    store.wait_for_ingestion(lambda method, path: {"status": next(statuses, state)},
+                                             "/submissions/2", "2")
+
+    @patch.object(store.time, "sleep")
+    def test_matching_processing_release_only_checks_status(self, sleep):
+        self.app["pendingApplicationSubmission"] = {"id": "2"}
+        self.draft["status"] = "PreProcessing"
+        self.draft["applicationPackages"] = [{"fileName": name} for name in FILES]
+        store.submit(self.call, IDENTITY, (1, 2, 0), FILES, "Improved sync", False)
+        self.assertEqual(self.calls[-1], ("GET", "/submissions/2/status"))
+        self.assertTrue(all(method == "GET" for method, _ in self.calls))
+
+    def test_different_release_in_review_blocks_submission(self):
+        self.app["pendingApplicationSubmission"] = {"id": "2"}
+        self.draft["status"] = "Certification"
+        with self.assertRaisesRegex(store.PublishError, "Certification.*was not submitted"):
+            store.submit(self.call, IDENTITY, (1, 2, 0), FILES, "Improved sync", False)
+        self.assertTrue(all(method == "GET" for method, _ in self.calls))
+
 
 class ArchiveTests(unittest.TestCase):
     def test_upload_stream_contains_both_unmodified_msix_files(self):

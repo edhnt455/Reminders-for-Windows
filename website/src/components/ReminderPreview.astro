@@ -2,11 +2,12 @@
 import { ChevronLeft, ChevronRight, Maximize2, X } from '@lucide/astro';
 
 const views = [
-  { id: 'today', title: 'Today', description: 'Windows layout with today’s reminders grouped by time and two subtasks under Review the project plan.' },
-  { id: 'upcoming', title: 'Upcoming', description: 'Upcoming reminders organized into Overdue, Today, and Tomorrow.' },
-  { id: 'all', title: 'Apple themed', description: 'The Apple-style All view with reminders from Inbox, Work, and Personal.' },
-  { id: 'details', title: 'Task details', description: 'The project plan’s notes, Inbox list and due date in the Windows details pane.' },
-  { id: 'new', title: 'New reminder', description: 'A new reminder to check in for a flight, with a note to save the boarding pass.' },
+  { id: 'today', title: 'Today', description: 'Today’s reminders grouped by time, with train tickets and a dinner reservation under Plan the Lisbon weekend.' },
+  { id: 'calendar', title: 'Calendar', description: 'A month of color-coded reminders and the agenda for the selected day.' },
+  { id: 'upcoming', title: 'Upcoming', description: 'Today’s and tomorrow’s reminders, including a weekly call to Dad.' },
+  { id: 'all', title: 'Apple style', description: 'The Apple-style All view in dark mode, with subtasks, due times and tags for errands, Lisbon and the studio.' },
+  { id: 'details', title: 'Task details', description: 'Pack the camera bag in the Travel list, with a due time and a note about batteries and memory cards.' },
+  { id: 'new', title: 'New reminder', description: 'A flight check-in reminder with tomorrow at 4 PM and high priority detected from the title.' },
 ];
 ---
 
@@ -16,7 +17,7 @@ const views = [
       <a class="capture" href={`/previews/${id}.png`} hidden={index !== 0}
         data-title={title} aria-label={`Enlarge ${title} screenshot`}>
         <picture>
-          <source media="(max-width: 37.5rem)" srcset={`/previews/${id}-compact.png`} width="536" height="678" />
+          <source media="(max-width: 37.5rem)" srcset={`/previews/${id}-compact.png`} width="536" height="728" />
           <img src={`/previews/${id}.png`} alt={description} width="1406" height="813"
             fetchpriority={index === 0 ? 'high' : 'low'} decoding="async" />
         </picture>
@@ -28,7 +29,9 @@ const views = [
     <button class="previous" aria-label="Previous screenshot" hidden><ChevronLeft aria-hidden="true" /></button>
     <div class="views">
       {views.map(({ id, title }, index) => (
-        <a href={`/previews/${id}.png`} aria-current={index === 0 ? 'true' : undefined}>{title}</a>
+        <a href={`/previews/${id}.png`} aria-current={index === 0 ? 'true' : undefined}>
+          {title}<Maximize2 class="mobile-expand" size={14} aria-hidden="true" />
+        </a>
       ))}
     </div>
     <button class="next" aria-label="Next screenshot" hidden><ChevronRight aria-hidden="true" /></button>
@@ -207,6 +210,7 @@ const views = [
   .gallery-controls button { position: absolute; top: calc(50% - 3.75rem); }
   .gallery-controls .previous { left: -4.5rem; }
   .gallery-controls .next { right: -4.5rem; }
+  .mobile-expand { display: none; }
 
   .views {
     flex-wrap: wrap;
@@ -302,9 +306,17 @@ const views = [
     .gallery-controls { margin-top: 1.25rem; }
     .views:has(+ button:not([hidden])) { width: 9rem; }
     .views:has(+ button:not([hidden])) a:not([aria-current]) { display: none; }
+    .views:has(+ button:not([hidden])) a[aria-current] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding-inline: 0.4rem;
+    }
+    .views:has(+ button:not([hidden])) .mobile-expand { display: block; }
     .preview { border-radius: 0.45rem; }
     .gallery-controls button { flex: none; }
-    .expand { opacity: 1; bottom: 0.4rem; right: 0.4rem; width: 2rem; height: 2rem; }
+    .capture .expand { display: none; }
     .zoom-controls { padding-right: 2rem; }
   }
   @media (max-width: 37.5rem) {

@@ -151,7 +151,7 @@
     <value>جارٍ ربط جلسة Apple الخاصة بك بالتطبيق...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>تعذر فتح تسجيل الدخول إلى Apple. حدد Microsoft Edge WebView2 Runtime، أو ألغِ واستخدم التحقق النصي.</value>
+    <value>تعذر فتح تسجيل الدخول إلى Apple ‏({0}). اختر «إعادة تحميل» للمحاولة مجددًا أو «رجوع» للتحقق برسالة نصية.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>تسجيل الدخول إلى Apple · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>انتهت صفحة Apple من التحقق، ولكن لم يتمكن التطبيق من الاتصال بـ iCloud لحفظ الجلسة. أعد تحميل تسجيل الدخول إلى Apple وحاول مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>لم تنته Apple من التحقق من هذه الجلسة. قم بإنهاء تسجيل الدخول في صفحة Apple، ثم اختر متابعة في التطبيق.</value>
+    <value>لا تزال Apple تتحقق من الجلسة. أكمل تسجيل الدخول في صفحة Apple ثم أعد المحاولة.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud لم يقبل الجلسة التي أعادتها صفحة Apple. أعد تحميل تسجيل الدخول إلى Apple وحاول مرة أخرى.</value>
@@ -172,7 +172,7 @@
     <value>تتطلب Apple شروط iCloud محدثة. قم بإنهاء تلك الموجودة على صفحة Apple، ثم حاول مرة أخرى.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>قم بتسجيل الدخول على صفحة Apple أدناه. اختر Trust عندما يُعرض عليك تذكر هذا الكمبيوتر. سيتم إغلاق النافذة عند الاتصال؛ إذا ظهرت تذكيراتك هنا، فاختر متابعة في التطبيق.</value>
+    <value>عند ظهور تذكيراتك، اختر «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>لا يمكن فتح هذه الصفحة عند تسجيل الدخول إلى Apple. ارجع إلى صفحة تسجيل الدخول أو قم بالإلغاء واستخدم التحقق النصي.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>تقوم Apple بتقييد طلبات تسجيل الدخول (HTTP 429). انتظر قليلاً، ثم أعد تحميل تسجيل الدخول إلى Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>ثبّت Microsoft Edge WebView2 Runtime أو حدّثه، ثم اختر «إعادة تحميل». يمكنك أيضًا الرجوع للتحقق برسالة نصية.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>أعادت خدمة تسجيل الدخول من Apple HTTP {0}. أعد تحميل تسجيل الدخول إلى Apple للمحاولة مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
@@ -335,7 +338,7 @@
     <value>اتصل ببول سافاس</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>المتابعة في التطبيق</value>
+    <value>فتح في التطبيق</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@
   </data>
   <data name="Done" xml:space="preserve">
     <value>تم</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>تنزيل WebView2 من Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>جارٍ تنزيل التحديث</value>
@@ -2183,4 +2189,35 @@
   <data name="NotesOpenLink" xml:space="preserve"><value>فتح الرابط</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>حدد نص الرابط ضمن سطر واحد.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>في الملاحظات يمكنك تحرير النص المنسق والقوائم وإنشاء قوائم تحقق وإضافة روابط ويب. يُخزّن المحتوى مؤقتًا على هذا الجهاز.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>الخروج من التذكيرات</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>تحقق من تطبيقات بدء التشغيل في إعدادات Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>إكمال</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>تأجيل 10 دقائق</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>وقت تنبيه اليوم الكامل</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>صوت الإشعار</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>صوت Windows الافتراضي</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>متابعة التشغيل في علبة النظام عند الإغلاق</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>إضافة سريعة من أي تطبيق</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>عدد المتأخرات في شريط المهام</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>التشغيل مع Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>إظهار العناوين في عنصر واجهة اليوم</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>التكامل مع Windows</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>اختصار الإضافة السريعة</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>مفاتيح التعديل</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>مفتاح الاختصار</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>إعادة التعيين إلى {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>الاختصار {0} غير متاح. اختر اختصارًا آخر.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>تعذر تفعيل أيقونة علبة النظام أو الاختصار.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>التقويم</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>تحرير عدة تذكيرات</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>المحدد ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>وضع علامة</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>نقل إلى قائمة</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>التراجع عن الإكمال أو الحذف</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>إزالة العلم</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>إذا تعذّر فتح صفحة تسجيل الدخول إلى Apple، يمكنك تنزيل WebView2 عند الحاجة وإعادة تحميل الصفحة.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>حدد التذكيرات في القائمة لمراجعتها هنا.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>إلغاء تحديد {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>اختر يومًا من تقويم الشريط الجانبي لعرض التذكيرات أو إضافتها. تتطابق ألوان النقاط مع القوائم، والرمادي يعني اكتمال التذكير.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … وحدد التذكيرات في القائمة وراجع اختيارك قبل الحفظ.</value></data>
 </root>

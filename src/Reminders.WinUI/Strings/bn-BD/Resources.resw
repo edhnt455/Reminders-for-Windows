@@ -151,7 +151,7 @@
     <value>অ্যাপে আপনার Apple সেশন সংযুক্ত করা হচ্ছে...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple সাইন-ইন খুলতে পারেনি৷ Microsoft Edge WebView2 Runtime চেক করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন।</value>
+    <value>Apple সাইন-ইন খোলা যায়নি ({0})। আবার চেষ্টা করতে “পুনরায় লোড করুন” বা এসএমএস দিয়ে যাচাই করতে “ফিরে যান” বেছে নিন।</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>অ্যাপল সাইন-ইন · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>অ্যাপলের পৃষ্ঠা যাচাইকরণ শেষ করেছে, কিন্তু সেশনটি সংরক্ষণ করতে অ্যাপটি iCloud-এর সাথে সংযোগ করতে পারেনি। Apple সাইন-ইন পুনরায় লোড করুন এবং আবার চেষ্টা করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>অ্যাপল এই সেশন যাচাই করা শেষ করেনি। অ্যাপলের পৃষ্ঠায় সাইন ইন করা শেষ করুন, তারপর অ্যাপে চালিয়ে যান বেছে নিন।</value>
+    <value>Apple এখনও এই সেশন যাচাই করছে। Apple-এর পৃষ্ঠায় সাইন ইন শেষ করে আবার চেষ্টা করুন।</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud অ্যাপলের পৃষ্ঠা দ্বারা ফিরে আসা সেশন গ্রহণ করেনি। Apple সাইন-ইন রিলোড করুন এবং আবার চেষ্টা করুন।</value>
@@ -172,7 +172,7 @@
     <value>Apple-এর আপডেট করা iCloud শর্তাবলী প্রয়োজন৷ Apple এর পৃষ্ঠায় সেগুলি শেষ করুন, তারপর আবার চেষ্টা করুন৷</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>নিচে Apple এর পৃষ্ঠায় সাইন ইন করুন। এই পিসি মনে রাখার প্রস্তাব দেওয়া হলে বিশ্বাস চয়ন করুন। সংযুক্ত হলে উইন্ডোটি বন্ধ হয়ে যাবে; আপনার অনুস্মারক এখানে উপস্থিত হলে, অ্যাপে চালিয়ে যান নির্বাচন করুন।</value>
+    <value>রিমাইন্ডার দেখা গেলে {0} বেছে নিন।</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>এই পৃষ্ঠাটি Apple সাইন-ইন-এ খোলা যাবে না। সাইন-ইন পৃষ্ঠায় ফিরে যান বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন।</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>অ্যাপল সাইন-ইন অনুরোধ সীমিত করছে (HTTP 429)। একটু অপেক্ষা করুন, তারপর অ্যাপল সাইন-ইন রিলোড করুন।</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Microsoft Edge WebView2 Runtime ইনস্টল বা আপডেট করে “পুনরায় লোড করুন” বেছে নিন। এসএমএস দিয়ে যাচাই করতে ফিরেও যেতে পারেন।</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Apple-এর সাইন-ইন পরিষেবা HTTP {0} ফিরিয়ে দিয়েছে৷ আবার চেষ্টা করতে Apple সাইন-ইন পুনরায় লোড করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
@@ -335,7 +338,7 @@
     <value>পল সাভাসের সাথে যোগাযোগ করুন</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>অ্যাপে চালিয়ে যান</value>
+    <value>অ্যাপে খুলুন</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@
   </data>
   <data name="Done" xml:space="preserve">
     <value>সম্পন্ন</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Microsoft থেকে WebView2 ডাউনলোড করুন</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>আপডেট ডাউনলোড হচ্ছে</value>
@@ -2183,4 +2189,35 @@
   <data name="NotesOpenLink" xml:space="preserve"><value>লিংক খুলুন</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>এক লাইনের মধ্যে লিংকের লেখা নির্বাচন করুন।</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>নোটে ফরম্যাট করা লেখা ও তালিকা সম্পাদনা করুন, চেকলিস্ট তৈরি করুন এবং ওয়েব লিংক যোগ করুন। বিষয়বস্তু এই পিসিতে ক্যাশ করা হয়।</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>রিমাইন্ডার থেকে বের হন</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Windows সেটিংসে স্টার্টআপ অ্যাপ দেখুন।</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>সম্পন্ন করুন</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>১০ মিনিট পিছিয়ে দিন</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>সারাদিনের সতর্কতার সময়</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>বিজ্ঞপ্তির শব্দ</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows ডিফল্ট</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>বন্ধ করার পর সিস্টেম ট্রেতে চালু রাখুন</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>যেকোনো অ্যাপ থেকে দ্রুত যোগ করুন</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>টাস্কবারে মেয়াদোত্তীর্ণের সংখ্যা</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Windows-এর সাথে চালু করুন</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>আজকের উইজেটে রিমাইন্ডারের শিরোনাম দেখান</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows সংযোগ</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>দ্রুত যোগ করার শর্টকাট</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>মডিফায়ার কী</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>শর্টকাট কী</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>{0} ফিরিয়ে আনুন</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} ব্যবহার করা যাচ্ছে না। অন্য শর্টকাট বেছে নিন।</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ট্রে আইকন বা শর্টকাট চালু করা যায়নি।</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>ক্যালেন্ডার</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>একাধিক রিমাইন্ডার সম্পাদনা করুন</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0}টি নির্বাচিত</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>পতাকা দিন</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>তালিকায় সরান</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>সম্পন্ন করা বা মুছে ফেলা পূর্বাবস্থায় ফেরান</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>পতাকা সরান</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Apple সাইন-ইন পেজ না খুললে প্রয়োজনে WebView2 ডাউনলোড করে পেজটি আবার লোড করুন।</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>এখানে দেখতে তালিকা থেকে রিমাইন্ডারগুলো বেছে নিন।</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>{0} এর নির্বাচন বাতিল করুন</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>রিমাইন্ডার দেখতে বা যোগ করতে সাইডবারের ক্যালেন্ডারে দিন বেছে নিন। বিন্দুর রং তালিকার সঙ্গে মেলে। ধূসর মানে সম্পন্ন।</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>… মেনু খুলে তালিকা থেকে রিমাইন্ডার বেছে নিন। সেভ করার আগে নির্বাচন যাচাই করুন।</value></data>
 </root>

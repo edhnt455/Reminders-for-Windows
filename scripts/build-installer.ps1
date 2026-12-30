@@ -12,6 +12,9 @@
     with a certificate from the current user's store. No certificate is
     generated or committed by this repository.
 
+    Setup includes Microsoft's Evergreen WebView2 Bootstrapper. To build
+    offline, pass -WebView2Bootstrapper with a previously downloaded copy.
+
 .EXAMPLE
     .\scripts\build-installer.ps1
     Builds the app and then the x64 installer.
@@ -25,6 +28,7 @@ param(
     [ValidateSet('x64', 'ARM64')]
     [string]$Architecture = 'x64',
     [string]$CertificateThumbprint,
+    [string]$WebView2Bootstrapper,
     [switch]$SkipBuild
 )
 
@@ -79,6 +83,21 @@ try {
     & (Join-Path $PSScriptRoot 'installer\new-language-indexes.ps1') -MakePri $makePri.FullName `
         -SourceIndex (Join-Path $portableOutput 'Reminders.pri') `
         -Manifest (Join-Path $repository 'src\Reminders.Package\Package.appxmanifest') -OutputDir $languageDir
+
+    # Stage only in Setup. The portable archive and Store package share the
+    # publish directory and must not include a separate installer.
+    $bootstrapper = Join-Path $languageDir 'MicrosoftEdgeWebview2Setup.exe'
+    if ($WebView2Bootstrapper) {
+        Copy-Item -LiteralPath $WebView2Bootstrapper -Destination $bootstrapper
+    }
+    else {
+        Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $bootstrapper -TimeoutSec 90
+    }
+    $signature = Get-AuthenticodeSignature -LiteralPath $bootstrapper
+    if ($signature.Status -ne 'Valid' -or
+        $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false) -ne 'Microsoft Corporation') {
+        throw 'The WebView2 Bootstrapper does not have a valid Microsoft signature.'
+    }
 
     & $iscc `
         "/DAppVersion=$version" `

@@ -151,7 +151,7 @@
     <value>Menghubungkan sesi Apple Anda ke aplikasi…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Proses masuk Apple tidak dapat dibuka. Centang Microsoft Edge WebView2 Runtime, atau batalkan dan gunakan verifikasi teks.</value>
+    <value>Halaman masuk Apple tidak dapat dibuka ({0}). Pilih “Muat ulang” untuk mencoba lagi atau “Kembali” untuk verifikasi lewat SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Masuk dengan Apple · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>Halaman Apple menyelesaikan verifikasi, tetapi aplikasi tidak dapat terhubung ke iCloud untuk menyimpan sesi. Muat ulang proses masuk Apple dan coba lagi, atau batalkan dan gunakan verifikasi teks.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple belum selesai memverifikasi sesi ini. Selesaikan masuk di halaman Apple, lalu pilih Lanjutkan di aplikasi.</value>
+    <value>Apple masih memverifikasi sesi ini. Selesaikan proses masuk di halaman Apple dan coba lagi.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud tidak menerima sesi yang dikembalikan oleh halaman Apple. Muat ulang proses masuk Apple dan coba lagi.</value>
@@ -172,7 +172,7 @@
     <value>Apple memerlukan persyaratan iCloud yang diperbarui. Selesaikan yang ada di halaman Apple, lalu coba lagi.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Masuk ke halaman Apple di bawah. Pilih Trust ketika ditawarkan untuk mengingat PC ini. Jendela akan tertutup saat terhubung; jika pengingat Anda muncul di sini, pilih Lanjutkan di aplikasi.</value>
+    <value>Setelah pengingat muncul, pilih {0}.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Halaman ini tidak dapat dibuka saat masuk dengan Apple. Kembali ke halaman masuk atau batalkan dan gunakan verifikasi teks.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple membatasi permintaan masuk (HTTP 429). Tunggu sebentar, lalu muat ulang proses masuk Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Instal atau perbarui Microsoft Edge WebView2 Runtime, lalu pilih “Muat ulang”. Anda juga dapat kembali untuk verifikasi lewat SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Layanan masuk Apple mengembalikan HTTP {0}. Muat ulang proses masuk Apple untuk mencoba lagi, atau batalkan dan gunakan verifikasi teks.</value>
@@ -335,7 +338,7 @@
     <value>Hubungi Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Lanjutkan di aplikasi</value>
+    <value>Buka di aplikasi</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@ Subtugas apa pun juga akan dihapus.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Selesai</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Unduh WebView2 dari Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Mengunduh pembaruan</value>
@@ -2183,4 +2189,35 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="NotesOpenLink" xml:space="preserve"><value>Buka tautan</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Pilih teks tautan dalam satu baris.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>Di Catatan, edit teks berformat dan daftar, buat daftar periksa, dan tambahkan tautan web. Konten disimpan di cache lokal.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Keluar dari Pengingat</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Periksa aplikasi mulai otomatis di Pengaturan Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Selesaikan</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Tunda 10 menit</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Waktu peringatan sepanjang hari</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Suara notifikasi</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Bawaan Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Tetap berjalan di baki sistem saat ditutup</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Tambah cepat dari aplikasi apa pun</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Jumlah yang terlambat di bilah tugas</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Mulai bersama Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Tampilkan judul di widget Hari Ini</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integrasi Windows</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Pintasan tambah cepat</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Tombol pengubah</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tombol pintasan</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Atur ulang ke {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} tidak tersedia. Pilih pintasan lain.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Ikon baki atau pintasan tidak dapat diaktifkan.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Edit beberapa pengingat</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} dipilih</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Tandai</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Pindahkan ke daftar</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Batalkan penyelesaian atau penghapusan</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Hapus bendera</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Jika halaman masuk Apple tidak terbuka, Anda dapat mengunduh WebView2 bila perlu dan memuat ulang halaman.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Centang pengingat di daftar untuk meninjaunya di sini.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Batalkan pilihan {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Pilih hari di kalender pada bilah sisi untuk melihat atau menambah pengingat. Warna titik mengikuti warna daftar. Abu-abu berarti selesai.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Buka menu …, pilih pengingat dalam daftar, lalu tinjau pilihan Anda sebelum menyimpan.</value></data>
 </root>

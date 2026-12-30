@@ -24,6 +24,7 @@ NOTES_LIMIT = 1500
 HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*$", re.MULTILINE)
 BOILERPLATE = {"signing in", "installing", "installing and updating", "validation", "new contributors"}
 ACCEPTED = {"Certification", "Release", "Publishing", "Published"}
+PROCESSING = {"CommitStarted", "PreProcessing", "PendingPublication"}
 
 
 class PublishError(Exception):
@@ -237,7 +238,10 @@ def report(message):
 
 
 def wait_for_ingestion(call, path, submission):
-    for _ in range(30):
+    # Keep watching for early rejections, but certification can outlive the job.
+    for attempt in range(31):
+        if attempt:
+            time.sleep(10)
         status = call("GET", f"{path}/status")["status"]
         if status in ACCEPTED:
             message = f"Partner Center submission {submission} is {status}."
@@ -245,12 +249,16 @@ def wait_for_ingestion(call, path, submission):
                 message += " Microsoft publishes automatically after certification."
             report(message)
             return
-        if status not in {"PendingCommit", "CommitStarted", "PreProcessing", "PendingPublication"}:
+        if status != "PendingCommit" and status not in PROCESSING:
             raise PublishError(f"Partner Center submission {submission} is {status}. "
                                "Check its report in Partner Center.")
-        time.sleep(10)
-    raise PublishError(f"Partner Center submission {submission} is still {status}. "
-                       "Check its status in Partner Center or rerun the workflow.")
+    if status in PROCESSING:
+        report(f"Partner Center submission {submission} is still {status}. "
+               "Microsoft is processing the submitted release. Check Partner Center for the "
+               "final result. No resubmission is needed while processing continues.")
+        return
+    raise PublishError(f"Partner Center submission {submission} is still PendingCommit. "
+                       "Check the draft in Partner Center before retrying.")
 
 
 def replace_older_submission(call, submission, pending_id, version):
@@ -306,8 +314,9 @@ def submit(call, identity, version, files, notes, check_only, replace_pending_id
             raise PublishError(f"Pending submission {pending_id} does not match the requested replacement ID.")
         if not files.keys() <= {package["fileName"] for package in submission["applicationPackages"]}:
             if replace_pending_id != pending_id:
-                raise PublishError(f"Partner Center already has submission {pending_id}. "
-                                   "Resolve it before retrying this GitHub release.")
+                raise PublishError(f"Partner Center already has submission {pending_id} "
+                                   f"({submission['status']}). This release was not submitted. "
+                                   "Retry this release after the pending submission is resolved.")
             replace_older_submission(call, submission, pending_id, version)
             pending_id = None
         elif submission["status"] != "PendingCommit":
@@ -331,6 +340,7 @@ def submit(call, identity, version, files, notes, check_only, replace_pending_id
                            f"for submission {pending_id}.")
     upload_zip(updated.get("fileUploadUrl") or submission["fileUploadUrl"], files)
     call("POST", f"{path}/commit")
+    report(f"Sent the commit request for Partner Center submission {pending_id}. Checking its status.")
     wait_for_ingestion(call, path, pending_id)
 
 

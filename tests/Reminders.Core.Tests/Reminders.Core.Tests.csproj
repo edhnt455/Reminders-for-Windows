@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
+  <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\QuickSchedule.cs" Link="QuickSchedule.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\QuickAddShortcut.cs" Link="QuickAddShortcut.cs" /></ItemGroup>
   <ItemGroup><ProjectReference Include="..\..\src\Reminders.Core\Reminders.Core.csproj" /></ItemGroup>
   <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\NotificationDelivery.cs" Link="NotificationDelivery.cs" /></ItemGroup>
   <ItemGroup><Compile Include="..\..\src\Reminders.WinUI\Services\ReminderGrouping.cs" Link="ReminderGrouping.cs" /></ItemGroup>

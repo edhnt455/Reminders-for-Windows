@@ -33,5 +33,12 @@ if ($LASTEXITCODE -ne 0) { throw 'The native Windows frontend build failed.' }
 if (-not (Test-Path -LiteralPath (Join-Path $output 'Reminders.Core.dll'))) {
     throw 'The published app does not contain the integrated C# backend.'
 }
+# These WinUI bindings ship with the app even when the machine already has
+# the Evergreen Runtime. Installing the runtime cannot replace missing DLLs.
+foreach ($binding in @('Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.Core.Projection.dll')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $output $binding) -PathType Leaf)) {
+        throw "The published app is missing $binding, required for Apple device sign-in."
+    }
+}
 
 Write-Host "Native Windows $Architecture app: $output\Reminders.exe"

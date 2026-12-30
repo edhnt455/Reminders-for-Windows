@@ -30,6 +30,10 @@ function Install([string[]]$extra) {
         if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 60 | Write-Host }
         throw "Setup exited with code $($setup.ExitCode)."
     }
+    if ((Test-Path -LiteralPath (Join-Path $install 'MicrosoftEdgeWebview2Setup.exe')) -or
+        (Select-String -LiteralPath $log -SimpleMatch 'MicrosoftEdgeWebview2Setup.exe' -Quiet)) {
+        throw 'Silent setup should not extract or run the WebView2 Bootstrapper.'
+    }
 }
 
 function Assert-InstalledLanguage([string]$tag) {

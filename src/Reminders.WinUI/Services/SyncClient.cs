@@ -15,7 +15,7 @@ public sealed class SyncClient : IAsyncDisposable
     public bool IsRunning => service is not null;
     public bool IsLocalDemo => service?.IsLocalDemo == true;
     public bool IsCurrentEvent(SyncEventArgs args) => ReferenceEquals(service, args.Source);
-    private static string DataDirectory
+    internal static string DataDirectory
     {
         get
         {

@@ -23,6 +23,16 @@ internal static class PaneSizing
         return new(false, available - details, details);
     }
 
+    public static (double Month, double Agenda) CalendarHeights(PaneWidths panes, double height)
+    {
+        // Reserve the header, padding and six rows of native day cells. On a short
+        // window the month can scroll independently of the agenda below it.
+        const double header = 84, minimumMonth = 352;
+        var agenda = panes.Compact ? Math.Clamp(Math.Min(height - header - minimumMonth, height * .38), 144, 340) : 0;
+        var month = Math.Clamp(Math.Min(panes.List * .9 + 60, height - header - agenda), minimumMonth, 660);
+        return (month, agenda);
+    }
+
     public static double? Resize(double width, double? detailFraction, double delta)
     {
         var sizes = Calculate(width, detailFraction);

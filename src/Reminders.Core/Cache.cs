@@ -30,10 +30,19 @@ internal sealed partial class Cache : IDisposable
             SetMeta("notes_format_version", "2");
         }
         var columns = Query("PRAGMA table_info(reminders)").Select(r => r.Text("name")).ToHashSet();
-        foreach (var column in new[] { "recurrence", "recurrence_ids", "time_zone", "parent_id" })
+        foreach (var column in new[] { "recurrence", "recurrence_ids", "time_zone", "parent_id", "snooze_until", "alert_token" })
             if (!columns.Contains(column)) Execute($"ALTER TABLE reminders ADD COLUMN {column} TEXT");
         if (!columns.Contains("parent_id"))
             Execute("UPDATE reminders SET parent_id=(SELECT json_extract(json,'$.fields.ParentReminder.value.recordName') FROM related_records WHERE related_records.id=reminders.id)");
+        // Invalidate outstanding buttons and local snoozes whenever the occurrence changes.
+        Execute("""
+            CREATE TRIGGER IF NOT EXISTS reset_alert AFTER UPDATE OF due_date, all_day, completed, deleted ON reminders
+            WHEN OLD.due_date IS NOT NEW.due_date OR OLD.all_day <> NEW.all_day
+              OR OLD.completed <> NEW.completed OR OLD.deleted <> NEW.deleted
+            BEGIN
+                UPDATE reminders SET notified=0, snooze_until=NULL, alert_token=NULL WHERE id=NEW.id;
+            END
+            """);
         Execute("CREATE INDEX IF NOT EXISTS idx_reminders_parent ON reminders(parent_id)");
         if (Meta("schema_version") != "3" && Settings.Number("sync_minutes") == 10)
             SetSettings(new() { ["sync_minutes"] = 1 });
@@ -123,7 +132,15 @@ internal sealed partial class Cache : IDisposable
             var sql = "SELECT DISTINCT r.* FROM reminders r ";
             if (p.Text("tag") is { } tag) sql += "JOIN tags t ON t.reminder_id=r.id AND t.name=" + Param(tag) + " ";
             sql += scope == "deleted" ? "WHERE r.deleted=1 " : "WHERE r.deleted=0 ";
-            sql += scope switch { "today" => "AND r.completed=0 AND r.due_date IS NOT NULL AND r.due_date<" + Param(TimeUtil.Tomorrow) + " ", "upcoming" => "AND r.completed=0 AND r.due_date IS NOT NULL ", "completed" => "AND r.completed=1 ", "deleted" => "", _ => p.Flag("include_completed") ? "" : "AND r.completed=0 " };
+            sql += scope switch
+            {
+                "today" => "AND r.completed=0 AND r.due_date IS NOT NULL AND r.due_date<" + Param(TimeUtil.Tomorrow) + " ",
+                "upcoming" => "AND r.completed=0 AND r.due_date IS NOT NULL ",
+                "calendar" => "AND r.due_date IS NOT NULL ",
+                "completed" => "AND r.completed=1 ",
+                "deleted" => "",
+                _ => p.Flag("include_completed") ? "" : "AND r.completed=0 "
+            };
             if (p.Text("list_id") is { } list) sql += "AND r.list_id=" + Param(list) + " ";
             if (p.Optional("search", 4096) is { Length: > 0 } search) sql += "AND (r.title LIKE " + Param("%" + search + "%") + " OR r.description LIKE " + Param("%" + search + "%") + ") ";
             var order = p.Text("sort") switch
@@ -131,6 +148,8 @@ internal sealed partial class Cache : IDisposable
                 "widget" => "r.due_date IS NULL,r.due_date,CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.created DESC NULLS LAST,r.rowid DESC",
                 "title" => "r.title COLLATE NOCASE,r.due_date", "title_desc" => "r.title COLLATE NOCASE DESC", "due" => "r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE", "due_desc" => "r.due_date IS NULL,r.due_date DESC", "priority" => "CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.due_date IS NULL,r.due_date", "created" => "r.created DESC", "created_asc" => "r.created", _ => scope == "completed" ? "r.completed_date DESC NULLS LAST,r.modified DESC" : "r.completed,r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE"
             };
+            // Keep open dates first and fill the remaining calendar capacity with the most recent history.
+            if (scope == "calendar") order = "r.completed,CASE WHEN r.completed=1 THEN r.due_date END DESC,r.due_date,r.title COLLATE NOCASE";
             var rows = Query(sql + "ORDER BY " + order + " LIMIT " + Param(Math.Clamp(p.Number("limit", 1000), 1, scope == "completed" ? 50 : 10000)), args.ToArray());
             foreach (var row in rows.OfType<JsonObject>()) AttachTags(row);
             if (p.Flag("include_parents"))
@@ -163,6 +182,19 @@ internal sealed partial class Cache : IDisposable
                     .OrderBy(item => positions.GetValueOrDefault(item.Row.Required("id"), int.MaxValue))
                     .ThenBy(item => item.Index)
                     .Select(item => item.Row.DeepClone()).ToArray());
+            }
+            if (p.Flag("include_parents"))
+            {
+                var progress = Query("""
+                    SELECT parent_id, list_id, COUNT(*) AS total, SUM(completed) AS done
+                    FROM reminders WHERE parent_id IS NOT NULL AND deleted=0 GROUP BY parent_id, list_id
+                    """).ToDictionary(group => (group.Text("parent_id"), group.Text("list_id")));
+                foreach (var row in rows.OfType<JsonObject>())
+                    if (progress.TryGetValue((row.Text("id"), row.Text("list_id")), out var group))
+                    {
+                        row["child_total"] = group.Number("total");
+                        row["child_done"] = group.Number("done");
+                    }
             }
             return rows;
         }
@@ -292,7 +324,7 @@ internal sealed partial class Cache : IDisposable
     {
         get
         {
-            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
+            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, all_day_minutes = 540, sound = 0, tray = false, quick_add = false, quick_add_shortcut = "Ctrl+Alt+R", overdue_badge = false, widget = false, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
             if (J.Parse(Meta("settings")) is JsonObject stored) foreach (var pair in stored) if (defaults.ContainsKey(pair.Key)) defaults[pair.Key] = pair.Value?.DeepClone();
             return defaults;
         }
@@ -357,7 +389,11 @@ internal sealed partial class Cache : IDisposable
     public void SaveAccount(string account, ICloudRegion region, string errorKey, Action? saveSession = null) => Transaction(() =>
     {
         CheckAccountSwitch(account, region, errorKey);
-        if (IsDifferentAccount(account, region)) PurgeData();
+        if (IsDifferentAccount(account, region))
+        {
+            PurgeData();
+            SetSettings(new() { ["widget"] = false });
+        }
         saveSession?.Invoke();
         SetMeta("apple_id", account);
         SetMeta("icloud_region", region.Id);

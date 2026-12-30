@@ -17,6 +17,11 @@
    <SolidColorBrush x:Key="AppleAccentFillBrush" Color="#0862D4"/>
    <SolidColorBrush x:Key="AppleUpcomingFillBrush" Color="#BB2926"/>
    <SolidColorBrush x:Key="AppleOnAccentBrush" Color="White"/>
+   <!-- Slightly deeper accents for small date labels on the white calendar. -->
+   <SolidColorBrush x:Key="AppleCalendarBlueBrush" Color="#1764D9"/>
+   <SolidColorBrush x:Key="AppleCalendarRedBrush" Color="#BD231D"/>
+   <SolidColorBrush x:Key="AppleCalendarTodayFillBrush" Color="#FFE9E8"/>
+   <SolidColorBrush x:Key="CalendarSelectionBrush" Color="#005FB8"/>
   </ResourceDictionary>
   <ResourceDictionary x:Key="Dark">
    <SolidColorBrush x:Key="AppleSidebarBrush" Color="#232327"/>
@@ -32,6 +37,10 @@
    <SolidColorBrush x:Key="AppleAccentFillBrush" Color="#80B6FF"/>
    <SolidColorBrush x:Key="AppleUpcomingFillBrush" Color="#FF8983"/>
    <SolidColorBrush x:Key="AppleOnAccentBrush" Color="#101C2B"/>
+   <SolidColorBrush x:Key="AppleCalendarBlueBrush" Color="#5A98FF"/>
+   <SolidColorBrush x:Key="AppleCalendarRedBrush" Color="#FF817B"/>
+   <SolidColorBrush x:Key="AppleCalendarTodayFillBrush" Color="#442626"/>
+   <SolidColorBrush x:Key="CalendarSelectionBrush" Color="#60CDFF"/>
   </ResourceDictionary>
   <ResourceDictionary x:Key="HighContrast">
    <SolidColorBrush x:Key="AppleSidebarBrush" Color="{ThemeResource SystemColorWindowColor}"/>
@@ -47,6 +56,10 @@
    <SolidColorBrush x:Key="AppleAccentFillBrush" Color="{ThemeResource SystemColorHighlightColor}"/>
    <SolidColorBrush x:Key="AppleUpcomingFillBrush" Color="{ThemeResource SystemColorHighlightColor}"/>
    <SolidColorBrush x:Key="AppleOnAccentBrush" Color="{ThemeResource SystemColorHighlightTextColor}"/>
+   <SolidColorBrush x:Key="AppleCalendarBlueBrush" Color="{ThemeResource SystemColorHotlightColor}"/>
+   <SolidColorBrush x:Key="AppleCalendarRedBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+   <SolidColorBrush x:Key="AppleCalendarTodayFillBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+   <SolidColorBrush x:Key="CalendarSelectionBrush" Color="{ThemeResource SystemColorHotlightColor}"/>
   </ResourceDictionary>
  </ResourceDictionary.ThemeDictionaries>
 
@@ -58,6 +71,60 @@
  </Style>
  <Style x:Key="WindowsDetailFooterStyle" TargetType="Border">
   <Setter Property="Background" Value="{ThemeResource ApplicationPageBackgroundThemeBrush}"/>
+ </Style>
+ <Style x:Key="WindowsCalendarPaneStyle" TargetType="ScrollViewer">
+  <Setter Property="Background" Value="{ThemeResource LayerFillColorDefaultBrush}"/>
+ </Style>
+ <Style x:Key="AppleCalendarPaneStyle" TargetType="ScrollViewer">
+  <Setter Property="Background" Value="{ThemeResource AppleCanvasBrush}"/>
+ </Style>
+ <Style x:Key="AppleAgendaPaneStyle" TargetType="Grid">
+  <Setter Property="Background" Value="{ThemeResource AppleSidebarBrush}"/>
+ </Style>
+ <Style x:Key="CalendarMonthStyle" TargetType="CalendarView">
+  <!-- The native template also uses BorderBrush for the rule below the month. -->
+  <Setter Property="Background" Value="Transparent"/>
+  <Setter Property="BorderBrush" Value="Transparent"/>
+  <Setter Property="BorderThickness" Value="0"/>
+  <Setter Property="CalendarItemCornerRadius" Value="8"/>
+  <!-- Keep the numerals legible even when Windows supplies a very pale system accent. -->
+  <Setter Property="TodayFontWeight" Value="Bold"/>
+  <Setter Property="TodayForeground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+  <Setter Property="TodayBackground" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
+  <Setter Property="TodayHoverBackground" Value="{ThemeResource SubtleFillColorTertiaryBrush}"/>
+  <Setter Property="TodayPressedBackground" Value="{ThemeResource SubtleFillColorTertiaryBrush}"/>
+  <Setter Property="TodaySelectedInnerBorderBrush" Value="{ThemeResource CalendarSelectionBrush}"/>
+  <Setter Property="PressedForeground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+  <Setter Property="OutOfScopePressedForeground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+  <Setter Property="SelectedForeground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+  <Setter Property="SelectedHoverForeground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+  <Setter Property="SelectedPressedForeground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+  <Setter Property="SelectedBorderBrush" Value="{ThemeResource CalendarSelectionBrush}"/>
+  <Setter Property="SelectedHoverBorderBrush" Value="{ThemeResource CalendarSelectionBrush}"/>
+  <Setter Property="SelectedPressedBorderBrush" Value="{ThemeResource CalendarSelectionBrush}"/>
+ </Style>
+ <Style x:Key="AppleCalendarMonthStyle" TargetType="CalendarView" BasedOn="{StaticResource CalendarMonthStyle}">
+  <Setter Property="Foreground" Value="{ThemeResource AppleTextBrush}"/>
+  <Setter Property="CalendarItemForeground" Value="{ThemeResource AppleTextBrush}"/>
+  <Setter Property="OutOfScopeForeground" Value="{ThemeResource AppleSecondaryBrush}"/>
+  <Setter Property="TodayFontWeight" Value="SemiBold"/>
+  <!-- AgendaDayStyle draws the two circles independently of the rectangular day cells. -->
+  <Setter Property="TodayBackground" Value="Transparent"/>
+  <Setter Property="TodayHoverBackground" Value="Transparent"/>
+  <Setter Property="TodayPressedBackground" Value="Transparent"/>
+  <Setter Property="TodayForeground" Value="{ThemeResource AppleCalendarRedBrush}"/>
+  <Setter Property="TodaySelectedInnerBorderBrush" Value="Transparent"/>
+  <Setter Property="PressedForeground" Value="{ThemeResource AppleTextBrush}"/>
+  <Setter Property="SelectedForeground" Value="{ThemeResource AppleCalendarBlueBrush}"/>
+  <Setter Property="SelectedHoverForeground" Value="{ThemeResource AppleCalendarBlueBrush}"/>
+  <Setter Property="SelectedPressedForeground" Value="{ThemeResource AppleCalendarBlueBrush}"/>
+  <Setter Property="SelectedHoverBorderBrush" Value="Transparent"/>
+  <Setter Property="SelectedPressedBorderBrush" Value="Transparent"/>
+  <Setter Property="SelectedBorderBrush" Value="Transparent"/>
+  <Setter Property="HoverBorderBrush" Value="Transparent"/>
+  <Setter Property="PressedBorderBrush" Value="Transparent"/>
+  <Setter Property="CalendarItemHoverBackground" Value="Transparent"/>
+  <Setter Property="CalendarItemPressedBackground" Value="Transparent"/>
  </Style>
  <Style x:Key="AppleDeleteButtonStyle" TargetType="Button">
   <Setter Property="Background" Value="{ThemeResource AppleHoverBrush}"/>
@@ -119,6 +186,18 @@
     </ControlTemplate>
    </Setter.Value>
   </Setter>
+ </Style>
+ <Style x:Key="AppleCalendarTodayStyle" TargetType="Button" BasedOn="{StaticResource AppleToolbarButtonStyle}">
+  <Setter Property="Foreground" Value="{ThemeResource AppleCalendarBlueBrush}"/>
+  <Setter Property="Width" Value="Auto"/>
+  <Setter Property="Padding" Value="10,4"/>
+  <Setter Property="FontWeight" Value="SemiBold"/>
+ </Style>
+ <Style x:Key="AppleAgendaAddStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+  <Setter Property="Background" Value="{ThemeResource AppleBlueBrush}"/>
+  <Setter Property="Foreground" Value="{ThemeResource AppleCanvasBrush}"/>
+  <Setter Property="BorderThickness" Value="0"/>
+  <Setter Property="CornerRadius" Value="18"/>
  </Style>
  <Style x:Key="AppleRowStyle" TargetType="ListViewItem">
   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>

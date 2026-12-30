@@ -151,7 +151,7 @@
     <value>Connetti la tua sessione Apple all'app...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Impossibile aprire l'accesso ad Apple. Seleziona Microsoft Edge WebView2 Runtime oppure annulla e utilizza la verifica tramite testo.</value>
+    <value>Impossibile aprire la pagina di accesso Apple ({0}). Scegli “Ricaricare” per riprovare o “Indietro” per la verifica tramite SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Accesso Apple · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>La pagina di Apple ha completato la verifica, ma l'app non è riuscita a connettersi a iCloud per salvare la sessione. Ricarica l'accesso Apple e riprova oppure annulla e utilizza la verifica tramite testo.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple non ha terminato la verifica di questa sessione. Completa l'accesso sulla pagina di Apple, quindi seleziona Continua nell'app.</value>
+    <value>Apple sta ancora verificando la sessione. Completa l’accesso sulla pagina di Apple e riprova.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud non ha accettato la sessione restituita dalla pagina di Apple. Ricarica l'accesso Apple e riprova.</value>
@@ -172,7 +172,7 @@
     <value>Apple richiede termini iCloud aggiornati. Termina quelli sulla pagina di Apple, quindi riprova.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Accedi alla pagina Apple qui sotto. Scegli Affidabilità quando ti viene offerto di ricordare questo PC. La finestra si chiuderà una volta connessa; se i tuoi promemoria vengono visualizzati qui, scegli Continua nell'app.</value>
+    <value>Quando vedi i tuoi promemoria, scegli «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Impossibile aprire questa pagina nell'accesso Apple. Torna alla pagina di accesso o annulla e utilizza la verifica del testo.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple sta limitando le richieste di accesso (HTTP 429). Attendi qualche istante, quindi ricarica l'accesso Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Installa o aggiorna Microsoft Edge WebView2 Runtime, poi scegli “Ricaricare”. Puoi anche tornare indietro per la verifica tramite SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Il servizio di accesso di Apple ha restituito HTTP {0}. Ricarica l'accesso Apple per riprovare oppure annulla e utilizza la verifica tramite testo.</value>
@@ -335,7 +338,7 @@
     <value>Contatta Paolo Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continua nell'app</value>
+    <value>Apri nell’app</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Fine</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Scarica WebView2 da Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Download dell'aggiornamento</value>
@@ -2183,4 +2189,35 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="NotesOpenLink" xml:space="preserve"><value>Apri link</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Seleziona il testo del link su una sola riga.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>In Note puoi modificare testo formattato ed elenchi, creare liste di controllo e aggiungere link web. I contenuti restano nella cache locale.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Esci da Promemoria</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Controlla le app di avvio nelle impostazioni di Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Completa</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Posticipa di 10 min</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Ora degli avvisi per tutto il giorno</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Suono di notifica</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Predefinito di Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Mantieni attivo nell’area di notifica alla chiusura</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Aggiunta rapida da qualsiasi app</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Scaduti sulla barra delle applicazioni</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Avvia con Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Mostra i titoli nel widget Oggi</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integrazione con Windows</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Scorciatoia per l’aggiunta rapida</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Tasti modificatori</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tasto di scelta rapida</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Ripristina {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} non è disponibile. Scegli un’altra scorciatoia.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Impossibile attivare l’icona o la scorciatoia.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Modifica più promemoria</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Selezionati ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Contrassegna</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Sposta in un elenco</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Annulla completamento o eliminazione</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Rimuovi contrassegno</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Se la pagina di accesso Apple non si apre, puoi scaricare WebView2 se necessario e ricaricare la pagina.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Seleziona i promemoria nell’elenco per vederli qui.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Deseleziona {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Scegli un giorno nel calendario della barra laterale per vedere o aggiungere promemoria. I puntini riprendono i colori degli elenchi. Il grigio indica i promemoria completati.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Apri il menu …, seleziona i promemoria nell’elenco e controlla la selezione prima di salvare.</value></data>
 </root>

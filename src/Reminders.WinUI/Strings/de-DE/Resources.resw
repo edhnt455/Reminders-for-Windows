@@ -151,7 +151,7 @@
     <value>Verbinden Sie Ihre Apple-Sitzung mit der App…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Die Apple-Anmeldung konnte nicht geöffnet werden. Überprüfen Sie Microsoft Edge WebView2 Runtime oder brechen Sie ab und verwenden Sie die Textbestätigung.</value>
+    <value>Die Apple-Anmeldung konnte nicht geöffnet werden ({0}). Wähle „Neu laden“ für einen weiteren Versuch oder „Zurück“ für die Bestätigung per SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Apple-Anmeldung · icloud.com</value>
@@ -163,7 +163,7 @@
     <value>Die Überprüfung der Apple-Seite wurde abgeschlossen, aber die App konnte keine Verbindung zu iCloud herstellen, um die Sitzung zu speichern. Laden Sie die Apple-Anmeldung neu und versuchen Sie es erneut, oder brechen Sie ab und verwenden Sie die Textbestätigung.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple hat die Überprüfung dieser Sitzung noch nicht abgeschlossen. Beenden Sie die Anmeldung auf der Apple-Seite und wählen Sie dann „In App fortfahren“ aus.</value>
+    <value>Apple überprüft die Sitzung noch. Schließe die Anmeldung bei Apple ab und versuche es erneut.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud hat die von der Apple-Seite zurückgegebene Sitzung nicht akzeptiert. Laden Sie die Apple-Anmeldung neu und versuchen Sie es erneut.</value>
@@ -172,7 +172,7 @@
     <value>Apple erfordert aktualisierte iCloud-Bedingungen. Beenden Sie diese auf der Apple-Seite und versuchen Sie es dann erneut.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Melden Sie sich unten auf der Apple-Seite an. Wählen Sie „Vertrauen“, wenn Sie aufgefordert werden, sich an diesen PC zu erinnern. Das Fenster wird geschlossen, sobald die Verbindung hergestellt ist. Wenn Ihre Erinnerungen hier angezeigt werden, wählen Sie „In App fortfahren“.</value>
+    <value>Sobald deine Erinnerungen erscheinen, wähle „{0}“.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Diese Seite kann bei der Apple-Anmeldung nicht geöffnet werden. Kehren Sie zur Anmeldeseite zurück oder brechen Sie den Vorgang ab und verwenden Sie die Textbestätigung.</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple beschränkt Anmeldeanfragen (HTTP 429). Warten Sie einen Moment und laden Sie dann die Apple-Anmeldung neu.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Installiere oder aktualisiere Microsoft Edge WebView2 Runtime und wähle „Neu laden“. Du kannst auch zur Bestätigung per SMS zurückkehren.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Der Anmeldedienst von Apple hat HTTP {0} zurückgegeben. Laden Sie die Apple-Anmeldung neu, um es erneut zu versuchen, oder brechen Sie ab und verwenden Sie die Textbestätigung.</value>
@@ -335,7 +338,7 @@
     <value>Kontaktieren Sie Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Weiter in der App</value>
+    <value>In App öffnen</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -551,6 +554,9 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Fertig</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>WebView2 von Microsoft herunterladen</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Update wird heruntergeladen</value>
@@ -2183,4 +2189,35 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="NotesOpenLink" xml:space="preserve"><value>Link öffnen</value></data>
   <data name="NotesLinkLine" xml:space="preserve"><value>Wähle den Linktext innerhalb einer Zeile aus.</value></data>
   <data name="WhatsNewNotes" xml:space="preserve"><value>Öffne Notizen in der Seitenleiste, bearbeite formatierten Text und Listen, erstelle Checklisten und füge Weblinks hinzu. Inhalte werden lokal zwischengespeichert.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Erinnerungen beenden</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Prüfe die Autostart-Apps in den Windows-Einstellungen.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Erledigen</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>10 Min. später</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Uhrzeit für ganztägige Erinnerungen</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Benachrichtigungston</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows-Standard</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Beim Schließen im Infobereich weiter ausführen</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Schnelleingabe aus jeder App</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Überfällige Aufgaben in der Taskleiste zählen</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Mit Windows starten</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Titel im Heute-Widget anzeigen</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows-Integration</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Tastenkürzel für die Schnelleingabe</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Modifikatortasten</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Taste</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Auf {0} zurücksetzen</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} ist nicht verfügbar. Wähle ein anderes Tastenkürzel.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Das Symbol im Infobereich oder das Tastenkürzel konnte nicht aktiviert werden.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Mehrere Erinnerungen bearbeiten</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} ausgewählt</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Markieren</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>In Liste verschieben</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Abschluss oder Löschung rückgängig machen</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Markierung entfernen</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Falls sich die Apple-Anmeldung nicht öffnet, kannst du bei Bedarf WebView2 herunterladen und die Seite neu laden.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Markiere Erinnerungen in der Liste, um sie hier zu sehen.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Auswahl von „{0}“ aufheben</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Wähle im Kalender der Seitenleiste einen Tag, um Erinnerungen anzusehen oder hinzuzufügen. Punkte zeigen die Listenfarbe, Grau bedeutet erledigt.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Öffne das Menü …, wähle Erinnerungen in der Liste aus und prüfe deine Auswahl vor dem Speichern.</value></data>
 </root>

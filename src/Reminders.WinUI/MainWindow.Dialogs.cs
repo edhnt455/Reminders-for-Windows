@@ -67,7 +67,7 @@ public sealed partial class MainWindow
     private void RebuildListNavigation()
     {
         _restoringNavigation = true;
-        while (Navigation.MenuItems.Count > 7) Navigation.MenuItems.RemoveAt(7);
+        while (Navigation.MenuItems.Count > _fixedNavigationCount) Navigation.MenuItems.RemoveAt(_fixedNavigationCount);
         var ordered = OrderedLists();
         foreach (var list in ordered)
         {
@@ -152,6 +152,7 @@ public sealed partial class MainWindow
             _uiPreferences.Lists[list.Id] = new() { Glyph = ((ComboBoxItem)icons.SelectedItem).Tag.ToString()!, Color = ((ComboBoxItem)colors.SelectedItem).Tag.ToString() };
             if (_uiPreferences.Lists[list.Id].Color == "") _uiPreferences.Lists[list.Id].Color = null;
             SaveUiPreferences(); RebuildListNavigation();
+            if (IsCalendar) RefreshCalendar();
         }
         catch (Exception error) { ShowInfo(L10n.Get("CouldntCustomizeList"), L10n.Error(error), InfoBarSeverity.Error); }
         finally { _dialogOpen = false; }
@@ -196,13 +197,14 @@ public sealed partial class MainWindow
         {
             if (_view.Key == "today") rows = rows.Where(row => !row.Completed && DateTimeOffset.TryParse(row.DueDate, out var due) && due.LocalDateTime.Date <= DateTime.Today);
             else if (_view.Key == "upcoming") rows = rows.Where(row => !row.Completed && row.DueDate is not null);
+            else if (_view.Key == "calendar") rows = rows.Where(row => row.DueDate is not null);
             else if (_view.Key == "completed") rows = rows.Where(row => row.Completed);
             else if (_view.Key == "deleted") rows = _demoRows.Where(row => row.Deleted);
         }
-        if (!ShowCompleted.IsOn && _view.Key != "completed") rows = rows.Where(row => !row.Completed);
-        rows = IncludeDemoFamily(rows.ToList());
+        if (!IsCalendar && !ShowCompleted.IsOn && _view.Key != "completed") rows = rows.Where(row => !row.Completed);
+        if (!IsCalendar) rows = IncludeDemoFamily(rows.ToList());
         if (_view.Kind == NavKind.Tag) rows = rows.Where(row => row.Tags.Contains(_view.Key));
-        if (!string.IsNullOrWhiteSpace(SearchBox.Text)) rows = rows.Where(row => (row.Title + " " + row.Description).Contains(SearchBox.Text, StringComparison.OrdinalIgnoreCase));
+        if (!IsCalendar && !string.IsNullOrWhiteSpace(SearchBox.Text)) rows = rows.Where(row => (row.Title + " " + row.Description).Contains(SearchBox.Text, StringComparison.OrdinalIgnoreCase));
         rows = rows.ToList();
         if (_view.Kind == NavKind.Tag || !string.IsNullOrWhiteSpace(SearchBox.Text))
             foreach (var row in rows) row.ContextOnly = false;
@@ -213,7 +215,7 @@ public sealed partial class MainWindow
                 .ThenBy(row => row.DueDate is null).ThenBy(row => row.DueDate);
         }
         else rows = _sort switch { "title" => rows.OrderBy(row => row.Title), "priority" => rows.OrderBy(row => row.Priority == 0 ? 10 : row.Priority), _ => rows.OrderBy(row => row.DueDate is null).ThenBy(row => row.DueDate) };
-        SetReminderRows(IncludeDemoFamily(rows.ToList()));
+        SetReminderRows(IsCalendar ? rows : IncludeDemoFamily(rows.ToList()));
         SetBadge("smart:today", _demoRows.Count(row => !row.Completed && !row.Deleted && DateTimeOffset.TryParse(row.DueDate, out var due) && due.LocalDateTime.Date <= DateTime.Today));
         UpdateDemoAppleCounts();
     }

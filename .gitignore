@@ -30,6 +30,7 @@ dist-msix/
 dist-store/
 
 # Local tooling
+__pycache__/
 node_modules/
 build/
 *.spec

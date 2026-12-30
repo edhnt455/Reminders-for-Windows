@@ -36,6 +36,13 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     [JsonPropertyName("dirty")] public long Dirty { get; set; }
     [JsonPropertyName("recurrence")] public RepeatSchedule? Recurrence { get; set; }
 
+    [JsonPropertyName("child_total")] public long ChildTotal { get; set; }
+    [JsonPropertyName("child_done")] public long ChildDone { get; set; }
+    [JsonIgnore] public string RowTitle => ChildTotal == 0 ? DisplayTitle : $"{DisplayTitle}   {ChildDone}/{ChildTotal}";
+    [JsonIgnore] public string DeselectLabel => L10n.Format("DeselectReminder", DisplayTitle);
+    [JsonIgnore] public Microsoft.UI.Xaml.Visibility BulkDueVisibility => DueText.Length == 0
+        ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+
     private int _depth;
     private bool _hasChildren;
     private bool _expanded = true;
@@ -45,10 +52,12 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     [JsonIgnore] public Microsoft.UI.Xaml.Visibility SubtaskToggleVisibility => _hasChildren ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
     [JsonIgnore] public string SubtaskGlyph => _expanded ? "\uE70D" : "\uE76C";
     [JsonIgnore] public string SubtaskToggleLabel => L10n.Format(_expanded ? "CollapseSubtasksOf" : "ExpandSubtasksOf", DisplayTitle);
-    public void ConfigureHierarchy(int depth, bool hasChildren, bool expanded)
+    [JsonIgnore] public Microsoft.UI.Xaml.Visibility CompletionVisibility { get; private set; } = Microsoft.UI.Xaml.Visibility.Visible;
+    public void ConfigureHierarchy(int depth, bool hasChildren, bool expanded, bool selecting)
     {
         _depth = depth; _hasChildren = hasChildren; _expanded = expanded;
-        foreach (var name in new[] { nameof(HierarchyIndent), nameof(RowPadding), nameof(RowTitleWeight),
+        CompletionVisibility = selecting ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+        foreach (var name in new[] { nameof(CompletionVisibility), nameof(HierarchyIndent), nameof(RowPadding), nameof(RowTitleWeight),
             nameof(SubtaskToggleVisibility), nameof(SubtaskGlyph), nameof(SubtaskToggleLabel), nameof(DescriptionVisibility) })
             PropertyChanged?.Invoke(this, new(name));
     }
@@ -117,6 +126,7 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     {
         if (EqualityComparer<T>.Default.Equals(field, value)) return;
         field = value; PropertyChanged?.Invoke(this, new(name)); PropertyChanged?.Invoke(this, new(nameof(DisplayTitle)));
+        PropertyChanged?.Invoke(this, new(nameof(RowTitle)));
         RefreshTimeMetadata();
         PropertyChanged?.Invoke(this, new(nameof(DescriptionVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(PriorityMarks)));
@@ -140,6 +150,8 @@ public sealed class RepeatSchedule
 
 public sealed class ConflictItem
 {
+    [JsonPropertyName("local")] public ReminderItem? Local { get; set; }
+    [JsonPropertyName("remote")] public ReminderItem? Remote { get; set; }
     [JsonPropertyName("id")] public long Id { get; set; }
     [JsonPropertyName("reminder_id")] public string ReminderId { get; set; } = "";
 }
@@ -168,6 +180,9 @@ public sealed class UnsyncedReminder
 }
 
 public sealed record NavEntry(string Label, string Glyph, NavKind Kind, string Key, long Count = 0, string? Color = null);
+public sealed record AgendaItem(ReminderItem Reminder, string Title, string Subtitle, Microsoft.UI.Xaml.Media.Brush ListBrush);
+public sealed record CalendarDayVisual(Microsoft.UI.Xaml.Visibility AppleHighlights, Microsoft.UI.Xaml.Visibility AppleToday,
+    Microsoft.UI.Xaml.Visibility AppleSelection, IReadOnlyList<Microsoft.UI.Xaml.Media.Brush> Dots);
 public enum NavKind { Smart, List, Tag }
 
 public sealed class ReminderSection(string title, IEnumerable<ReminderItem> items)

@@ -4,11 +4,23 @@ Current for v1.0.0, reviewed October 22, 2026.
 
 ## Apple-device sign-in
 
-Choose **Sign in with an Apple device** to open Apple's iCloud sign-in page in
-an isolated Microsoft Edge WebView2 window. Apple handles the password and offers
-the verification methods available for the account. Choose **Trust** when offered.
-After verification, the window closes and the native reminder interface opens;
-**Continue in app** can finish the handoff if the web window remains open.
+Choose **Sign in with an Apple device** to open Apple's iCloud page across the
+app window in an isolated Microsoft Edge WebView2 profile. Apple handles password
+entry and verification. The toolbar shows the site you are visiting. **Back**
+returns from a popup or takes you to the sign-in choices. **Reload** retries
+the page. After verification, the app opens your reminders automatically.
+If the web page still shows your reminders, choose **Open in app**.
+
+If the page never opens, **Reload** restarts the browser. If the app reports
+that the runtime is unavailable, choose **Download WebView2 from Microsoft**,
+run the [Evergreen Bootstrapper](https://go.microsoft.com/fwlink/p/?LinkId=2124703),
+then choose **Reload**. You can also choose **Back** and **Use text verification**.
+In Windows Sandbox, install WebView2 inside the running Sandbox, even if the
+host has it. Closing Sandbox discards the installation.
+
+If the error persists, include the error code or just the
+`apple sign-in: stage=initialization` line from the [app log](getting-started.md#verification-and-troubleshooting)
+in your report.
 
 The app verifies the imported session before saving it. Cookies and session/trust
 tokens are kept in Windows Credential Manager. Startup tries the saved session

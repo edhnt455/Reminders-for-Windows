@@ -19,7 +19,7 @@ if ($Store) {
     if (-not $PSBoundParameters.ContainsKey('Publisher')) { $Publisher = $storeManifest.Package.Identity.Publisher }
     if (-not $PSBoundParameters.ContainsKey('PublisherDisplayName')) { $PublisherDisplayName = $storeManifest.Package.Properties.PublisherDisplayName }
     if ([string]::IsNullOrWhiteSpace($IdentityName) -or $IdentityName -eq 'RemindersForWindows' -or
-        [string]::IsNullOrWhiteSpace($PublisherDisplayName) -or $Publisher -eq 'CN=paulsavvas.com') {
+        [string]::IsNullOrWhiteSpace($PublisherDisplayName) -or $Publisher -in @('CN=Paul Savvas', 'CN=paulsavvas.com')) {
         throw 'Store submissions require the assigned Partner Center identity in Package.appxmanifest or explicit identity parameters.'
     }
     if ($CertificateThumbprint) { throw 'Store submissions are signed by Microsoft. Omit -CertificateThumbprint.' }
@@ -78,7 +78,11 @@ try {
     $manifestXml.Package.Identity.SetAttribute('Version', $packageVersion)
     $manifestXml.Package.Identity.SetAttribute('ProcessorArchitecture', $processorArchitecture)
     if ($Store) { $manifestXml.Package.Properties.PublisherDisplayName = $PublisherDisplayName }
-    $manifestXml.Package.Applications.Application.SetAttribute('Executable', 'Reminders.exe')
+    foreach ($node in $manifestXml.SelectNodes('//*[@Executable]')) {
+        if ($node.GetAttribute('Executable') -eq '$targetnametoken$.exe') {
+            $node.SetAttribute('Executable', 'Reminders.exe')
+        }
+    }
     $manifestXml.Package.Applications.Application.SetAttribute('EntryPoint', 'Windows.FullTrustApplication')
     $manifestXml.Save((Join-Path $staging 'AppxManifest.xml'))
     # Package identity changes MRT lookup: the portable Reminders.pri is not the

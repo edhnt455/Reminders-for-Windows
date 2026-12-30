@@ -33,6 +33,9 @@ public sealed partial class MainWindow
         AutomationProperties.SetName(args.ItemContainer, reminder.DisplayTitle);
         AutomationProperties.SetHelpText(args.ItemContainer, reminder.PriorityLabel);
     }
+    private void UpdateReminderRowStyle() =>
+        ReminderList.ItemContainerStyle = _bulkEditing ? (Style)Root.Resources["BulkRowStyle"]
+            : IsAppleStyle ? (Style)Root.Resources["AppleRowStyle"] : _windowsReminderRowStyle;
 
     private void ApplyInterfaceStyle()
     {
@@ -40,24 +43,28 @@ public sealed partial class MainWindow
         Navigation.IsPaneVisible = !apple;
         Navigation.IsPaneToggleButtonVisible = !apple;
         ReminderList.ItemTemplate = apple ? (DataTemplate)Root.Resources["AppleReminderTemplate"] : _windowsReminderTemplate;
-        ReminderList.ItemContainerStyle = apple ? (Style)Root.Resources["AppleRowStyle"] : _windowsReminderRowStyle;
-        ReminderList.Padding = apple ? new Thickness(12, 0, 14, 0) : new Thickness(8, 0, 8, 0);
+        UpdateReminderRowStyle();
+        ApplyCalendarStyle(apple);
+        ReminderList.Padding = apple ? new Thickness(18, 0, 22, 0) : new Thickness(8, 0, 8, 0);
         if (apple)
         {
-            ViewTitle.FontSize = 32;
-            ViewTitle.FontWeight = Microsoft.UI.Text.FontWeights.Bold;
+            CalendarTitle.FontSize = ViewTitle.FontSize = 32;
+            CalendarTitle.FontWeight = ViewTitle.FontWeight = Microsoft.UI.Text.FontWeights.Bold;
         }
         else
         {
-            ViewTitle.ClearValue(TextBlock.FontSizeProperty);
-            ViewTitle.ClearValue(TextBlock.FontWeightProperty);
-            ViewTitle.ClearValue(TextBlock.ForegroundProperty);
+            foreach (var title in new[] { ViewTitle, CalendarTitle })
+            {
+                title.ClearValue(TextBlock.FontSizeProperty);
+                title.ClearValue(TextBlock.FontWeightProperty);
+                title.ClearValue(TextBlock.ForegroundProperty);
+            }
         }
         ReminderHeader.Margin = apple ? new Thickness(24, 12, 24, 0) : new Thickness(24, 0, 24, 12);
         ReminderHeader.MinHeight = apple ? 52 : 64;
         AppleSummary.Visibility = apple ? Visibility.Visible : Visibility.Collapsed;
         ReminderFooter.Visibility = apple ? Visibility.Collapsed : Visibility.Visible;
-        foreach (var button in new[] { ApplePaneButton, AppleSearchButton, AppleSortButton })
+        foreach (var button in new[] { ApplePaneButton, CalendarSidebarToggle, AppleSearchButton, AppleSortButton })
             button.Visibility = apple ? Visibility.Visible : Visibility.Collapsed;
         SortButton.Visibility = apple ? Visibility.Collapsed : Visibility.Visible;
         UpdateCompletedControls();
@@ -172,6 +179,7 @@ public sealed partial class MainWindow
     private void ApplyAppleColors()
     {
         ReminderHost.Background = AppleBrush("AppleCanvasBrush");
+        CalendarTitle.Foreground = AppleBrush("AppleTextBrush");
         DetailsHost.Background = AppleBrush("AppleSidebarBrush");
         DetailFooter.Background = AppleBrush("AppleSidebarBrush");
         StyleAppleFields(AppleBrush("AppleFieldBrush"), DetailTitle, DetailNotes, DetailPriority, DetailList, DetailDate,
@@ -270,7 +278,7 @@ public sealed partial class MainWindow
             AppleTagsSection.Visibility = _tags.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             foreach (var (scope, color) in new[]
             {
-                ("today", ""), ("upcoming", ""), ("all", "#566579"),
+                ("today", ""), ("upcoming", ""), ("calendar", "#FF9500"), ("all", "#566579"),
                 ("completed", "#16854B"), ("deleted", "#74747D")
             })
             {
@@ -312,7 +320,7 @@ public sealed partial class MainWindow
 
     private ListViewItem AppleNavigationRow(NavEntry entry)
     {
-        var hideCount = entry.Kind == NavKind.Smart && entry.Key == "completed";
+        var hideCount = entry.Kind == NavKind.Smart && entry.Key is "completed" or "calendar";
         var grid = new Grid { MinHeight = 36, Padding = new Thickness(8, 0, 10, 0), ColumnSpacing = 9 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
@@ -426,7 +434,7 @@ public sealed partial class MainWindow
     }
     private void UpdateCompletedControls()
     {
-        var available = _view.Kind != NavKind.Smart || _view.Key != "completed";
+        var available = !_bulkEditing && (_view.Kind != NavKind.Smart || _view.Key != "completed");
         ShowCompleted.Visibility = !IsAppleStyle && available ? Visibility.Visible : Visibility.Collapsed;
         AppleShowCompleted.Visibility = IsAppleStyle && available ? Visibility.Visible : Visibility.Collapsed;
         AppleShowCompleted.IsChecked = ShowCompleted.IsOn;
