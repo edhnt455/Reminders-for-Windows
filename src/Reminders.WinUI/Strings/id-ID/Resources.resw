@@ -2220,4 +2220,5 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="DeselectReminder" xml:space="preserve"><value>Batalkan pilihan {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Pilih hari di kalender pada bilah sisi untuk melihat atau menambah pengingat. Warna titik mengikuti warna daftar. Abu-abu berarti selesai.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Buka menu …, pilih pengingat dalam daftar, lalu tinjau pilihan Anda sebelum menyimpan.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Aplikasi kini memeriksa versi baru di repositori GitHub proyek ini.</value></data>
 </root>

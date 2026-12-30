@@ -2220,4 +2220,5 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="DeselectReminder" xml:space="preserve"><value>Deseleziona {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Scegli un giorno nel calendario della barra laterale per vedere o aggiungere promemoria. I puntini riprendono i colori degli elenchi. Il grigio indica i promemoria completati.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Apri il menu …, seleziona i promemoria nell’elenco e controlla la selezione prima di salvare.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>L’app ora cerca nuove versioni nel repository GitHub di questo progetto.</value></data>
 </root>

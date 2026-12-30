@@ -2219,4 +2219,5 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Elige un día en el calendario de la barra lateral para ver o añadir recordatorios. Los puntos usan los colores de tus listas. El gris indica que se han completado.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú …, selecciona recordatorios en la lista y revisa tu selección antes de guardar.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>La aplicación ahora busca nuevas versiones en el repositorio de GitHub de este proyecto.</value></data>
 </root>

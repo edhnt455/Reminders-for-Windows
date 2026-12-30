@@ -2220,4 +2220,5 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Escolha um dia no calendário da barra lateral para ver ou adicionar lembretes. Os pontos usam as cores das listas. Cinza indica lembretes concluídos.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Abra o menu …, selecione lembretes na lista e confira sua seleção antes de salvar.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>O aplicativo agora procura novas versões no repositório GitHub deste projeto.</value></data>
 </root>

@@ -2220,4 +2220,5 @@
   <data name="DeselectReminder" xml:space="preserve"><value>取消选中“{0}”</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>在侧边栏的日历中选择日期，即可查看或添加提醒事项。圆点颜色与列表一致，灰色表示已完成。</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>打开“…”菜单，在列表中选择提醒事项，保存前可核对所选内容。</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>应用现在会从本项目的 GitHub 仓库检查新版本。</value></data>
 </root>

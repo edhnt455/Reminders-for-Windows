@@ -2220,4 +2220,5 @@
   <data name="DeselectReminder" xml:space="preserve"><value>{0} का चयन हटाएँ</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>रिमाइंडर देखने या जोड़ने के लिए साइडबार के कैलेंडर में दिन चुनें। बिंदु सूची का रंग दिखाते हैं। धूसर रंग का मतलब है कि काम पूरा हो गया है।</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>… मेन्यू खोलें, सूची में रिमाइंडर चुनें और सेव करने से पहले अपना चयन जाँचें।</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>ऐप अब इस प्रोजेक्ट की GitHub रिपॉज़िटरी में नए संस्करणों की जाँच करता है।</value></data>
 </root>

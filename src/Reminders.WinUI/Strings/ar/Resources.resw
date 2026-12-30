@@ -2220,4 +2220,5 @@
   <data name="DeselectReminder" xml:space="preserve"><value>إلغاء تحديد {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>اختر يومًا من تقويم الشريط الجانبي لعرض التذكيرات أو إضافتها. تتطابق ألوان النقاط مع القوائم، والرمادي يعني اكتمال التذكير.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … وحدد التذكيرات في القائمة وراجع اختيارك قبل الحفظ.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>يتحقق التطبيق الآن من الإصدارات الجديدة في مستودع المشروع على GitHub.</value></data>
 </root>

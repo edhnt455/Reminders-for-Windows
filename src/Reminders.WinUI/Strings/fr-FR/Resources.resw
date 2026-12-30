@@ -2219,4 +2219,5 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="DeselectReminder" xml:space="preserve"><value>Désélectionner {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Choisissez un jour dans le calendrier de la barre latérale pour voir ou ajouter des rappels. Les points reprennent les couleurs des listes. Le gris indique les rappels terminés.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Ouvrez le menu …, sélectionnez des rappels dans la liste et vérifiez votre sélection avant d’enregistrer.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>L’application recherche désormais les nouvelles versions dans le dépôt GitHub de ce projet.</value></data>
 </root>

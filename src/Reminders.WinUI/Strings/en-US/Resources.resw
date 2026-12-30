@@ -2220,4 +2220,5 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="DeselectReminder" xml:space="preserve"><value>Deselect {0}</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Pick a day in the sidebar calendar to see or add reminders. Dots match list colors. Gray means completed.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu, select reminders in the list and review your selection before saving.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Reminders now checks this project's GitHub repository for new versions.</value></data>
 </root>

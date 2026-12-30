@@ -2220,4 +2220,5 @@
   <data name="DeselectReminder" xml:space="preserve"><value>Αποεπιλογή της υπόμνησης «{0}»</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Επιλέξτε ημέρα στο ημερολόγιο της πλαϊνής γραμμής για προβολή ή προσθήκη υπομνήσεων. Οι κουκκίδες έχουν τα χρώματα των λιστών. Το γκρι δηλώνει ολοκλήρωση.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Ανοίξτε το μενού …, επιλέξτε υπομνήσεις στη λίστα και ελέγξτε την επιλογή σας πριν από την αποθήκευση.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Η εφαρμογή ελέγχει πλέον για νέες εκδόσεις στο αποθετήριο GitHub του έργου.</value></data>
 </root>

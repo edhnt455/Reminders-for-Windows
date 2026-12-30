@@ -2220,4 +2220,5 @@
   <data name="DeselectReminder" xml:space="preserve"><value>{0} کا انتخاب ختم کریں</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>یاد دہانیاں دیکھنے یا شامل کرنے کے لیے سائیڈ بار کے کیلنڈر میں دن چنیں۔ نقطے فہرستوں کے رنگ دکھاتے ہیں۔ سرمئی رنگ تکمیل کی علامت ہے۔</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>… مینیو کھولیں، فہرست سے یاد دہانیاں منتخب کریں اور محفوظ کرنے سے پہلے اپنا انتخاب دیکھ لیں۔</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>ایپ اب اس پروجیکٹ کے GitHub ریپوزٹری میں نئے ورژن تلاش کرتی ہے۔</value></data>
 </root>

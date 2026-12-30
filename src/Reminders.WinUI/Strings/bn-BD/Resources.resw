@@ -2220,4 +2220,5 @@
   <data name="DeselectReminder" xml:space="preserve"><value>{0} এর নির্বাচন বাতিল করুন</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>রিমাইন্ডার দেখতে বা যোগ করতে সাইডবারের ক্যালেন্ডারে দিন বেছে নিন। বিন্দুর রং তালিকার সঙ্গে মেলে। ধূসর মানে সম্পন্ন।</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>… মেনু খুলে তালিকা থেকে রিমাইন্ডার বেছে নিন। সেভ করার আগে নির্বাচন যাচাই করুন।</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>অ্যাপটি এখন প্রকল্পের নিজস্ব GitHub সংগ্রহস্থলে নতুন সংস্করণ খোঁজে।</value></data>
 </root>

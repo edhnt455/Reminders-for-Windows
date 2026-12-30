@@ -2220,4 +2220,5 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="DeselectReminder" xml:space="preserve"><value>Auswahl von „{0}“ aufheben</value></data>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Wähle im Kalender der Seitenleiste einen Tag, um Erinnerungen anzusehen oder hinzuzufügen. Punkte zeigen die Listenfarbe, Grau bedeutet erledigt.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Öffne das Menü …, wähle Erinnerungen in der Liste aus und prüfe deine Auswahl vor dem Speichern.</value></data>
+  <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Die App sucht jetzt im GitHub-Repository dieses Projekts nach neuen Versionen.</value></data>
 </root>

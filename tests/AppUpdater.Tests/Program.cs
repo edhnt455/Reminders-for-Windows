@@ -27,12 +27,12 @@ void Reject(JsonElement release, string name)
     throw new Exception("FAILED: " + name);
 }
 Assert(AppUpdater.ParseRelease(Release(), current, Architecture.X64)?.Version == new Version(0, 4, 0), "newer stable release");
-var renamedRepositoryRelease = JsonSerializer.SerializeToElement(new
+var upstreamRelease = JsonSerializer.SerializeToElement(new
 {
     tag_name = "v0.5.0", draft = false, prerelease = false,
     assets = new[] { new { name = "Reminders-for-Windows-x64-Setup.exe", browser_download_url = "https://github.com/Psavvas/Reminders-for-Windows/releases/download/v0.5.0/Reminders-for-Windows-x64-Setup.exe", digest = "sha256:" + digest, size = payload.Length } }
 });
-Assert(AppUpdater.ParseRelease(renamedRepositoryRelease, new Version(0, 4, 3), Architecture.X64)?.Version == new Version(0, 5, 0), "accept actual release URLs after repository rename");
+Reject(upstreamRelease, "reject installer URLs from the upstream repository");
 Assert(AppUpdater.ParseRelease(Release(arch: "arm64"), current, Architecture.Arm64) is not null, "ARM64 asset selection");
 Assert(AppUpdater.ParseRelease(Release(tag: "v0.3.0"), current, Architecture.X64) is null, "three and four part versions compare equally");
 Assert(AppUpdater.ParseRelease(Release(tag: "v0.2.0"), current, Architecture.X64) is null, "no downgrades");
@@ -75,7 +75,8 @@ try
     Assert(await new AppUpdater(missing, directory).CheckAsync(CancellationToken.None) is null, "no published releases is normal");
     using var releaseClient = new HttpClient(new FakeHandler(request =>
     {
-        Assert(request.RequestUri!.AbsoluteUri == $"https://api.github.com/repos/{AppUpdater.Repository}/releases/latest", "check the configured repository");
+        Assert(request.RequestUri!.AbsoluteUri == "https://api.github.com/repos/edhnt455/Reminders-for-Windows/releases/latest",
+            "check releases from the fork repository");
         return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Release(tag: $"v{AppUpdater.CurrentVersion.Major + 1}.0.0", arch: RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64").GetRawText()) };
     }));
     Assert(await new AppUpdater(releaseClient, directory).CheckAsync(CancellationToken.None) is not null, "parse API response end to end");
