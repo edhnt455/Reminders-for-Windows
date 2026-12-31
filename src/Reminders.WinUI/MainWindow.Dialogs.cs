@@ -34,7 +34,6 @@ public sealed partial class MainWindow
         try
         {
             if (args.IsSettingsInvoked) { RestoreNavigationSelection(); await ShowSettingsAsync(); }
-            else if (args.InvokedItemContainer?.Tag?.ToString() == "notes") await ShowNotesAsync();
             else if (args.InvokedItemContainer?.Tag?.ToString() == "sync")
             {
                 RestoreNavigationSelection();
@@ -153,6 +152,11 @@ public sealed partial class MainWindow
             if (_uiPreferences.Lists[list.Id].Color == "") _uiPreferences.Lists[list.Id].Color = null;
             SaveUiPreferences(); RebuildListNavigation();
             if (IsCalendar) RefreshCalendar();
+            else if (OverviewMonth.Child is CalendarView)
+            {
+                _overviewLoaded = false;
+                if (!IsNotes && _selected == null) ShowOverview();
+            }
         }
         catch (Exception error) { ShowInfo(L10n.Get("CouldntCustomizeList"), L10n.Error(error), InfoBarSeverity.Error); }
         finally { _dialogOpen = false; }
@@ -190,6 +194,7 @@ public sealed partial class MainWindow
 
     private void LoadDemoRows()
     {
+        if (IsNotes) { UpdateDemoAppleCounts(); return; }
         foreach (var row in _demoRows) row.ContextOnly = false;
         IEnumerable<ReminderItem> rows = _demoRows.Where(row => !row.Deleted);
         if (_view.Kind == NavKind.List) rows = rows.Where(row => row.ListId == _view.Key);

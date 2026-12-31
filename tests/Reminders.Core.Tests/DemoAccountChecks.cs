@@ -62,6 +62,12 @@ internal static class DemoAccountChecks
                 check((await Call(demo, "reminders", new { scope = "completed" })).AsArray().Any(n => n.Text("id") == id && n.Text("completed_date") is not null), "local completion date saved");
                 async Task<JsonArray> Calendar() => (await Call(demo, "reminders", new { scope = "calendar" })).AsArray();
                 var scheduled = await Calendar();
+                var dates = (await Call(demo, "reminders", new { scope = "calendar", dates_only = true })).AsArray();
+                check(dates.Count == scheduled.Count && dates.All(item => item is JsonObject row && row.Count == 3 &&
+                    row.ContainsKey("list_id") && row.ContainsKey("due_date") && row.ContainsKey("completed")) &&
+                    dates.Zip(scheduled).All(pair => pair.First.Text("list_id") == pair.Second.Text("list_id") &&
+                        pair.First.Text("due_date") == pair.Second.Text("due_date") && pair.First.Flag("completed") == pair.Second.Flag("completed")),
+                    "Overview and calendar use the same dates, lists and completion states without loading task content");
                 check(scheduled.All(n => n.Text("due_date") is not null && !n.Flag("deleted")) &&
                     scheduled.Any(n => n.Text("id") == id && n.Flag("completed") && n.Text("list_id") == "demo-personal"),
                     "calendar includes dated completed reminders with their current list");

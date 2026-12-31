@@ -52,7 +52,7 @@ public sealed partial class MainWindow
         private (bool Scheduled, DateTimeOffset? Day, bool AllDay, TimeSpan Time) _before;
         private int _beforePriority;
 
-        public NewReminderForm(MainWindow owner, bool quick, ReminderItem? parent = null)
+        public NewReminderForm(MainWindow owner, bool quick, ReminderItem? parent = null, string? initialTitle = null)
         {
             AutomationProperties.SetName(Title, L10n.Get("TaskTitle"));
             AutomationProperties.SetName(List, L10n.Get("List"));
@@ -108,7 +108,14 @@ public sealed partial class MainWindow
             };
             List.SelectionChanged += (_, _) => Changed?.Invoke();
             Interval.ValueChanged += (_, _) => Changed?.Invoke();
-            Title.TextChanged += (_, _) => UpdateSuggestion();
+            // A note title is literal. Only parse scheduling tokens after a user edit.
+            if (initialTitle is not null) Title.Text = initialTitle;
+            Title.TextChanged += (_, _) =>
+            {
+                if (initialTitle != null && Title.Text == initialTitle) return;
+                initialTitle = null;
+                UpdateSuggestion();
+            };
             Suggestion.Click += (_, _) => ApplySuggestion(Suggestion.IsChecked == true ? (ReminderTitle?)Suggestion.Tag : null);
             Refresh();
         }
@@ -194,14 +201,14 @@ public sealed partial class MainWindow
         if (parent is not null) _collapsedSubtasks.Remove(parent.Id);
     }
 
-    private async Task ShowNewReminderAsync(ReminderItem? parent = null)
+    private async Task ShowNewReminderAsync(ReminderItem? parent = null, string? initialTitle = null)
     {
         if (_dialogOpen || _savingDetail || AppTourActive || AuthGate.Visibility != Visibility.Collapsed || SetupGuide.Visibility == Visibility.Visible || WelcomeScreen.Visibility == Visibility.Visible) return;
         _dialogOpen = true;
         SizeChangedEventHandler? resize = null;
         try
         {
-            var form = new NewReminderForm(this, quick: false, parent);
+            var form = new NewReminderForm(this, quick: false, parent, initialTitle);
             var more = new Expander { Header = L10n.Get("MoreOptions"), HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = IsAppleStyle ? form.Flagged : EditorPair(form.Priority, form.Flagged) };
             var panel = new StackPanel { Spacing = 14 };
@@ -228,7 +235,7 @@ public sealed partial class MainWindow
                 Padding = new Thickness(0, 0, 8, 0) };
             var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = Root.RequestedTheme,
                 Title = parent is null ? L10n.Get("NewReminder") : L10n.Get("NewSubtask"), Content = scroll, PrimaryButtonText = parent is null ? L10n.Get("AddReminder") : L10n.Get("AddSubtask"), CloseButtonText = L10n.Get("Cancel"),
-                DefaultButton = ContentDialogButton.Primary, IsPrimaryButtonEnabled = false };
+                DefaultButton = ContentDialogButton.Primary, IsPrimaryButtonEnabled = form.IsValid };
             if (IsAppleStyle)
             {
                 dialog.CornerRadius = new CornerRadius(18);

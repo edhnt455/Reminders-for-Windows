@@ -1049,9 +1049,6 @@
   <data name="InterfaceStyle" xml:space="preserve">
     <value>نمط الواجهة</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>وسوف تظهر تفاصيلها هنا.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>احتفظ بـ iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>تحديد الكل</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>اختر تذكيرًا</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>تم تجاهل التغييرات المحددة</value>
@@ -2221,4 +2215,39 @@
   <data name="WhatsNewCalendar" xml:space="preserve"><value>اختر يومًا من تقويم الشريط الجانبي لعرض التذكيرات أو إضافتها. تتطابق ألوان النقاط مع القوائم، والرمادي يعني اكتمال التذكير.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … وحدد التذكيرات في القائمة وراجع اختيارك قبل الحفظ.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>يتحقق التطبيق الآن من الإصدارات الجديدة في مستودع المشروع على GitHub.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>سجل الملاحظات المحلي</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>سجل الإصدارات</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>تُحفظ فقط الإصدارات الخاصة القابلة للتعديل التي ظهرت على هذا الجهاز دون المرفقات. يؤدي مسح ذاكرة التخزين المؤقت إلى حذف السجل أيضًا.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>مزامنة</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>الإصدار الحالي</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>مسودة محلية</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>استبدال المحتوى الحالي عند الحفظ</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>حذف سجل الملاحظات المحلي بالكامل</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>عاين سجل الملاحظات المحلي واستعد الإصدارات السابقة. يمكن دمج تعديلات الفقرات المختلفة تلقائيًا.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>الملاحظات الأخيرة</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>الملاحظات المعدلة في هذا اليوم</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>افتح ملاحظات iCloud لمزامنة ملاحظاتك.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>لم تُعدّل أي ملاحظة محفوظة على هذا الجهاز في هذا اليوم.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>آخر تعديل في {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>ملاحظة بلا عنوان</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>إنشاء تذكير من عنوان الملاحظة</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>هل تريد حفظ التغييرات على هذه الملاحظة؟</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>هل تريد حذف هذه الملاحظة النموذجية؟</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>مراجعة المشروع
+
+نراجع التصميمات الجديدة معًا يوم الجمعة.
+إحضار الجدول الزمني المحدّث وتدوين الأسئلة العالقة.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>جولة بالدراجة في عطلة نهاية الأسبوع
+نسير بمحاذاة النهر إلى الجسر القديم. نلتقي في المقهى عند التاسعة.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>قائمة القراءة
+استلام الكتاب المحجوز من المكتبة في طريق العودة إلى المنزل.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>اختر يومًا لعرض تذكيراته والملاحظات المعدلة فيه. يمكنك إنشاء تذكير من عنوان ملاحظة.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>مراجعة خطة المشروع</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>إعداد الملاحظات قبل اجتماع الغد</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>مراجعة قائمة المهام</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>التأكد من إسناد كل مهمة إلى شخص محدد.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>تحديث تقديرات الوقت</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>شراء البقالة</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>إعادة الكتاب إلى المكتبة</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>إرسال التصاميم المحدّثة</value></data>
 </root>

@@ -1049,9 +1049,6 @@ Quaisquer subtarefas também serão excluídas.</value>
   <data name="InterfaceStyle" xml:space="preserve">
     <value>Estilo de interface</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>Seus detalhes aparecerão aqui.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>Mantenha iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@ Quaisquer subtarefas também serão excluídas.</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Selecionar tudo</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>Selecione um lembrete</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>Alterações selecionadas descartadas</value>
@@ -2221,4 +2215,39 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Escolha um dia no calendário da barra lateral para ver ou adicionar lembretes. Os pontos usam as cores das listas. Cinza indica lembretes concluídos.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Abra o menu …, selecione lembretes na lista e confira sua seleção antes de salvar.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>O aplicativo agora procura novas versões no repositório GitHub deste projeto.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>Histórico local de Notas</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>Histórico de versões</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>Apenas versões privadas editáveis vistas neste PC são mantidas, sem anexos. Limpar o cache também exclui o histórico.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>Sincronização</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>Versão atual</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>Rascunho local</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>Substituir conteúdo ao salvar</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>Excluir todo o histórico local de Notas</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>Veja e restaure versões locais de Notas. Alterações em parágrafos diferentes podem ser mescladas automaticamente.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>Notas recentes</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>Notas editadas neste dia</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>Abra as Notas do iCloud para sincronizar suas notas.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>Nenhuma nota em cache foi editada neste dia.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>Editada em {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>Nota sem título</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>Criar um lembrete com o título da nota</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>Salvar as alterações nesta nota?</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>Excluir esta nota de exemplo?</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>Revisão do projeto
+
+Revisar os novos layouts em conjunto na sexta-feira.
+Levar o cronograma atualizado e listar as questões em aberto.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>Passeio de bicicleta no fim de semana
+Seguir o rio até a ponte velha. Encontro no café às nove.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>Lista de leitura
+Pegar o livro reservado na biblioteca a caminho de casa.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>Veja os lembretes e as notas editadas no dia escolhido. Crie um lembrete com o título de uma nota.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>Revisar o plano do projeto</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>Preparar as anotações para a reunião de amanhã</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>Revisar a lista de tarefas</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>Confira se cada tarefa tem um responsável.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>Atualizar as estimativas</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>Fazer compras</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>Devolver o livro à biblioteca</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>Enviar as novas versões dos layouts</value></data>
 </root>

@@ -87,8 +87,8 @@ public sealed partial class MainWindow
         _exitPending = true;
         try
         {
-            if (_detailDirty || _dialogOpen || _savingDetail) ShowMainWindow();
-            if (_dialogOpen || _savingDetail || !await ConfirmLeaveDetailAsync()) return;
+            if (_detailDirty || _dialogOpen || _savingDetail || _notesView?.HasPendingChanges == true) ShowMainWindow();
+            if (_dialogOpen || _savingDetail || !await ConfirmLeaveDetailAsync() || !await ConfirmLeaveNotesAsync()) return;
             _allowWindowClose = true;
             Close();
         }

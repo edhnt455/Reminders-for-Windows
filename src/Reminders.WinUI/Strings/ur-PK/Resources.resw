@@ -1049,9 +1049,6 @@
   <data name="InterfaceStyle" xml:space="preserve">
     <value>انٹرفیس کا انداز</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>اس کی تفصیلات یہاں ظاہر ہوں گی۔</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>رکھیں iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>سب منتخب کریں</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>ایک یاد دہانی منتخب کریں</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>منتخب تبدیلیاں رد کر دی گئیں۔</value>
@@ -2221,4 +2215,39 @@
   <data name="WhatsNewCalendar" xml:space="preserve"><value>یاد دہانیاں دیکھنے یا شامل کرنے کے لیے سائیڈ بار کے کیلنڈر میں دن چنیں۔ نقطے فہرستوں کے رنگ دکھاتے ہیں۔ سرمئی رنگ تکمیل کی علامت ہے۔</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>… مینیو کھولیں، فہرست سے یاد دہانیاں منتخب کریں اور محفوظ کرنے سے پہلے اپنا انتخاب دیکھ لیں۔</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>ایپ اب اس پروجیکٹ کے GitHub ریپوزٹری میں نئے ورژن تلاش کرتی ہے۔</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>نوٹس کی مقامی سرگزشت</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>ورژنز کی سرگزشت</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>صرف اس پی سی پر دیکھے گئے قابل تدوین نجی ورژن منسلکات کے بغیر رکھے جاتے ہیں۔ ایپ کا کیش صاف کرنے سے سرگزشت بھی حذف ہو جاتی ہے۔</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>مطابقت پذیری</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>موجودہ ورژن</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>مقامی مسودہ</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>محفوظ کرتے وقت موجودہ مواد بدلیں</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>نوٹس کی تمام مقامی سرگزشت حذف کریں</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>نوٹس کی مقامی سرگزشت دیکھیں اور بحال کریں۔ الگ پیراگراف کی تبدیلیاں خودکار طور پر ضم ہو سکتی ہیں۔</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>حالیہ نوٹس</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>اس دن ترمیم کیے گئے نوٹس</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>نوٹس کی مطابقت پذیری کے لیے iCloud نوٹس کھولیں۔</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>کیچ میں ایسا کوئی نوٹ نہیں جس میں اس دن ترمیم ہوئی ہو۔</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>ترمیم کی تاریخ {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>بغیر عنوان کا نوٹ</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>نوٹ کے عنوان سے یاد دہانی بنائیں</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>اس نوٹ کی تبدیلیاں محفوظ کریں؟</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>یہ نمونہ نوٹ حذف کریں؟</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>پروجیکٹ کا جائزہ
+
+جمعے کو نئے لے آؤٹ مل کر دیکھیں۔
+تازہ شیڈول ساتھ لائیں اور باقی سوالات کی فہرست بنائیں۔</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>ہفتے کے آخر میں سائیکل کی سیر
+دریا کے ساتھ پرانے پل تک جائیں۔ صبح نو بجے کیفے میں ملیں۔</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>مطالعے کی فہرست
+گھر واپسی پر لائبریری سے بک کی ہوئی کتاب لے آئیں۔</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>کوئی تاریخ منتخب کر کے اس دن کی یاد دہانیاں اور اس دن ترمیم کیے گئے نوٹس دیکھیں۔ نوٹ کے عنوان سے یاد دہانی بنائیں۔</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>منصوبے کا جائزہ لیں</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>کل کی میٹنگ کے لیے نوٹس تیار کریں</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>کاموں کی فہرست دیکھیں</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>یقینی بنائیں کہ ہر کام کسی کو سونپا گیا ہے۔</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>وقت کے تخمینے تازہ کریں</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>سودا سلف خریدیں</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>لائبریری کی کتاب واپس کریں</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>نئے ڈیزائن بھیجیں</value></data>
 </root>

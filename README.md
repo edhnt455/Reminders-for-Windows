@@ -64,8 +64,9 @@ With the .NET 8 SDK or newer installed on Windows:
 .\scripts\run-windows.ps1 -Demo
 ```
 
-Demo mode uses in-memory sample data, without opening the real cache or connecting
-to iCloud. For a normal unpackaged development launch, omit `-Demo`.
+Demo mode keeps sample reminders and notes in memory, without opening the real
+cache or connecting to iCloud. For a normal unpackaged development launch, omit
+`-Demo`.
 
 Choose **Settings → General → Appearance → Interface style → Apple-style** for an alternate
 three-pane layout with colored sidebar icons, circular completion controls, and
@@ -158,13 +159,21 @@ the updater. Committing code alone does not distribute an update.
 
 Open **iCloud Notes** in the sidebar with your existing iCloud account. Opening this view downloads the private Notes folder list and note text to the local cache. The view refreshes on opening, on request and at the configured sync interval while idle. Searches stay on this PC.
 
-Select a folder and use **+** to create a note. **All notes** creates in the default folder. The first line becomes the title. **Save** writes directly to iCloud. If the cloud version changes during editing, you can save a separate copy. An unsaved draft lives only in the open editor. Deleting a note moves it to **Recently Deleted** in Apple Notes.
+The [notes view](docs/images/notes.png) puts the list and editor side by side. In a narrow window, select a note to open it and use **Back** to return to the list. **Ctrl+F** focuses search and **Ctrl+N** starts a note. If you leave with unsaved changes, you can save, discard or cancel.
+
+Select the date in a note to see that day's reminders. **Add reminder** opens a draft with just the note title. Review the list and schedule before saving.
+
+Select a folder and use **+** to create a note. **All notes** creates in the default folder. The first line becomes the title. **Save** writes directly to iCloud. If the cloud version changes during editing, the app can merge independent paragraph edits when line counts and checklist identities still match. For conflicting edits, compare the draft, iCloud content and starting version, then continue editing, save a copy or confirm discarding the draft. An unsaved draft lives only in the open editor. Deleting a note moves it to **Recently Deleted** in Apple Notes.
 
 Use **Aa** to toggle title formatting on the first line. Select text and use **Ctrl+B**, **Ctrl+I** or **Ctrl+U** for bold, italic or underline. **Ctrl+S** saves changes while online. Paste inserts plain text. The cache stores the current inline document with its formatting and version in addition to searchable text. Older cached notes remain readable offline and load their formatting when reopened online. Clearing the app cache or switching accounts or iCloud regions removes these local documents.
 
 Use the list menu to switch selected paragraphs to bullets, dashes, numbering or a checklist, adjust indentation or toggle completion. Choose the same type again to return to plain paragraphs. **Enter** continues a list and **Enter** on an empty item exits it. Click a checkbox to mark an item complete. **Ctrl+Z** and **Ctrl+Y** undo and redo text and formatting changes together.
 
 Select text on one line and press **Ctrl+K** to add a web link. With no selection, the address becomes the link text. Place the caret in a link and press **Ctrl+K** to edit, open or remove it. Only HTTP and HTTPS links are supported. Opening a link sends its address to the default browser.
+
+Use the history button beside a note to compare local versions. The history button beside the folder picker lists versions across notes, including notes moved to Recently Deleted. Select **Save a copy** to prepare a new draft in the selected folder, or explicitly choose replacement in an individual note. Review the result and press **Save** to write online. A replacement stops if iCloud changed in the meantime.
+
+History only covers supported, editable private notes seen on this PC. It excludes attachments, shared notes and locked notes. **Sync and storage** shows the version count and estimated data size and lets you remove local history without changing iCloud. Clearing the app cache also removes this history.
 
 This experimental feature uses undocumented interfaces. Try it with a disposable note first and verify the result on another device. Notes with unsupported formatting, attachments, locks or large external bodies may show a read-only text preview, a snippet or no content. Shared databases and local-only Apple notes are outside this view.
 
@@ -226,10 +235,14 @@ Snoozing leaves the iCloud due date unchanged.
   year is omitted. English weekdays, today, tomorrow, ISO dates and 12-hour
   or 24-hour times also work. A separate `!`, `!!` or `!!!` sets low, medium
   or high priority. Uncheck the preview to keep the literal title.
-- Choose **Calendar** in the sidebar. Dots match the list colors of open
-  reminders. A gray dot marks completed reminders on their due date.
-  Select a day to see its agenda, check off or reopen a reminder, or edit
-  its details. **+** starts a new reminder for the selected day.
+- With no reminder selected, the [side pane](docs/images/overview.png) shows
+  a small calendar and up to three recent notes. Pick a date to open its
+  agenda, select a note to read it, or use **+** beside recent notes to write one.
+- In [Calendar](docs/images/calendar.png), dots match the list colors of open
+  reminders. Gray marks completed reminders. A gold dash marks cached notes
+  by their last edit date in local time. Select a day to see its reminders
+  and up to four note previews. Select the note count to open the filtered
+  list. **+** starts a reminder due that day.
 - Choose **… → Edit multiple reminders** and check open reminders directly
   in the list. The side pane shows your selection. Use **×** to uncheck an
   item. In a narrow window, choose an action below the list. Choose

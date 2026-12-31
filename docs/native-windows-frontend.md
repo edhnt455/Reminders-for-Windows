@@ -25,9 +25,10 @@ under %LOCALAPPDATA%\RemindersSync; Windows may virtualize it for an MSIX app.
 ## Demo mode
 
 `--demo` is a first-class, side-effect-free UI testing mode. It does not start
-the backend or access the real cache. Sample lists and reminders live only in
-memory. The sign-in screen exposes the same path through an **Explore the UI
-with sample data** button.
+the backend or access the real cache. Sample lists, reminders and notes live
+only in memory. The sign-in screen exposes the same path through an **Explore
+the UI with sample data** button. The separate local test account supports
+reminders only.
 
 ## UI strings
 
@@ -43,7 +44,8 @@ Keep display keys independent of navigation, sorting, and sync identifiers. The
 in-process backend can attach a resource key and arguments to an error or sync
 event. WinUI formats those messages and retains the original diagnostic messages
 for logging. Notification plans pass reminder names, counts, and dates to WinUI
-for display. Date and number formatting follows Windows regional settings.
+for display. Calendar headings and note dates use the interface language.
+The short time format follows Windows regional settings.
 
 The portable build loads `Reminders.pri`. MSIX imports it into `resources.pri`
 under the package identity and verifies the default English strings during
@@ -104,10 +106,24 @@ readable; double-click the divider, press Home, or choose automatic detail sizin
 in Settings to restore automatic layout. Saved custom endpoint sizes use the
 same navigation after restarting.
 
-Sync notices float above content with an opaque background and a drop-down
-animation that respects reduced motion. The title bar and divider match the
+Sync notices occupy a separate row above the page. Their drop-down animation
+respects reduced motion. The title bar and divider match the
 selected theme. The Completed page hides the completed-reminders switch and
 retains the reminder count; other views retain the switch.
+
+## Calendar and notes
+
+With no reminder selected, the details pane shows a month and recent notes.
+The overview requests only list IDs, due dates and completion states for the
+month. The overview and full calendar share a local index of note IDs, titles
+and last edit times. Only cached notes with a readable document qualify.
+The app groups notes by local date and discards this index on leaving Notes
+or changing accounts. Opening the Notes page starts its own sync.
+
+Below 648 DIPs of available content width, the agenda moves below the month.
+The notes list and editor use one pane at a time, and selecting a note opens
+its editor. A pending edit stays visible across a resize. The same save prompt
+guards Back, switching pages and closing the window.
 
 ### Manual UI verification
 
@@ -174,6 +190,14 @@ profile with a test account and no other instance of this build running.
   the reminder to restore its list color. Delete it to clear the dot.
   The calendar reads up to 10,000 dated rows across all lists, prioritizing
   open reminders and then the most recent completed due dates.
+- Select a date with a gold dash in the reminder overview. Check that the
+  calendar shows the matching notes under the agenda. On a busy day, use the
+  note count beside the date to reach the filtered list without scrolling.
+  Clear the filter and verify that notes from other dates return.
+- Edit a sample note, narrow the window and choose Back. Try canceling,
+  discarding and saving. Check that a saved note moves to the top of recent
+  notes and that its date opens the correct agenda. Use **Add reminder** and
+  verify that only the title is prefilled, even if it contains a date.
 - Review a sync conflict. The dialog always shows both titles, then only
   differing notes, list, date, repeat, priority, flag and completion/deletion.
 - On an installed build, opt into startup, tray mode and quick add. Close the

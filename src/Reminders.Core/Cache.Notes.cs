@@ -25,13 +25,26 @@ internal sealed partial class Cache
             SELECT id,folder,title,snippet,modified FROM apple_notes
             WHERE kind='Note' AND (@p0 IS NULL OR folder=@p0)
               AND (@p1='' OR instr(lower(title),lower(@p1))>0 OR instr(lower(body),lower(@p1))>0)
+              AND (@p2=0 OR document<>'')
             ORDER BY modified DESC, id
-            """, folder, search);
+            """, folder, search, p.Flag("calendar_only") ? 1 : 0);
         return new JsonObject
         {
             ["scope"] = scope, ["items"] = items,
             ["folders"] = Query("SELECT id,title,folder AS folder_id,editable FROM apple_notes WHERE kind='Folder' ORDER BY title COLLATE NOCASE")
         };
+    });
+
+    // The planner only needs titles and timestamps from readable, cached documents.
+    // Never fetch missing documents or expose protected previews outside Notes.
+    internal JsonArray NoteIndex() => Transaction(() =>
+    {
+        NotesScope();
+        return Query("""
+            SELECT id,title,modified FROM apple_notes
+            WHERE kind='Note' AND document IS NOT NULL AND document<>''
+            ORDER BY modified DESC,id
+            """);
     });
 
     internal JsonNode ReadNote(JsonObject p) => Transaction(() =>
@@ -56,7 +69,7 @@ internal sealed partial class Cache
 
     internal void ClearNotes() => Transaction(() =>
     {
-        Execute("DELETE FROM apple_notes");
+        Execute("DELETE FROM apple_notes; DELETE FROM note_versions; DELETE FROM note_creates;");
         SetMeta("notes_cursor", null);
         SetMeta("notes_scope", null);
         return true;
@@ -66,10 +79,28 @@ internal sealed partial class Cache
         string? scope = null) => Transaction(() =>
     {
         if (scope != null) NotesScope(scope);
-        if (replace) Execute("DELETE FROM apple_notes");
-        foreach (var row in rows)
+        var incoming = rows.ToArray();
+        if (replace)
+        {
+            var retained = incoming.Where(r => !r.Removed).Select(r => r.Id).ToHashSet();
+            foreach (var old in Query("SELECT id FROM apple_notes WHERE kind='Note' AND editable=1"))
+            {
+                var id = old!.Required("id");
+                if (!retained.Contains(id)) Archive(id, "sync");
+            }
+        }
+        foreach (var row in incoming)
         {
             token.ThrowIfCancellationRequested();
+            if (row.Restricted) Execute("DELETE FROM note_versions WHERE id=@p0", row.Id);
+            else if (row.Kind == "Note" || row.Removed)
+                Archive(row.Id, "sync", row.Removed ? null : row.Tag);
+        }
+        if (replace) Execute("DELETE FROM apple_notes");
+        foreach (var row in incoming)
+        {
+            token.ThrowIfCancellationRequested();
+            if (row.Kind == "Note") Execute("DELETE FROM note_creates WHERE id=@p0", row.Id);
             if (row.Removed) Execute("DELETE FROM apple_notes WHERE id=@p0", row.Id);
             else Execute("""
                 INSERT OR REPLACE INTO apple_notes(id,kind,folder,title,body,snippet,modified,tag,editable,document)

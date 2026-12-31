@@ -15,13 +15,7 @@ public sealed partial class NotesView : UserControl
         public override string ToString() => Label;
         public string Label { get; set; } = Title;
     }
-    public sealed record Summary(string Id, string Title, string Snippet, long Modified)
-    {
-        public override string ToString() => Title + " " + Preview;
-        public string Preview => (Modified is > 0 and < 253402300800000
-            ? DateTimeOffset.FromUnixTimeMilliseconds(Modified).LocalDateTime.ToShortDateString() + "   " : "") + Snippet;
-    }
-    private sealed record Listing(string Scope, List<Folder> Folders, List<Summary> Items);
+    private sealed record Listing(string Scope, List<Folder> Folders, List<NoteIndexEntry> Items);
     private sealed record Note(string Id, string? Folder, string Body, string? Tag, int Editable,
         bool CanTrash, bool NeedsDocument, NoteSpan[] Spans, bool CanCheck = false);
 
@@ -32,7 +26,7 @@ public sealed partial class NotesView : UserControl
     private string? scope;
     private string? folderId;
     private Note? current, trashTarget;
-    private bool selecting;
+    private bool selecting, selectionPending;
     private string? draft;
     private bool binding, pulling, writing, showingEditor, conflict;
     private int listRequest, noteRequest;
@@ -48,11 +42,29 @@ public sealed partial class NotesView : UserControl
             catch (InvalidDataException) { return true; }
         }
     }
-    private bool Compact => Width < 660;
+    private List<SampleNote>? samples;
+    private DateTime? filterDay;
+    internal string? SelectedId => (Items.SelectedItem as NoteIndexEntry)?.Id;
+    internal bool Writing => writing;
+    internal bool HasPendingChanges => writing || Dirty || conflict;
+    internal string SaveLabel => L10n.Get(conflict ? "NotesSaveCopy" : "Save");
+    internal bool CanSave => Save.IsEnabled && trashTarget == null;
+    internal Func<Task<bool>>? ConfirmLeave { get; init; }
+    internal event Action? ToggleSidebar;
+    internal event Action<DateTimeOffset>? ShowCalendar;
+    internal event Action<string>? CreateReminder;
 
     public NotesView()
     {
         InitializeComponent();
+        PageTitle.Text = L10n.Get("NotesTitle");
+        StartNote.Content = L10n.Get("NotesNew");
+        Label(Remind, "NotesToReminder");
+        RemindLabel.Text = L10n.Get("AddReminder");
+        Label(FilterDate, "CalendarView");
+        Label(ClearDay, "NotesAll");
+        Label(Library, "NotesLibrary");
+        Label(Versions, "NotesVersions");
         Label(Add, "NotesNew");
         Label(Refresh, "SyncNow");
         Label(Delete, "Delete");
@@ -67,6 +79,15 @@ public sealed partial class NotesView : UserControl
         AutomationProperties.SetName(Body, L10n.Get("NotesTitle"));
         Search.PlaceholderText = L10n.Get("NotesSearch");
         Empty.Text = L10n.Get("NotesEmpty");
+        AutomationProperties.SetName(Search, Search.PlaceholderText);
+        Status.RegisterPropertyChangedCallback(TextBlock.TextProperty, (_, _) =>
+            Status.Visibility = string.IsNullOrEmpty(Status.Text) ? Visibility.Collapsed : Visibility.Visible);
+        SizeChanged += (_, _) => ArrangePanes();
+        Editor.SizeChanged += (_, _) =>
+        {
+            ModifiedLabel.Visibility = Editor.ActualWidth >= 470 ? Visibility.Visible : Visibility.Collapsed;
+            RemindLabel.Visibility = Editor.ActualWidth >= 600 ? Visibility.Visible : Visibility.Collapsed;
+        };
         Body.PlaceholderText = L10n.Get("NotesHint");
         ConfirmDelete.Content = L10n.Get("Delete");
         TrashPrompt.Text = L10n.Get("NotesTrash");
@@ -83,50 +104,125 @@ public sealed partial class NotesView : UserControl
         ToolTipService.SetToolTip(button, L10n.Get(key));
     }
 
-    internal async Task StartAsync(SyncClient sync, long minutes, CancellationToken cancellation)
+    internal async Task StartAsync(SyncClient sync, long minutes, CancellationToken cancellation,
+        List<SampleNote>? sampleNotes, string? noteId, DateTime? day, string? lastNote, bool create)
     {
         client = sync;
         token = cancellation;
-        await LoadAsync();
-        if (token.IsCancellationRequested || scope == null) return;
-        refreshTimer.Interval = TimeSpan.FromMinutes(Math.Clamp(minutes, 1, 60));
+        samples = sampleNotes;
+        if (samples != null)
+        {
+            Refresh.Visibility = Library.Visibility = Visibility.Collapsed;
+            TrashPrompt.Text = L10n.Get("DeleteSampleNote");
+        }
+        filterDay = day;
+        if (day is { } date)
+        {
+            DayFilter.Visibility = Visibility.Visible;
+            FilterLabel.Text = L10n.FormatDueDate("NotesModifiedOn", date);
+            ToolTipService.SetToolTip(FilterDate, FilterLabel.Text);
+        }
+        showingEditor = noteId != null;
+        UpdateLayout();
+        ArrangePanes();
+        await LoadAsync(noteId ?? (day == null ? lastNote : null), create);
+        if (samples != null || token.IsCancellationRequested || scope == null) return;
+        SetSyncInterval(minutes);
         refreshTimer.Start();
         await PullAsync();
     }
 
-    internal void ArrangePanes()
+    internal void SetSyncInterval(long minutes) =>
+        refreshTimer.Interval = TimeSpan.FromMinutes(Math.Clamp(minutes, 1, 60));
+
+    internal void ApplyAppearance(bool apple)
     {
-        Panes.ColumnDefinitions[0].Width = Compact ? new GridLength(showingEditor ? 0 : 1, GridUnitType.Star) : new GridLength(280);
-        Panes.ColumnDefinitions[1].Width = new GridLength(Compact && !showingEditor ? 0 : 1, GridUnitType.Star);
-        Panes.ColumnSpacing = Compact ? 0 : 16;
-        Browser.Visibility = Compact && showingEditor ? Visibility.Collapsed : Visibility.Visible;
-        Editor.Visibility = Compact && !showingEditor ? Visibility.Collapsed : Visibility.Visible;
-        Back.Visibility = Compact ? Visibility.Visible : Visibility.Collapsed;
+        Sidebar.Visibility = apple ? Visibility.Visible : Visibility.Collapsed;
+        Add.CornerRadius = new CornerRadius(apple ? 18 : 8);
+        Add.Style = apple ? (Style)Resources["AppleAgendaAddStyle"] : (Style)Application.Current.Resources["AccentButtonStyle"];
     }
 
-    internal bool CanClose()
+    private void ArrangePanes()
     {
-        if (writing) return false;
-        if (!Dirty) return true;
-        Status.Text = L10n.Get("SaveYourChangesFirst");
-        return false;
+        var sizes = PaneSizing.Notes(ActualWidth);
+        var editorOnly = sizes.Compact && showingEditor;
+        Panes.ColumnDefinitions[0].Width = new GridLength(editorOnly ? 0 : sizes.List, GridUnitType.Star);
+        Panes.ColumnDefinitions[1].Width = new GridLength(sizes.Compact && !showingEditor ? 0 : sizes.Details, GridUnitType.Star);
+        Browser.Visibility = editorOnly ? Visibility.Collapsed : Visibility.Visible;
+        Editor.Visibility = sizes.Compact && !showingEditor ? Visibility.Collapsed : Visibility.Visible;
+        Back.Visibility = sizes.Compact ? Visibility.Visible : Visibility.Collapsed;
+        if (Editor.Visibility == Visibility.Visible && selectionPending)
+            _ = SelectAsync(Items.SelectedItem as NoteIndexEntry);
+    }
+
+    internal async Task<bool> FinishEditAsync(bool save)
+    {
+        if (writing || token.IsCancellationRequested) return false;
+        if (save)
+        {
+            if (!CanSave) return false;
+            await WriteAsync(false);
+        }
+        else await DiscardAsync();
+        return !token.IsCancellationRequested && !HasPendingChanges;
+    }
+
+    private void SidebarClicked(object sender, RoutedEventArgs e) => ToggleSidebar?.Invoke();
+
+    private void ShowDayClicked(object sender, RoutedEventArgs e)
+    {
+        var date = ReferenceEquals(sender, FilterDate) ? filterDay : (Items.SelectedItem as NoteIndexEntry)?.LocalTime;
+        if (date.HasValue) ShowCalendar?.Invoke(new DateTimeOffset(date.Value.Date));
+    }
+
+    private async void ClearDayClicked(object sender, RoutedEventArgs e)
+    {
+        filterDay = null;
+        DayFilter.Visibility = Visibility.Collapsed;
+        await LoadAsync();
+    }
+
+    private void RemindClicked(object sender, RoutedEventArgs e)
+    {
+        if (Items.SelectedItem is NoteIndexEntry item && item.Id == current?.Id)
+            CreateReminder?.Invoke(item.DisplayTitle);
     }
 
     private void UpdateControls()
     {
         var dirty = Dirty;
+        // Formatting and undo can change a note without raising TextChanged.
+        // Keep the edited document visible if the window narrows.
+        if (dirty) showingEditor = true;
         var browse = scope != null && !dirty && draft == null && !writing && trashTarget == null;
-        Items.IsEnabled = Search.IsEnabled = Folders.IsEnabled = browse;
+        Items.IsEnabled = Search.IsEnabled = Folders.IsEnabled = ClearDay.IsEnabled = browse;
+        var summary = Items.SelectedItem as NoteIndexEntry;
+        var hasNote = current != null && current.Id == summary?.Id;
+        ModifiedDay.Visibility = hasNote && summary?.LocalTime is not null ? Visibility.Visible : Visibility.Collapsed;
+        if (summary?.LocalTime is { } date)
+        {
+            ModifiedLabel.Text = L10n.DateLabel(date);
+            var label = L10n.FormatDueDate("NotesModifiedOn", date);
+            AutomationProperties.SetName(ModifiedDay, label);
+            ToolTipService.SetToolTip(ModifiedDay, label);
+        }
+        Remind.Visibility = hasNote ? Visibility.Visible : Visibility.Collapsed;
+        Remind.IsEnabled = browse && !selecting;
         Add.IsEnabled = browse && (Folders.SelectedItem as Folder)?.Editable == 1;
         Refresh.IsEnabled = browse && !pulling;
+        Library.IsEnabled = browse && !pulling && !selecting;
+        Versions.IsEnabled = current != null && !selecting && !writing && !pulling && (browse || conflict);
+        Versions.Visibility = current == null || samples != null ? Visibility.Collapsed : Visibility.Visible;
         Progress.Visibility = writing || pulling ? Visibility.Visible : Visibility.Collapsed;
         Body.IsEnabled = current != null || draft != null;
+        Body.Visibility = Footer.Visibility = Body.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
+        EmptyEditor.Visibility = !Body.IsEnabled && !selecting && !pulling ? Visibility.Visible : Visibility.Collapsed;
         Body.IsReadOnly = selecting || writing || previewOnly || (draft == null && current?.Editable != 1);
         Markers.IsHitTestVisible = !Body.IsReadOnly;
         Formatting.Visibility = draft != null || current?.Editable == 1 ? Visibility.Visible : Visibility.Collapsed;
         UpdateFormatting();
-        Back.IsEnabled = !writing && !dirty;
-        Save.Content = L10n.Get(conflict ? "NotesSaveCopy" : "Save");
+        Back.IsEnabled = !writing;
+        Save.Content = SaveLabel;
         Save.IsEnabled = !writing && !pulling && !selecting && dirty &&
             !string.IsNullOrWhiteSpace(Text);
         Discard.Visibility = dirty || draft != null || conflict ? Visibility.Visible : Visibility.Collapsed;
@@ -147,26 +243,30 @@ public sealed partial class NotesView : UserControl
 
     private async Task PullAsync()
     {
-        if (pulling || writing || scope == null || token.IsCancellationRequested) return;
+        if (pulling || writing || scope == null || samples != null || token.IsCancellationRequested) return;
         pulling = true;
         Status.Text = "";
         UpdateControls();
         try
         {
             await client.CallAsync("sync_notes", new { scope }, token);
-            if (!Dirty && draft == null) await LoadAsync();
+            if (!token.IsCancellationRequested && !Dirty && draft == null) await LoadAsync();
         }
         catch (Exception ex) { Error(ex); }
         finally { pulling = false; UpdateControls(); }
     }
 
-    private async Task LoadAsync(string? select = null)
+    private async Task LoadAsync(string? select = null, bool create = false)
     {
         if (token.IsCancellationRequested) return;
         var request = ++listRequest;
         try
         {
-            var data = await client.CallAsync<Listing>("notes", new { scope, folder = folderId, search = Search.Text }, token);
+            var data = samples != null ? SampleListing(samples) :
+                await client.CallAsync<Listing>("notes", new
+                {
+                    scope, folder = folderId, search = Search.Text, calendar_only = filterDay.HasValue
+                }, token);
             if (request != listRequest || token.IsCancellationRequested || Dirty || draft != null || writing) return;
             scope = data.Scope;
             var folders = data.Folders;
@@ -186,25 +286,36 @@ public sealed partial class NotesView : UserControl
             binding = true;
             Folders.ItemsSource = folders;
             Folders.SelectedItem = folders.First(f => f.Id == folderId);
+            if (filterDay is { } date) data.Items.RemoveAll(note => note.LocalTime?.Date != date);
+            var selectedId = select ?? SelectedId;
             Items.ItemsSource = data.Items;
             Empty.Visibility = data.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            var target = data.Items.FirstOrDefault(i => i.Id == (select ?? current?.Id)) ?? data.Items.FirstOrDefault();
+            var target = data.Items.FirstOrDefault(i => i.Id == selectedId) ?? data.Items.FirstOrDefault();
             Items.SelectedItem = target;
+            if (target != null && select != null) Items.ScrollIntoView(target);
             binding = false;
-            await SelectAsync(target);
+            if (create) NewNote();
+            else await SelectAsync(target);
         }
         catch (Exception ex) { Error(ex); }
         finally { binding = false; UpdateControls(); }
     }
 
-    private async Task SelectAsync(Summary? item)
+    private async Task SelectAsync(NoteIndexEntry? item)
     {
         var request = ++noteRequest;
+        selectionPending = Editor.Visibility == Visibility.Collapsed && item is not null;
+        if (selectionPending)
+        {
+            selecting = false;
+            return;
+        }
         selecting = true;
         UpdateControls();
         try
         {
-            var note = item == null ? null : await client.CallAsync<Note>("note", new { scope, id = item.Id }, token);
+            var note = item == null ? null : samples != null ? OpenSample(samples, item.Id) :
+                await client.CallAsync<Note>("note", new { scope, id = item.Id }, token);
             if (request != noteRequest || token.IsCancellationRequested || Dirty || draft != null || writing) return;
             if (note == null) showingEditor = false;
             if (current?.Id != note?.Id || current?.Tag != note?.Tag || current?.Body != note?.Body ||
@@ -224,7 +335,7 @@ public sealed partial class NotesView : UserControl
         }
         catch (Exception ex)
         {
-            if (request == noteRequest) { Display(null); Error(ex); }
+            if (request == noteRequest && !token.IsCancellationRequested) { Display(null); Error(ex); }
         }
         finally
         {
@@ -239,8 +350,16 @@ public sealed partial class NotesView : UserControl
         {
             current = note;
             conflict = false;
+            replacing = false;
             undo.Clear();
             redo.Clear();
+            // RichEdit applies its default font on first layout. Importing runs
+            // earlier flattens title sizes and flags an untouched note as dirty.
+            if ((note != null || draft != null) && Body.ActualWidth == 0)
+            {
+                Body.Visibility = Visibility.Visible;
+                Body.UpdateLayout();
+            }
             LoadDocument(note);
             if (!previewOnly && (draft != null || note?.Editable == 1)) snapshot = Capture();
             else snapshot = new("", [], null, 0, 0);
@@ -271,20 +390,23 @@ public sealed partial class NotesView : UserControl
 
     private async void NoteSelected(object sender, SelectionChangedEventArgs e)
     {
-        if (!binding && Items.SelectedItem is Summary item) await SelectAsync(item);
+        if (!binding && Items.SelectedItem is NoteIndexEntry item) await SelectAsync(item);
     }
 
     private void NoteClicked(object sender, ItemClickEventArgs e)
     {
+        if (!ReferenceEquals(Items.SelectedItem, e.ClickedItem)) selectionPending = false;
         showingEditor = true;
         ArrangePanes();
     }
 
-    private void BackClicked(object sender, RoutedEventArgs e)
+    private async void BackClicked(object sender, RoutedEventArgs e)
     {
-        if (draft != null) DiscardClicked(sender, e);
+        if (HasPendingChanges && (ConfirmLeave == null || !await ConfirmLeave())) return;
+        if (token.IsCancellationRequested) return;
         showingEditor = false;
         ArrangePanes();
+        if (draft != null) await DiscardAsync();
     }
 
     private async void RefreshClicked(object sender, RoutedEventArgs e) => await PullAsync();
@@ -294,20 +416,28 @@ public sealed partial class NotesView : UserControl
     private void NewNote()
     {
         noteRequest++;
-        selecting = false;
+        selecting = selectionPending = false;
         draft = Guid.NewGuid().ToString("D");
         showingEditor = true;
         Items.SelectedItem = null;
+        ArrangePanes();
         Display(null);
         Body.Focus(FocusState.Programmatic);
     }
 
     private void BodyChanged(object sender, RoutedEventArgs e)
     {
-        if (!binding && !Body.IsReadOnly) RecordChange();
+        if (binding || Body.IsReadOnly) return;
+        RecordChange();
     }
 
-    private async void DiscardClicked(object sender, RoutedEventArgs e)
+    private void DiscardClicked(object sender, RoutedEventArgs e)
+    {
+        if (Dirty) { ConfirmAction(Discard, "DiscardChanges", async () => await DiscardAsync()); return; }
+        _ = DiscardAsync();
+    }
+
+    private async Task DiscardAsync()
     {
         var reload = conflict;
         draft = null;
@@ -323,15 +453,13 @@ public sealed partial class NotesView : UserControl
         if (Save.IsEnabled && trashTarget == null) await WriteAsync(false);
     }
 
-    private void NewShortcut(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    internal void NewShortcut()
     {
-        args.Handled = true;
         if (Add.IsEnabled) NewNote();
     }
 
-    private void FindShortcut(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    internal void FindShortcut()
     {
-        args.Handled = true;
         if (!Search.IsEnabled) return;
         showingEditor = false;
         ArrangePanes();
@@ -351,6 +479,30 @@ public sealed partial class NotesView : UserControl
         if (current != null && current == confirmed && !selecting && !Dirty) await WriteAsync(true);
     }
 
+    private Listing SampleListing(List<SampleNote> notes)
+    {
+        var matches = notes.Where(note => (folderId == null || note.Folder == folderId) &&
+            note.Text.Contains(Search.Text.Trim(), StringComparison.CurrentCultureIgnoreCase));
+        return new("demo", [new("work", L10n.Get("Work"), null, 1), new("personal", L10n.Get("Home"), null, 1)],
+            matches.Select(note => note.Summary).ToList());
+    }
+
+    private static Note OpenSample(List<SampleNote> notes, string id)
+    {
+        var note = notes.First(item => item.Id == id);
+        return new(id, note.Folder, note.Text, null, 1, true, false, note.Spans);
+    }
+
+    private string WriteSample(List<SampleNote> notes, bool delete)
+    {
+        var id = current?.Id ?? draft!;
+        var changes = Capture();
+        notes.RemoveAll(note => note.Id == id);
+        if (!delete) notes.Insert(0, new(id, current?.Folder ?? folderId ?? "personal",
+            changes.Text, DateTimeOffset.Now.ToUnixTimeMilliseconds(), changes.Spans));
+        return id;
+    }
+
     private async Task WriteAsync(bool delete)
     {
         if (writing || pulling) return;
@@ -359,21 +511,30 @@ public sealed partial class NotesView : UserControl
         UpdateControls();
         try
         {
-            var result = await client.CallAsync(delete ? "delete_note" : "save_note", new
-            {
-                scope, id = conflict ? null : current?.Id, tag = current?.Tag, draft_id = draft,
-                folder = folderId ?? "DefaultFolder-CloudKit",
-                changes = delete ? null : Changes(conflict ? null : current),
-                confirmed = delete
-            }, token);
+            var id = samples != null ? WriteSample(samples, delete) :
+                (await client.CallAsync(delete ? "delete_note" : "save_note", new
+                {
+                    scope, id = conflict ? null : current?.Id, tag = current?.Tag, draft_id = draft,
+                    folder = folderId ?? "DefaultFolder-CloudKit",
+                    changes = delete ? null : Changes(conflict ? null : current),
+                    confirmed = delete, merge = !replacing && !conflict && !delete
+                }, token)).Text("id");
             if (token.IsCancellationRequested) return;
             draft = null;
             Display(null);
             binding = true;
-            if (!delete) Search.Text = "";
+            if (!delete)
+            {
+                Search.Text = "";
+                if (filterDay != DateTime.Today)
+                {
+                    filterDay = null;
+                    DayFilter.Visibility = Visibility.Collapsed;
+                }
+            }
             binding = false;
             writing = false;
-            await LoadAsync(delete ? null : result.Text("id"));
+            await LoadAsync(delete ? null : id);
         }
         catch (Exception ex)
         {
@@ -383,6 +544,7 @@ public sealed partial class NotesView : UserControl
                 draft ??= Guid.NewGuid().ToString("D");
             }
             Error(ex);
+            if (conflict && current != null) await CompareConflictAsync();
         }
         finally { writing = false; UpdateControls(); }
     }

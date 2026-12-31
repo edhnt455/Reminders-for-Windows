@@ -8,7 +8,7 @@ public sealed partial class MainWindow
 {
     private async Task SignOutAsync()
     {
-        if (_accountBusy || _dialogOpen || _updateBusy || _savingDetail || _widgetWritePending) return;
+        if (_accountBusy || _dialogOpen || _updateBusy || _savingDetail || _widgetWritePending || !await ConfirmLeaveNotesAsync()) return;
         if (_selected is not null && _detailDirty)
         {
             _dialogOpen = true;
@@ -54,7 +54,7 @@ public sealed partial class MainWindow
     {
         ResetDesktop();
         SetBulkEditing(false);
-        ClearCalendar();
+        ResetPlanner();
         _calendarDay = DateTimeOffset.Now;
         _accountEpoch++; _reminderLoads.Invalidate(); _navigationLoads.Invalidate();
         ShowDetail(null); _lists.Clear(); _tags.Clear(); _demoRows.Clear(); _collapsedSubtasks.Clear();
@@ -65,7 +65,7 @@ public sealed partial class MainWindow
         AppleIdBox.Text = ""; PasswordBox.Password = ""; CodeBox.Text = "";
         _lastSignInFailure = null; _lastSyncRequest = DateTimeOffset.MinValue;
         _appleSmartCounts.Clear();
-        WindowsNotes.Visibility = AppleNotes.Visibility = Visibility.Collapsed;
+        WindowsNotes.Visibility = Visibility.Collapsed;
         AppleConflicts.Visibility = ConflictItem.Visibility = Visibility.Collapsed;
         _idleSyncStatus = L10n.Get("SidebarReadyToSync");
         FinishSyncProgress(); AppInfoBar.IsOpen = false; GateError.IsOpen = false;
@@ -76,7 +76,7 @@ public sealed partial class MainWindow
 
     private async Task ClearCacheAsync()
     {
-        if (_accountBusy || _dialogOpen || _updateBusy || _widgetWritePending || _demo || _sync.IsLocalDemo) return;
+        if (_accountBusy || _dialogOpen || _updateBusy || _widgetWritePending || _demo || _sync.IsLocalDemo || !await ConfirmLeaveNotesAsync()) return;
         _dialogOpen = true;
         var confirmed = false;
         var discardPending = false;
@@ -87,6 +87,7 @@ public sealed partial class MainWindow
             var pending = status.Number("pending_pushes") + status.Number("conflicts");
             var panel = new StackPanel { Spacing = 14, MaxWidth = 460 };
             panel.Children.Add(new TextBlock { Text = L10n.Get("ClearCacheDescription"), TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(new TextBlock { Text = L10n.Get("NotesHistoryInfo"), TextWrapping = TextWrapping.Wrap });
             panel.Children.Add(new TextBlock { Text = L10n.Get("ClearCacheLocalChangesWarning"), TextWrapping = TextWrapping.Wrap });
             if (_selected is not null && _detailDirty)
                 panel.Children.Add(new TextBlock { Text = L10n.Get("ClearCacheUnsavedEditorWarning"), TextWrapping = TextWrapping.Wrap });

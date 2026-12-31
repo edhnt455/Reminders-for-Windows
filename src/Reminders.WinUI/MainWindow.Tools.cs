@@ -23,7 +23,7 @@ public sealed partial class MainWindow
         var undo = new KeyboardAccelerator { Key = VirtualKey.Z, Modifiers = VirtualKeyModifiers.Control };
         undo.Invoked += (_, args) =>
         {
-            if (!UndoAction.IsEnabled || _bulkEditing || _dialogOpen || _detailDirty || AuthGate.Visibility != Visibility.Collapsed) return;
+            if (IsNotes || !UndoAction.IsEnabled || _bulkEditing || _dialogOpen || _detailDirty || AuthGate.Visibility != Visibility.Collapsed) return;
             if (FocusManager.GetFocusedElement(Root.XamlRoot) is TextBox or RichEditBox or Microsoft.UI.Xaml.Controls.PasswordBox or NumberBox or AutoSuggestBox) return;
             args.Handled = true;
             Undo_Click(this, new RoutedEventArgs());

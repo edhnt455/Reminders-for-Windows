@@ -233,6 +233,11 @@ public sealed partial class ReminderService : IAsyncDisposable
                     if (!lifetime.IsCancellationRequested) await StartAsync(lifetime.Token);
                 }
             case "notes": return cache.ReadNotes(p);
+            case "note_index": return cache.NoteIndex();
+            case "note_versions": return cache.NoteVersions(p);
+            case "note_version": return cache.NoteVersion(p);
+            case "note_storage": return cache.NoteStorage(p);
+            case "latest_note":
             case "note": return cache.ReadNote(p);
             case "fetch_note":
             case "sync_notes":

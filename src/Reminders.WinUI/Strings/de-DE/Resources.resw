@@ -1049,9 +1049,6 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   <data name="InterfaceStyle" xml:space="preserve">
     <value>Schnittstellenstil</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>Die Details werden hier angezeigt.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>Behalte iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Alles auswählen</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>Wählen Sie eine Erinnerung aus</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>Ausgewählte Änderungen verworfen</value>
@@ -2221,4 +2215,39 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Wähle im Kalender der Seitenleiste einen Tag, um Erinnerungen anzusehen oder hinzuzufügen. Punkte zeigen die Listenfarbe, Grau bedeutet erledigt.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Öffne das Menü …, wähle Erinnerungen in der Liste aus und prüfe deine Auswahl vor dem Speichern.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Die App sucht jetzt im GitHub-Repository dieses Projekts nach neuen Versionen.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>Lokaler Notizverlauf</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>Versionsverlauf</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>Nur auf diesem PC bekannte, bearbeitbare private Versionen ohne Anhänge. Beim Leeren des App-Caches wird auch dieser Verlauf gelöscht.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>Synchronisierung</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>Aktuelle Version</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>Lokaler Entwurf</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>Aktuellen Inhalt beim Speichern ersetzen</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>Gesamten lokalen Notizverlauf löschen</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>Lokale Notizversionen anzeigen und wiederherstellen. Änderungen an verschiedenen Absätzen lassen sich automatisch zusammenführen.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>Letzte Notizen</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>An diesem Tag bearbeitete Notizen</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>Zum Synchronisieren iCloud-Notizen öffnen.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>Keine zwischengespeicherten Notizen von diesem Tag.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>Bearbeitet am {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>Unbenannte Notiz</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>Erinnerung aus dem Notiztitel erstellen</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>Änderungen an dieser Notiz speichern?</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>Diese Beispielnotiz löschen?</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>Projektbesprechung
+
+Am Freitag die neuen Layouts gemeinsam prüfen.
+Den aktuellen Zeitplan mitbringen und offene Fragen auflisten.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>Radtour am Wochenende
+Am Fluss entlang zur alten Brücke. Treffpunkt um neun im Café.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>Leseliste
+Auf dem Heimweg das reservierte Buch aus der Bibliothek abholen.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>Im Kalender siehst du Erinnerungen und die an einem Tag bearbeiteten Notizen. Aus einem Notiztitel kannst du eine Erinnerung erstellen.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>Projektplan prüfen</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>Notizen für die Besprechung morgen ergänzen</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>Checkliste prüfen</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>Für jede Aufgabe eine zuständige Person festlegen.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>Aufwand neu schätzen</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>Lebensmittel einkaufen</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>Bibliotheksbuch zurückgeben</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>Neue Entwürfe senden</value></data>
 </root>

@@ -32,7 +32,7 @@ public sealed partial class MainWindow
 
     private void UpdatePaneLayout()
     {
-        if (_updatingLayout || DetailsHost is null || ReminderLayout.ActualWidth <= 0) return;
+        if (_updatingLayout || IsNotes || DetailsHost is null || ReminderLayout.ActualWidth <= 0) return;
         _updatingLayout = true;
         try
         {
@@ -54,7 +54,11 @@ public sealed partial class MainWindow
             CalendarAgenda.Visibility = IsCalendar && _selected is null ? Visibility.Visible : Visibility.Collapsed;
             if (IsCalendar)
             {
-                var heights = PaneSizing.CalendarHeights(sizes, ReminderLayout.ActualHeight);
+                var showLegend = !sizes.Compact && NotesAvailable;
+                var heights = PaneSizing.CalendarHeights(sizes, ReminderLayout.ActualHeight, showLegend);
+                CalendarHeader.MinHeight = sizes.Compact ? 48 : 64;
+                AgendaHeader.MinHeight = sizes.Compact ? 60 : 76;
+                CalendarLegend.Visibility = showLegend ? Visibility.Visible : Visibility.Collapsed;
                 MonthFrame.Height = heights.Month;
                 Grid.SetColumn(CalendarAgenda, sizes.Compact ? 0 : 2);
                 Grid.SetRow(CalendarAgenda, sizes.Compact ? 1 : 0);
@@ -76,7 +80,8 @@ public sealed partial class MainWindow
             PaneDivider.Visibility = sizes.Compact || IsCalendar ? Visibility.Collapsed : Visibility.Visible;
             ApplePaneSeparator.Visibility = IsAppleStyle && !sizes.Compact && sizes.Details > 0
                 ? Visibility.Visible : Visibility.Collapsed;
-            BackToReminders.Visibility = sizes.Compact || IsCalendar ? Visibility.Visible : Visibility.Collapsed;
+            if (!IsCalendar && _selected is null && DetailsHost.Visibility == Visibility.Visible)
+                ShowOverview();
             AddLabel.Visibility = IsAppleStyle || sizes.List < 400 ? Visibility.Collapsed : Visibility.Visible;
             ArrangeReminderHeader(sizes.List);
             ArrangeDetailPair(DetailDateTime, DetailTime);
@@ -95,8 +100,8 @@ public sealed partial class MainWindow
     {
         // Leave about two thirds of the content width for the list when space allows.
         var available = ReminderLayout.ActualWidth - PaneSizing.DividerWidth;
-        return IsAppleStyle && preference is null && available >= PaneSizing.MinimumWidth * 2
-            ? Math.Max(PaneSizing.MinimumWidth / available, 0.35)
+        return preference is null && available >= PaneSizing.MinimumWidth * 2
+            ? Math.Clamp(available * (IsAppleStyle ? .35 : .38), PaneSizing.MinimumWidth, 460) / available
             : preference;
     }
 

@@ -15,7 +15,17 @@ public sealed partial class MainWindow
 
     private void InitializeCalendar()
     {
-        CalendarTitle.Text = L10n.Get("CalendarView");
+        CalendarTitle.Text = OverviewCalendarLabel.Text = L10n.Get("CalendarView");
+        AutomationProperties.SetName(OpenCalendarLink, CalendarTitle.Text);
+        LegendReminders.Text = L10n.Get("Reminders");
+        LegendNotes.Text = L10n.Get("NotesTitle");
+        RecentNotesLabel.Text = L10n.Get("RecentNotes");
+        AutomationProperties.SetName(NewNoteButton, L10n.Get("NotesNew"));
+        ToolTipService.SetToolTip(NewNoteButton, L10n.Get("NotesNew"));
+        DayNotesLabel.Text = L10n.Get("NotesChangedToday");
+        NoRecentNotes.Text = L10n.Get("NotesOpenToSync");
+        NoDayNotes.Text = L10n.Get("NotesNoneOnDay");
+        AutomationProperties.SetName(OpenRecentNotes, RecentNotesLabel.Text);
         CalendarToday.Content = L10n.Get("Today");
         AgendaEmptyLabel.Text = L10n.Get("NoRemindersHere");
         AutomationProperties.SetName(AgendaList, L10n.Get("Reminders"));
@@ -33,6 +43,11 @@ public sealed partial class MainWindow
         AgendaAdd.Style = apple ? (Style)Root.Resources["AppleAgendaAddStyle"] : (Style)Application.Current.Resources["AccentButtonStyle"];
         AgendaList.ItemContainerStyle = (Style)Root.Resources[apple ? "AppleRowStyle" : "AgendaRowStyle"];
         AgendaList.ItemTemplate = (DataTemplate)Root.Resources[apple ? "AppleAgendaTemplate" : "AgendaTemplate"];
+        if (OverviewMonth.Child is CalendarView small)
+        {
+            small.Style = MonthStyle;
+            RefreshCalendarDays(small);
+        }
         if (MonthFrame.Child is CalendarView month)
         {
             month.Style = MonthStyle;
@@ -40,31 +55,45 @@ public sealed partial class MainWindow
         }
     }
 
-    private void OpenCalendar()
+    private CalendarView CreateMonth(bool overview)
     {
         var month = new CalendarView
         {
             Style = MonthStyle,
+            Language = Root.Language,
+            MinWidth = 0,
             SelectionMode = CalendarViewSelectionMode.Single,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
             MaxWidth = double.PositiveInfinity, MaxHeight = double.PositiveInfinity,
             CalendarViewDayItemStyle = (Style)Root.Resources["AgendaDayStyle"],
             DayItemMargin = new Thickness(0, 0, 0, 8),
-            DayItemFontSize = 16
+            DayItemFontSize = overview ? 14 : 16
         };
+        AutomationProperties.SetName(month, CalendarTitle.Text);
+        month.CalendarViewDayItemChanging += CalendarDayChanging;
+        return month;
+    }
+
+    private void OpenCalendar()
+    {
+        _plannerLoads.Invalidate();
+        _overviewLoaded = false;
+        _calendarDays.Clear();
+        var month = CreateMonth(overview: false);
         month.SelectedDates.Add(_calendarDay);
         month.SelectedDatesChanged += CalendarDateChanged;
-        month.CalendarViewDayItemChanging += CalendarDayChanging;
         month.SizeChanged += CalendarSizeChanged;
         month.SetDisplayDate(_calendarDay.AddDays(1 - _calendarDay.Day));
         MonthFrame.Child = month;
-        AgendaDate.Text = _calendarDay.ToString("D");
+        AgendaDate.Text = L10n.DateLabel(_calendarDay.Date, "D");
         AgendaCount.Text = "";
-        AgendaEmpty.Visibility = Visibility.Collapsed;
+        AgendaEmpty.Visibility = DayNotes.Visibility = Visibility.Collapsed;
+        _ = LoadPlannerAsync(overview: false);
     }
 
     private void ClearCalendar()
     {
+        _plannerLoads.Invalidate();
         if (MonthFrame.Child is not CalendarView month) return;
         month.SelectedDatesChanged -= CalendarDateChanged;
         month.CalendarViewDayItemChanging -= CalendarDayChanging;
@@ -120,12 +149,12 @@ public sealed partial class MainWindow
             var list = lists.GetValueOrDefault(entry.Item.ListId);
             var time = entry.Item.AllDay ? L10n.Get("AllDay") : entry.Due.ToString("t");
             var subtitle = list is null ? time : time + L10n.Get("ReminderMetadataSeparator") + list.Title;
-            return new AgendaItem(entry.Item, entry.Item.RowTitle, subtitle, ColorBrush(entry.Color));
+            return new AgendaItem(entry.Item, subtitle, ColorBrush(entry.Color));
         }).ToArray();
-        AgendaDate.Text = _calendarDay.ToString("D");
+        AgendaDate.Text = L10n.DateLabel(_calendarDay.Date, "D");
         AgendaCount.Text = L10n.Format(entries.Length == 1 ? "ReminderCountOne" : "ReminderCountMany", entries.Length);
         AgendaList.ItemsSource = entries;
-        AgendaList.Visibility = entries.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        RenderDayNotes();
         AgendaEmpty.Visibility = entries.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (resetScroll && entries.Length > 0) AgendaList.ScrollIntoView(entries[0]);
     }
@@ -188,13 +217,16 @@ public sealed partial class MainWindow
         var date = item.Date.Date;
         var entries = _calendarDays.GetValueOrDefault(date, []);
         var count = recycled ? 0 : entries.Length;
+        var notes = !recycled && _noteIndex?.ContainsKey(date) == true;
         item.Tag = recycled ? null : new CalendarDayVisual(
             IsAppleStyle ? Visibility.Visible : Visibility.Collapsed,
             date == DateTime.Today ? Visibility.Visible : Visibility.Collapsed,
-            date == _calendarDay.Date ? Visibility.Visible : Visibility.Collapsed,
-            count == 0 ? [] : ReminderGrouping.CalendarColors(entries).Select(ColorBrush).ToList());
+            IsCalendar && date == _calendarDay.Date ? Visibility.Visible : Visibility.Collapsed,
+            count == 0 ? [] : ReminderGrouping.CalendarColors(entries).Select(ColorBrush).ToList(),
+            notes ? Visibility.Visible : Visibility.Collapsed);
         var description = count == 0 ? "" : L10n.Format(count == 1 ? "ReminderCountOne" : "ReminderCountMany", count);
+        if (notes) description = count == 0 ? LegendNotes.Text : description + L10n.Get("ReminderMetadataSeparator") + LegendNotes.Text;
         AutomationProperties.SetHelpText(item, description);
-        ToolTipService.SetToolTip(item, count == 0 ? null : description);
+        ToolTipService.SetToolTip(item, description.Length == 0 ? null : description);
     }
 }

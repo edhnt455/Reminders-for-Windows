@@ -1048,9 +1048,6 @@ También se eliminarán todas las subtareas.</value>
   <data name="InterfaceStyle" xml:space="preserve">
     <value>Estilo de interfaz</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>Sus detalles aparecerán aquí.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>Mantener iCloud</value>
   </data>
@@ -1492,9 +1489,6 @@ También se eliminarán todas las subtareas.</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Seleccionar todo</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>Seleccione un recordatorio</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>Cambios seleccionados descartados</value>
@@ -2220,4 +2214,39 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Elige un día en el calendario de la barra lateral para ver o añadir recordatorios. Los puntos usan los colores de tus listas. El gris indica que se han completado.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú …, selecciona recordatorios en la lista y revisa tu selección antes de guardar.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>La aplicación ahora busca nuevas versiones en el repositorio de GitHub de este proyecto.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>Historial local de Notas</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>Historial de versiones</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>Solo se guardan versiones privadas editables vistas en este equipo, sin adjuntos. Borrar la caché también elimina el historial.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>Sincronización</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>Versión actual</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>Borrador local</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>Reemplazar el contenido al guardar</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>Eliminar todo el historial local de Notas</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>Consulta y restaura versiones locales de Notas. Los cambios en párrafos distintos pueden combinarse automáticamente.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>Notas recientes</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>Notas editadas ese día</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>Abre Notas de iCloud para sincronizar tus notas.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>No hay notas en caché editadas ese día.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>Editada el {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>Nota sin título</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>Crear un recordatorio con el título de la nota</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>¿Guardar los cambios de esta nota?</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>¿Eliminar esta nota de ejemplo?</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>Revisión del proyecto
+
+Revisar juntos los nuevos diseños el viernes.
+Llevar el calendario actualizado y anotar las dudas pendientes.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>Ruta en bici del fin de semana
+Seguir el río hasta el puente viejo. Quedamos en el café a las nueve.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>Lista de lectura
+Recoger el libro reservado en la biblioteca de camino a casa.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>Consulta los recordatorios y las notas editadas en la fecha elegida. Crea un recordatorio con el título de una nota.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>Revisar el plan del proyecto</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>Preparar notas para la reunión de mañana</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>Revisar la lista de tareas</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>Comprobar que cada tarea tenga un responsable.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>Actualizar las estimaciones</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>Hacer la compra</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>Devolver el libro a la biblioteca</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>Enviar los diseños actualizados</value></data>
 </root>

@@ -4,6 +4,19 @@ internal static class PaneSizingChecks
 {
     public static void Run(Action<bool, string> check)
     {
+        foreach (var width in new[] { 0d, 320, 480, 647, 648, 720, 1024, 1920 })
+        {
+            var notes = PaneSizing.Notes(width);
+            check(width < 648 ? notes.Compact && notes.List == width && notes.Details == width :
+                !notes.Compact && notes.List is >= 288 and <= 380 && notes.Details >= 360 && notes.List + notes.Details == width,
+                "Notes collapse to a single pane before the editor toolbar would clip");
+        }
+        var justAfterMidnight = new DateTimeOffset(new DateTime(2026, 12, 31, 0, 0, 1, DateTimeKind.Local));
+        check(NoteDates.LocalTime(justAfterMidnight.ToUnixTimeMilliseconds())?.Date == justAfterMidnight.Date &&
+            NoteDates.LocalTime(justAfterMidnight.AddSeconds(-2).ToUnixTimeMilliseconds())?.Date == justAfterMidnight.Date.AddDays(-1),
+            "Last-edit dates use local midnight");
+        check(new long[] { -1, 0, 253402300800000, long.MaxValue }.All(stamp => NoteDates.LocalTime(stamp) is null),
+            "Unspecified and invalid times never create calendar marks");
         var balanced = PaneSizing.Calculate(1008, null);
         check(!balanced.Compact && balanced.List == 500 && balanced.Details == 500, "Automatic panes share usable width equally");
         var custom = PaneSizing.Calculate(1008, 0.65);
@@ -18,10 +31,15 @@ internal static class PaneSizingChecks
         var wideCalendar = PaneSizing.CalendarHeights(balanced, 720);
         check(wideCalendar.Month > 352 && wideCalendar.Agenda == 0, "Side-by-side calendar expands the month and reserves no bottom row");
         var stacked = PaneSizing.CalendarHeights(narrow, 680);
-        check(stacked.Agenda >= 200 && stacked.Month >= 352 && stacked.Month + stacked.Agenda + 84 <= 680,
+        check(stacked.Agenda >= 200 && stacked.Month >= 308 && stacked.Month + stacked.Agenda + 76 <= 680,
             "Stacked calendar fits six weeks and the selected day's agenda");
+        var compact = PaneSizing.CalendarHeights(PaneSizing.Calculate(404, null), 551);
+        check(compact.Month >= 308 && compact.Agenda >= 156 && compact.Month + compact.Agenda + 76 <= 551,
+            "Compact calendar fits all six weeks in a short desktop window");
+        var legend = PaneSizing.CalendarHeights(balanced, 560, showLegend: true);
+        check(legend.Month >= 352 && legend.Month + 128 <= 560, "Calendar reserves room for the note marker legend");
         var shortCalendar = PaneSizing.CalendarHeights(narrow, 400);
-        check(shortCalendar.Month == 352 && shortCalendar.Agenda == 144, "Short windows keep the agenda usable while the month scrolls");
+        check(shortCalendar.Month == 308 && shortCalendar.Agenda == 156, "Short windows keep the agenda usable while the month scrolls");
         foreach (var fraction in new double?[] { null, 0, 0.001, 0.05, 0.2, 0.8, 0.999, 1, -1, 2, double.NaN, double.PositiveInfinity })
         {
             foreach (var width in new[] { 648d, 649, 808, 1008, 2008 })

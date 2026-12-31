@@ -25,7 +25,7 @@ internal static class L10n
     private static readonly Lazy<CultureInfo> DueDateCulture = new(() =>
     {
         var language = Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride;
-        if (language is not ("en-US" or "zh-CN")) return CultureInfo.CurrentCulture;
+        if (string.IsNullOrEmpty(language)) return CultureInfo.CurrentCulture;
         var culture = new CultureInfo(language);
         culture.DateTimeFormat.ShortTimePattern = CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern;
         return culture;
@@ -33,6 +33,9 @@ internal static class L10n
 
     internal static string FormatDueDate(string key, DateTime due) =>
         string.Format(DueDateCulture.Value, Get(key), due);
+
+    internal static string DateLabel(DateTime date, string format = "d") =>
+        date.ToString(format, DueDateCulture.Value);
 
     internal static string Message(PresentationMessage message) => Format(message.Key, message.Arguments);
 

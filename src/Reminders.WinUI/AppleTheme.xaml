@@ -22,6 +22,8 @@
    <SolidColorBrush x:Key="AppleCalendarRedBrush" Color="#BD231D"/>
    <SolidColorBrush x:Key="AppleCalendarTodayFillBrush" Color="#FFE9E8"/>
    <SolidColorBrush x:Key="CalendarSelectionBrush" Color="#005FB8"/>
+   <Color x:Key="NoteAccentColor">#996000</Color>
+   <Color x:Key="NoteIconColor">#FFF0CB</Color>
   </ResourceDictionary>
   <ResourceDictionary x:Key="Dark">
    <SolidColorBrush x:Key="AppleSidebarBrush" Color="#232327"/>
@@ -41,6 +43,8 @@
    <SolidColorBrush x:Key="AppleCalendarRedBrush" Color="#FF817B"/>
    <SolidColorBrush x:Key="AppleCalendarTodayFillBrush" Color="#442626"/>
    <SolidColorBrush x:Key="CalendarSelectionBrush" Color="#60CDFF"/>
+   <Color x:Key="NoteAccentColor">#FFD066</Color>
+   <Color x:Key="NoteIconColor">#483920</Color>
   </ResourceDictionary>
   <ResourceDictionary x:Key="HighContrast">
    <SolidColorBrush x:Key="AppleSidebarBrush" Color="{ThemeResource SystemColorWindowColor}"/>
@@ -60,8 +64,12 @@
    <SolidColorBrush x:Key="AppleCalendarRedBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
    <SolidColorBrush x:Key="AppleCalendarTodayFillBrush" Color="{ThemeResource SystemColorWindowColor}"/>
    <SolidColorBrush x:Key="CalendarSelectionBrush" Color="{ThemeResource SystemColorHotlightColor}"/>
+   <StaticResource x:Key="NoteAccentColor" ResourceKey="SystemColorWindowTextColor"/>
+   <StaticResource x:Key="NoteIconColor" ResourceKey="SystemColorWindowColor"/>
   </ResourceDictionary>
  </ResourceDictionary.ThemeDictionaries>
+ <SolidColorBrush x:Key="NoteAccentBrush" Color="{ThemeResource NoteAccentColor}"/>
+ <SolidColorBrush x:Key="NoteIconFill" Color="{ThemeResource NoteIconColor}"/>
 
  <Style x:Key="WindowsReminderHostStyle" TargetType="Grid">
   <Setter Property="Background" Value="{ThemeResource LayerFillColorDefaultBrush}"/>

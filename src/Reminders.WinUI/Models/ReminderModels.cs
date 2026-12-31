@@ -38,7 +38,10 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
 
     [JsonPropertyName("child_total")] public long ChildTotal { get; set; }
     [JsonPropertyName("child_done")] public long ChildDone { get; set; }
-    [JsonIgnore] public string RowTitle => ChildTotal == 0 ? DisplayTitle : $"{DisplayTitle}   {ChildDone}/{ChildTotal}";
+    [JsonIgnore] public string SubtaskProgress => $"{ChildDone}/{ChildTotal}";
+    [JsonIgnore] public string RowTitle => ChildTotal == 0 ? DisplayTitle : $"{DisplayTitle}   {SubtaskProgress}";
+    [JsonIgnore] public Microsoft.UI.Xaml.Visibility ProgressVisibility => ChildTotal > 0
+        ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
     [JsonIgnore] public string DeselectLabel => L10n.Format("DeselectReminder", DisplayTitle);
     [JsonIgnore] public Microsoft.UI.Xaml.Visibility BulkDueVisibility => DueText.Length == 0
         ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
@@ -48,6 +51,7 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     private bool _expanded = true;
     [JsonIgnore] public Microsoft.UI.Xaml.Thickness HierarchyIndent => new(Math.Min(_depth, 4) * 24, 0, 0, 0);
     [JsonIgnore] public Microsoft.UI.Xaml.Thickness RowPadding => new(8, _depth > 0 ? 4 : 10, 8, _depth > 0 ? 4 : 10);
+    [JsonIgnore] public double RowTitleSize => _depth > 0 ? 14 : 16;
     [JsonIgnore] public global::Windows.UI.Text.FontWeight RowTitleWeight => _depth > 0 ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.SemiBold;
     [JsonIgnore] public Microsoft.UI.Xaml.Visibility SubtaskToggleVisibility => _hasChildren ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
     [JsonIgnore] public string SubtaskGlyph => _expanded ? "\uE70D" : "\uE76C";
@@ -57,7 +61,8 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     {
         _depth = depth; _hasChildren = hasChildren; _expanded = expanded;
         CompletionVisibility = selecting ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
-        foreach (var name in new[] { nameof(CompletionVisibility), nameof(HierarchyIndent), nameof(RowPadding), nameof(RowTitleWeight),
+        foreach (var name in new[] { nameof(CompletionVisibility), nameof(HierarchyIndent), nameof(RowPadding), nameof(RowTitleWeight), nameof(RowTitleSize),
+            nameof(SubtaskProgress), nameof(ProgressVisibility),
             nameof(SubtaskToggleVisibility), nameof(SubtaskGlyph), nameof(SubtaskToggleLabel), nameof(DescriptionVisibility) })
             PropertyChanged?.Invoke(this, new(name));
     }
@@ -126,7 +131,6 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     {
         if (EqualityComparer<T>.Default.Equals(field, value)) return;
         field = value; PropertyChanged?.Invoke(this, new(name)); PropertyChanged?.Invoke(this, new(nameof(DisplayTitle)));
-        PropertyChanged?.Invoke(this, new(nameof(RowTitle)));
         RefreshTimeMetadata();
         PropertyChanged?.Invoke(this, new(nameof(DescriptionVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(PriorityMarks)));
@@ -180,13 +184,45 @@ public sealed class UnsyncedReminder
 }
 
 public sealed record NavEntry(string Label, string Glyph, NavKind Kind, string Key, long Count = 0, string? Color = null);
-public sealed record AgendaItem(ReminderItem Reminder, string Title, string Subtitle, Microsoft.UI.Xaml.Media.Brush ListBrush);
+public sealed record AgendaItem(ReminderItem Reminder, string Subtitle, Microsoft.UI.Xaml.Media.Brush ListBrush)
+{
+    public override string ToString() => Reminder.DisplayTitle + " " + Subtitle;
+}
+
+public sealed record NoteIndexEntry(string Id, string Title, long Modified, string Snippet = "")
+{
+    public DateTime? LocalTime => NoteDates.LocalTime(Modified);
+    public string DisplayTitle => string.IsNullOrWhiteSpace(Title) ? L10n.Get("NotesUntitled") : Title;
+    public string When => LocalTime is { } date ? L10n.DateLabel(date, date.Date == DateTime.Today ? "t" : "d") : "";
+    public override string ToString() => DisplayTitle + " " + When + " " + Snippet;
+}
+
+internal sealed record SampleNote(string Id, string Folder, string Text, long Modified, Reminders.Core.NoteSpan[] Spans)
+{
+    public NoteIndexEntry Summary
+    {
+        get
+        {
+            var lines = Text.Split('\n', 2);
+            return new(Id, lines[0], Modified, lines.Length > 1 ? lines[1].Replace('\n', ' ').Trim() : "");
+        }
+    }
+}
 public sealed record CalendarDayVisual(Microsoft.UI.Xaml.Visibility AppleHighlights, Microsoft.UI.Xaml.Visibility AppleToday,
-    Microsoft.UI.Xaml.Visibility AppleSelection, IReadOnlyList<Microsoft.UI.Xaml.Media.Brush> Dots);
+    Microsoft.UI.Xaml.Visibility AppleSelection, IReadOnlyList<Microsoft.UI.Xaml.Media.Brush> Dots, Microsoft.UI.Xaml.Visibility NoteMark);
 public enum NavKind { Smart, List, Tag }
 
-public sealed class ReminderSection(string title, IEnumerable<ReminderItem> items)
+public sealed class ReminderSection(ReminderSectionId section, IEnumerable<ReminderItem> items)
     : System.Collections.ObjectModel.ObservableCollection<ReminderItem>(items)
 {
-    public string Title { get; } = title;
+    public string Title { get; } = L10n.Get($"ReminderSection{section}");
+    public string Glyph { get; } = section switch
+    {
+        ReminderSectionId.Morning => "\uE706",
+        ReminderSectionId.Afternoon => "\uE823",
+        ReminderSectionId.Evening => "\uE708",
+        ReminderSectionId.Overdue => "\uE7BA",
+        ReminderSectionId.NoDate => "\uE8FD",
+        _ => "\uE787"
+    };
 }

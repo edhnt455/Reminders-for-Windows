@@ -68,6 +68,7 @@ internal static class NotesChecks
             cache.SaveAccount("notes@example.invalid", ICloudRegion.Worldwide, "error");
             cache.SetMeta("sync_cursor", "reminders-only");
             var scope = cache.ReadNotes(new()).Required("scope");
+            check(cache.NoteIndex().Count == 0, "Planner skips a legacy row without its protected-content status");
             var phone = Record("phone", "购物\n冬季手套", "phone1");
             var folder = J.Node(new { recordName = "folder", recordType = "Folder", fields = new { TitleEncrypted = Bytes("家庭") } });
             var rich = Record("rich", "image\uFFFC", "r1");
@@ -78,7 +79,7 @@ internal static class NotesChecks
             var loseAck = false;
             var offline = false;
             var lookups = 0;
-            JsonNode? lastWrite = null;
+            JsonNode? lastWrite = null, created = null;
             using var auth = new AppleAuth(Params(new { webservices = new { ckdatabasews = new { url = "https://p01.icloud.com" } } }),
                 () => new ScriptHandler(async request =>
                 {
@@ -108,6 +109,8 @@ internal static class NotesChecks
                     {
                         lookups++;
                         if (offline) return new(HttpStatusCode.ServiceUnavailable);
+                        var requested = body.Array("records")[0].Text("recordName");
+                        if (requested != "phone" && created != null) return Reply(new { records = new[] { created } });
                         return Reply(new { records = new[] { phone } });
                     }
                     check(path.EndsWith("/records/modify") && body.Flag("atomic"), "Atomic Notes write");
@@ -119,7 +122,13 @@ internal static class NotesChecks
                     var id = lastWrite.Required("recordName");
                     check(op.Text("operationType") == (id == "phone" ? "update" : "create"), "Never force-update or hard-delete");
                     if (conflict) return Reply(new { records = new[] { new { recordName = id, serverErrorCode = "CONFLICT" } } });
-                    if (loseAck) return Reply(new { records = Array.Empty<object>() });
+                    if (loseAck)
+                    {
+                        created = lastWrite.DeepClone();
+                        created["recordType"] = "Note";
+                        created["recordChangeTag"] = "created";
+                        return Reply(new { records = Array.Empty<object>() });
+                    }
                     if (id == "phone")
                     {
                         check(lastWrite.Text("recordChangeTag") == phone.Text("recordChangeTag"), "Compare change tag during modify");
@@ -158,6 +167,20 @@ internal static class NotesChecks
             var list = cache.ReadNotes(Params(new { scope, folder = "folder", search = "冬季" }));
             check(list.Array("folders").Single().Text("title") == "家庭" && list.Array("items").Single().Text("id") == "phone", "Search cached body in folder");
             check(cache.ReadNotes(Params(new { search = "%" })).Array("items").Count == 0, "Literal search");
+            var noteIndex = cache.NoteIndex();
+            check(noteIndex.All(item => item is JsonObject row && row.Count == 3 &&
+                row.ContainsKey("id") && row.ContainsKey("title") && row.ContainsKey("modified")) &&
+                noteIndex.Any(item => item.Text("id") == "phone" && item.Text("title") == "购物" && item.Number("modified") == 456),
+                "Planner exposes only cached note titles, IDs and modification dates");
+            var locked = Record("locked", "Hidden title", "r1");
+            locked["fields"]!["CryptoSalt"] = Bytes("locked");
+            cache.ApplyNotes([NotesSync.Parse(locked)], null, false, default, scope);
+            check(cache.NoteIndex().All(row => row.Text("id") != "locked"), "Locked titles do not appear on other pages");
+            check(cache.ReadNotes(Params(new { calendar_only = true })).Array("items").Select(row => row.Text("id"))
+                    .SequenceEqual(noteIndex.Select(row => row.Text("id"))) &&
+                cache.ReadNotes(new()).Array("items").Any(row => row.Text("id") == "locked"),
+                "Calendar results match the preview index while All notes keeps its usual contents");
+            cache.Execute("DELETE FROM apple_notes WHERE id='locked'");
             await Reject(sync.Run("save_note", Params(new { scope, id = "rich", tag = "r1", body = "x" }), default), "READ_ONLY");
             phone = Record("phone", "Phone edit", "phone2");
             await Reject(sync.Run("save_note", Params(new { scope, id = "phone", tag = "phone1", body = "overwrite" }), default), "CONFLICT");
@@ -174,6 +197,7 @@ internal static class NotesChecks
             check(cache.ReadNotes(new()).Array("items").Count == 2 && writes == 1, "Missing ack does not cache or replay a create");
             loseAck = false;
             await sync.Run("save_note", newNote, default);
+            check(writes == 1, "Lost create acknowledgment is resolved by stable ID without another modify");
             check(cache.ReadNote(Params(new { scope, id = draft_id })).Text("body") == "标题\nHello 📝" &&
                 CloudKit.Field(lastWrite!, "Folder").Text("recordName") == "folder", "Create in selected folder with LF text");
             var edit = Params(new { scope, id = "phone", tag = "phone2", body = "Windows\n编辑 📝" });
@@ -183,6 +207,30 @@ internal static class NotesChecks
             conflict = false;
             await sync.Run("save_note", edit, default);
             check(cache.ReadNote(edit).Text("body") == "Windows\n编辑 📝" && CloudKit.Int(phone, "CreationDate") == 123, "Edits retain creation time");
+            var baseTag = phone.Text("recordChangeTag");
+            var basis = AppleDocument.ParseNote(phone["fields"]!["TextDataEncrypted"].Text("value"));
+            var changes = NoteChanges.Between(basis.Text!, basis.Spans, "Windows\n本地", []);
+            var request = Params(new { scope, id = "phone", tag = baseTag, merge = true, changes });
+            phone = Record("phone", "Windows\n云端", "overlap");
+            var prior = writes;
+            await Reject(sync.Run("save_note", request, default), "CONFLICT");
+            check(writes == prior && (await sync.Run("latest_note", old, default)).Text("body") == "Windows\n云端",
+                "Overlapping edits keep both versions available for comparison");
+            phone = Record("phone", "手机\n编辑 📝", "separate");
+            request["merge"] = false;
+            await Reject(sync.Run("save_note", request, default), "CONFLICT");
+            check(writes == prior, "Replacement never auto-merges a newer remote version");
+            request["merge"] = true;
+            await sync.Run("save_note", request, default);
+            check(cache.ReadNote(old).Text("body") == "手机\n本地" && lastWrite!.Text("recordChangeTag") == "separate",
+                "Disjoint paragraphs are merged with latest tag");
+            var versions = cache.NoteVersions(old).AsArray();
+            check(versions.Count >= 3 && versions[0].Text("source") == "save" &&
+                cache.NoteVersion(Params(new { scope, id = "phone", seq = versions[0].Number("seq") })).Text("body") == "手机\n编辑 📝",
+                "Capture both the base and remote version before merging");
+            using (var reopened = new Cache(path))
+                check(reopened.NoteVersions(old).AsArray().Count == versions.Count && reopened.NoteStorage(old).Number("bytes") > 0,
+                    "History and usage survive restart");
             phone = Record("phone", NoteFormattingChecks.Text, "formatted");
             phone["fields"]!["TextDataEncrypted"]!["value"] = NoteFormattingChecks.Sample;
             await Pull();
@@ -258,17 +306,50 @@ internal static class NotesChecks
             check(savedRows.Text!.Contains("改📝") && savedRows.Spans.SequenceEqual(editedRows) &&
                 cache.ReadNote(old).Array("spans")[2].Text("Link") == "https://example.org/",
                 "Save checklist text, link, indentation and check state together and reread from SQLite");
+            var oldCopy = cache.NoteVersions(old).AsArray()[0]!;
+            var restored = cache.NoteVersion(Params(new { scope, id = "phone", seq = oldCopy.Number("seq") }));
+            var newId = Guid.NewGuid().ToString("D");
+            var originalPhone = phone.ToJsonString();
+            await sync.Run("save_note", Params(new { scope, draft_id = newId, folder = "folder",
+                changes = NoteChanges.Between("", [], restored.Text("body")!, mixed.Spans) }), default);
+            check(phone.ToJsonString() == originalPhone && cache.ReadNote(Params(new { scope, id = newId }))
+                .Array("spans")[2]!["List"].Flag("Done"), "Restoring a checked version as copy preserves the original");
             var trash = Params(new { scope, id = "phone", tag = phone.Text("recordChangeTag"), confirmed = true });
             await sync.Run("delete_note", trash, default);
             check(lastWrite!["fields"]!["TextDataEncrypted"] == null, "Trash moves only, without rewriting the document");
             check(CloudKit.Field(phone, "Folder").Text("recordName") == NotesSync.Trash && CloudKit.Int(phone, "Deleted") == 0, "Delete moves to Recently Deleted");
             await Reject(Task.Run(() => cache.ReadNote(trash)), "CONFLICT");
+            var archived = cache.NoteVersions(old).AsArray();
+            var lastVersion = cache.NoteVersion(Params(new { scope, id = "phone", seq = archived[0].Number("seq") }));
+            check(archived[0].Text("source") == "delete" && lastVersion.Array("spans")[2].Text("Link") == "https://example.org/",
+                "Deleting a note keeps a restorable local rich version");
+            check(cache.NoteStorage(old).Number("total") == archived.Count, "Snapshots are deduplicated by note and version");
             cache.SetMeta("signed_out", "1");
             await Reject(Task.Run(() => cache.ReadNotes(new())), "AUTH_REQUIRED");
+            await Reject(Task.Run(() => cache.NoteIndex()), "AUTH_REQUIRED");
             cache.SetMeta("signed_out", null);
             cache.SaveAccount("other@example.invalid", ICloudRegion.Worldwide, "error");
             check(cache.ReadNotes(new()).Array("items").Count == 0 && cache.Meta("notes_cursor") == null, "Account switch purges Notes");
+            check(cache.Query("SELECT * FROM note_versions").Count == 0, "Account switch purges versions");
+            await Reject(Task.Run(() => cache.NoteVersions(old)), "CONFLICT");
             await Reject(sync.Run("save_note", newNote, default), "CONFLICT");
+            var versionScope = cache.NotesScope();
+            var limits = Params(new { scope = versionScope });
+            for (int i = 0; i < 53; i++)
+                cache.ApplyNotes([NotesSync.Parse(Record("paged", $"note{i}", $"tag{i}"))], "region", i % 2 == 0, default);
+            var page = cache.NoteVersions(limits).AsArray();
+            check(page.Count == 50 && cache.NoteVersions(Params(new { scope = versionScope, before = page[^1].Number("seq") }))
+                .AsArray().Count == 2, "Full and incremental pulls preserve distinct versions and support paging");
+            await Reject(Task.Run(() => cache.NoteStorage(Params(new { scope, confirmed = true }))), "CONFLICT");
+            check(cache.NoteStorage(limits).Number("total") == 52, "Stale scope cannot clear history");
+            check(cache.NoteStorage(Params(new { scope = versionScope, confirmed = true })).Number("total") == 0 &&
+                cache.ReadNote(Params(new { scope = versionScope, id = "paged" })).Text("body") == "note52",
+                "Explicitly clear only versions without changing notes");
+            cache.ApplyNotes([NotesSync.Parse(Record("paged", "new", "next"))], "region", false, default);
+            var shared = Record("paged", "restricted", "private");
+            shared["share"] = new JsonObject();
+            cache.ApplyNotes([NotesSync.Parse(shared)], "region", false, default);
+            check(cache.NoteStorage(limits).Number("total") == 0, "Shared transition removes old private history");
             cache.ApplyNotes([NotesSync.Parse(rich)], "region", false, default);
             var oldScope = cache.NotesScope();
             cache.SaveAccount("other@example.invalid", ICloudRegion.MainlandChina, "error");

@@ -45,7 +45,8 @@ public sealed partial class MainWindow
         ReminderList.ItemTemplate = apple ? (DataTemplate)Root.Resources["AppleReminderTemplate"] : _windowsReminderTemplate;
         UpdateReminderRowStyle();
         ApplyCalendarStyle(apple);
-        ReminderList.Padding = apple ? new Thickness(18, 0, 22, 0) : new Thickness(8, 0, 8, 0);
+        _notesView?.ApplyAppearance(apple);
+        ReminderList.Padding = apple ? new Thickness(18, 0, 22, 0) : new Thickness(12, 0, 12, 0);
         if (apple)
         {
             CalendarTitle.FontSize = ViewTitle.FontSize = 32;
@@ -60,8 +61,8 @@ public sealed partial class MainWindow
                 title.ClearValue(TextBlock.ForegroundProperty);
             }
         }
-        ReminderHeader.Margin = apple ? new Thickness(24, 12, 24, 0) : new Thickness(24, 0, 24, 12);
-        ReminderHeader.MinHeight = apple ? 52 : 64;
+        ReminderHeader.Margin = apple ? new Thickness(24, 12, 24, 0) : new Thickness(24, 0, 24, 8);
+        ReminderHeader.MinHeight = apple ? 52 : 76;
         AppleSummary.Visibility = apple ? Visibility.Visible : Visibility.Collapsed;
         ReminderFooter.Visibility = apple ? Visibility.Collapsed : Visibility.Visible;
         foreach (var button in new[] { ApplePaneButton, CalendarSidebarToggle, AppleSearchButton, AppleSortButton })
@@ -84,8 +85,9 @@ public sealed partial class MainWindow
         }
         else
         {
-            foreach (var property in new[] { FrameworkElement.WidthProperty, Control.CornerRadiusProperty, Control.PaddingProperty })
+            foreach (var property in new[] { FrameworkElement.WidthProperty, Control.PaddingProperty })
                 AddButton.ClearValue(property);
+            AddButton.CornerRadius = new CornerRadius(8);
             DetailNotes.ClearValue(FrameworkElement.MinHeightProperty);
             SaveButton.ClearValue(Control.CornerRadiusProperty);
             DetailTitle.ClearValue(TextBox.HeaderProperty);
@@ -205,6 +207,7 @@ public sealed partial class MainWindow
 
     private void UpdateViewAccent()
     {
+        UpdateViewSubtitle();
         if (!IsAppleStyle) return;
         var accent = _view.Kind == NavKind.Smart ? _view.Key switch
         {
@@ -219,6 +222,14 @@ public sealed partial class MainWindow
             if (ColorBrush(color) is SolidColorBrush brush && ContrastRatio(brush.Color, ((SolidColorBrush)AppleBrush("AppleCanvasBrush")).Color) >= 3)
                 ViewTitle.Foreground = brush;
         }
+    }
+
+    private void UpdateViewSubtitle()
+    {
+        ViewSubtitle.Text = _view.Kind == NavKind.Tag ? L10n.Get("FilteredByTag")
+            : _view is { Kind: NavKind.Smart, Key: "today" } && !IsAppleStyle
+                ? L10n.FormatDueDate("DueDateAllDay", DateTime.Today) : "";
+        ViewSubtitle.Visibility = ViewSubtitle.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private static double ContrastRatio(global::Windows.UI.Color foreground, global::Windows.UI.Color background)
@@ -278,11 +289,12 @@ public sealed partial class MainWindow
             AppleTagsSection.Visibility = _tags.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             foreach (var (scope, color) in new[]
             {
-                ("today", ""), ("upcoming", ""), ("calendar", "#FF9500"), ("all", "#566579"),
+                ("today", ""), ("upcoming", ""), ("calendar", "#4275D1"), ("notes", "#F6BB39"), ("all", "#566579"),
                 ("completed", "#16854B"), ("deleted", "#74747D")
             })
             {
                 var item = Navigation.MenuItems.OfType<NavigationViewItem>().First(item => Equals(item.Tag, $"smart:{scope}"));
+                if (item.Visibility == Visibility.Collapsed) continue;
                 var glyph = ((FontIcon)item.Icon).Glyph;
                 var entry = new NavEntry(item.Content.ToString()!, glyph, NavKind.Smart, scope, _appleSmartCounts.GetValueOrDefault(scope), color);
                 if (scope is "today" or "upcoming")
@@ -320,7 +332,7 @@ public sealed partial class MainWindow
 
     private ListViewItem AppleNavigationRow(NavEntry entry)
     {
-        var hideCount = entry.Kind == NavKind.Smart && entry.Key is "completed" or "calendar";
+        var hideCount = entry.Kind == NavKind.Smart && entry.Key is "completed" or "calendar" or "notes";
         var grid = new Grid { MinHeight = 36, Padding = new Thickness(8, 0, 10, 0), ColumnSpacing = 9 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
         grid.ColumnDefinitions.Add(new ColumnDefinition());

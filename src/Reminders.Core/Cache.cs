@@ -129,7 +129,10 @@ internal sealed partial class Cache : IDisposable
         {
             var scope = p.Text("scope"); var args = new List<object?>();
             string Param(object? v) { args.Add(v); return "@p" + (args.Count - 1); }
-            var sql = "SELECT DISTINCT r.* FROM reminders r ";
+            var calendarMarks = scope == "calendar" && p.Flag("dates_only");
+            var sql = calendarMarks
+                ? "SELECT r.list_id,r.due_date,r.completed FROM reminders r "
+                : "SELECT DISTINCT r.* FROM reminders r ";
             if (p.Text("tag") is { } tag) sql += "JOIN tags t ON t.reminder_id=r.id AND t.name=" + Param(tag) + " ";
             sql += scope == "deleted" ? "WHERE r.deleted=1 " : "WHERE r.deleted=0 ";
             sql += scope switch
@@ -151,6 +154,7 @@ internal sealed partial class Cache : IDisposable
             // Keep open dates first and fill the remaining calendar capacity with the most recent history.
             if (scope == "calendar") order = "r.completed,CASE WHEN r.completed=1 THEN r.due_date END DESC,r.due_date,r.title COLLATE NOCASE";
             var rows = Query(sql + "ORDER BY " + order + " LIMIT " + Param(Math.Clamp(p.Number("limit", 1000), 1, scope == "completed" ? 50 : 10000)), args.ToArray());
+            if (calendarMarks) return rows;
             foreach (var row in rows.OfType<JsonObject>()) AttachTags(row);
             if (p.Flag("include_parents"))
             {
@@ -369,7 +373,7 @@ internal sealed partial class Cache : IDisposable
     }
     private void PurgeData()
     {
-        foreach (var table in new[] { "lists", "reminders", "tags", "outbox", "conflicts", "related_records", "apple_notes" }) Execute($"DELETE FROM {table}");
+        foreach (var table in new[] { "lists", "reminders", "tags", "outbox", "conflicts", "related_records", "apple_notes", "note_versions", "note_creates" }) Execute($"DELETE FROM {table}");
         foreach (var key in new[] { "sync_cursor", "last_sync", "last_full_sync", "cloudkit_read_protocol", "notes_cursor", "notes_scope" }) SetMeta(key, null);
         Execute("DELETE FROM meta WHERE key GLOB 'id_alias:*'");
         SetMeta("disabled_tag_writes", null);

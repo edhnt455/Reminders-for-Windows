@@ -23,14 +23,25 @@ internal static class PaneSizing
         return new(false, available - details, details);
     }
 
-    public static (double Month, double Agenda) CalendarHeights(PaneWidths panes, double height)
+    public static (double Month, double Agenda) CalendarHeights(PaneWidths panes, double height, bool showLegend = false)
     {
-        // Reserve the header, padding and six rows of native day cells. On a short
-        // window the month can scroll independently of the agenda below it.
-        const double header = 84, minimumMonth = 352;
-        var agenda = panes.Compact ? Math.Clamp(Math.Min(height - header - minimumMonth, height * .38), 144, 340) : 0;
-        var month = Math.Clamp(Math.Min(panes.List * .9 + 60, height - header - agenda), minimumMonth, 660);
+        // Allow six 34-DIP day rows plus native month controls. Below this
+        // height only the month scrolls, leaving a usable agenda in view.
+        var header = panes.Compact ? 48 : 64;
+        var chrome = header + 28 + (showLegend ? 36 : 0);
+        var minimumMonth = panes.Compact ? 308 : 352;
+        var agenda = panes.Compact ? Math.Clamp(Math.Min(height - chrome - minimumMonth, height * .38), 156, 340) : 0;
+        var month = Math.Clamp(Math.Min(panes.List * .9 + 52, height - chrome - agenda), minimumMonth, 652);
         return (month, agenda);
+    }
+
+    public static PaneWidths Notes(double width)
+    {
+        if (!double.IsFinite(width)) width = 0;
+        width = Math.Max(0, width);
+        if (width < 648) return new(true, width, width);
+        var list = Math.Clamp(width * .36, 288, 380);
+        return new(false, list, width - list);
     }
 
     public static double? Resize(double width, double? detailFraction, double delta)

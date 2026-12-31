@@ -1049,9 +1049,6 @@
   <data name="InterfaceStyle" xml:space="preserve">
     <value>Στυλ διεπαφής</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>Οι λεπτομέρειες του θα εμφανιστούν εδώ.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>Διατήρηση iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Επιλέξτε όλα</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>Επιλέξτε μια υπενθύμιση</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>Οι επιλεγμένες αλλαγές απορρίφθηκαν</value>
@@ -2221,4 +2215,39 @@
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Επιλέξτε ημέρα στο ημερολόγιο της πλαϊνής γραμμής για προβολή ή προσθήκη υπομνήσεων. Οι κουκκίδες έχουν τα χρώματα των λιστών. Το γκρι δηλώνει ολοκλήρωση.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Ανοίξτε το μενού …, επιλέξτε υπομνήσεις στη λίστα και ελέγξτε την επιλογή σας πριν από την αποθήκευση.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Η εφαρμογή ελέγχει πλέον για νέες εκδόσεις στο αποθετήριο GitHub του έργου.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>Τοπικό ιστορικό σημειώσεων</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>Ιστορικό εκδόσεων</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>Διατηρούνται μόνο οι επεξεργάσιμες ιδιωτικές εκδόσεις που είδε αυτός ο υπολογιστής, χωρίς συνημμένα. Η εκκαθάριση της κρυφής μνήμης διαγράφει και το ιστορικό.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>Συγχρονισμός</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>Τρέχουσα έκδοση</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>Τοπικό πρόχειρο</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>Αντικατάσταση περιεχομένου κατά την αποθήκευση</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>Διαγραφή όλου του τοπικού ιστορικού σημειώσεων</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>Δείτε και επαναφέρετε τοπικές εκδόσεις σημειώσεων. Αλλαγές σε διαφορετικές παραγράφους μπορούν να συγχωνευτούν αυτόματα.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>Πρόσφατες σημειώσεις</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>Σημειώσεις που άλλαξαν εκείνη την ημέρα</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>Ανοίξτε τις Σημειώσεις iCloud για συγχρονισμό.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>Δεν υπάρχουν τοπικά αποθηκευμένες σημειώσεις που άλλαξαν εκείνη την ημέρα.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>Τροποποίηση στις {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>Σημείωση χωρίς τίτλο</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>Δημιουργία υπενθύμισης από τον τίτλο της σημείωσης</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>Να αποθηκευτούν οι αλλαγές στη σημείωση;</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>Να διαγραφεί αυτή η ενδεικτική σημείωση;</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>Επισκόπηση έργου
+
+Την Παρασκευή θα δούμε μαζί τις νέες διατάξεις.
+Να φέρω το ενημερωμένο χρονοδιάγραμμα και να καταγράψω τις εκκρεμότητες.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>Ποδηλασία το Σαββατοκύριακο
+Κατά μήκος του ποταμού ως την παλιά γέφυρα. Συνάντηση στο καφέ στις εννέα.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>Λίστα ανάγνωσης
+Να παραλάβω το βιβλίο που έχω κρατήσει στη βιβλιοθήκη επιστρέφοντας στο σπίτι.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>Επιλέξτε μια ημέρα για να δείτε τις υπενθυμίσεις και τις σημειώσεις που τροποποιήθηκαν τότε. Δημιουργήστε υπενθύμιση από τον τίτλο μιας σημείωσης.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>Έλεγχος του σχεδίου έργου</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>Προετοιμασία σημειώσεων για την αυριανή συνάντηση</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>Έλεγχος της λίστας εργασιών</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>Βεβαιώσου ότι κάθε εργασία έχει ανατεθεί σε κάποιον.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>Ενημέρωση των εκτιμήσεων</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>Ψώνια στο σούπερ μάρκετ</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>Επιστροφή βιβλίου στη βιβλιοθήκη</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>Αποστολή των νέων σχεδίων</value></data>
 </root>

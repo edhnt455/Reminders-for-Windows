@@ -1049,9 +1049,6 @@ Any subtasks will also be deleted.</value>
   <data name="InterfaceStyle" xml:space="preserve">
     <value>Interface style</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>Its details will appear here.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>Keep iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@ Any subtasks will also be deleted.</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Select all</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>Select a reminder</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>Selected changes discarded</value>
@@ -2221,4 +2215,39 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Pick a day in the sidebar calendar to see or add reminders. Dots match list colors. Gray means completed.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu, select reminders in the list and review your selection before saving.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Reminders now checks this project's GitHub repository for new versions.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>Local Notes history</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>Version history</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>Only editable private versions seen on this PC are kept. Attachments are excluded. Clearing the app cache also deletes this history.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>Sync</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>Current version</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>Local draft</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>Replace current content on save</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>Delete all local Notes history</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>Preview and restore local Notes history. Edits to separate paragraphs can merge automatically.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>Recent notes</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>Notes edited on this day</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>Open iCloud Notes to sync your notes.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>No cached notes were edited on this day.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>Edited {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>Untitled note</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>Create a reminder from the note title</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>Save changes to this note?</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>Delete this sample note?</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>Project review
+
+Check the new layouts together on Friday.
+Bring the revised timeline and list the open questions.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>Weekend ride
+Follow the river to the old bridge. Meet at the café at nine.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>Reading list
+Pick up the reserved book from the library on the way home.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>Open a date to see reminders and notes edited that day. Turn a note title into a reminder.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>Review the project plan</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>Add notes before tomorrow’s check-in</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>Review the checklist</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>Check that each task has an owner.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>Update the estimates</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>Pick up groceries</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>Return the library book</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>Send the updated mockups</value></data>
 </root>

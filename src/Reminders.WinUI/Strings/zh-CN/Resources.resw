@@ -1049,9 +1049,6 @@
   <data name="InterfaceStyle" xml:space="preserve">
     <value>界面风格</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>其详细信息将出现在这里。</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>保留 iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>全选</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>选择提醒事项</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>放弃选定的更改</value>
@@ -2221,4 +2215,39 @@
   <data name="WhatsNewCalendar" xml:space="preserve"><value>在侧边栏的日历中选择日期，即可查看或添加提醒事项。圆点颜色与列表一致，灰色表示已完成。</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>打开“…”菜单，在列表中选择提醒事项，保存前可核对所选内容。</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>应用现在会从本项目的 GitHub 仓库检查新版本。</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>本机备忘录历史</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>历史版本</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>仅保留本机见过的可编辑私人版本，不含附件。清除应用缓存也会删除这些历史。</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>同步</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>当前版本</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>本地草稿</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>替换当前内容，保存后生效</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>删除全部本机备忘录历史</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>备忘录支持预览和恢复本机历史。不同段落的修改可自动合并。</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>最近的备忘录</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>当天修改的备忘录</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>打开 iCloud 备忘录即可同步。</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>本机没有在当天修改过的备忘录。</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>修改于 {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>无标题备忘录</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>用备忘录标题创建提醒事项</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>要保存对这条备忘录的修改吗？</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>删除这条示例备忘录？</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>项目评审
+
+周五一起过一遍新布局。
+带上最新的时间表，列出还没定下来的问题。</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>周末骑行
+沿河骑到老桥，早上九点在咖啡馆集合。</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>待读书单
+回家路上去图书馆取预订的书。</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>在日历中查看当天的提醒和当天修改的备忘录。也可以用备忘录标题新建提醒。</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>核对项目计划</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>明天开会前，整理好评审意见。</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>检查任务清单</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>确认每项任务都有负责人。</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>更新工时预估</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>去超市采购</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>去图书馆还书</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>发送新版设计稿</value></data>
 </root>

@@ -6,7 +6,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int WhatsNewRevision = 19;
+    private const int WhatsNewRevision = 21;
     private bool _whatsNewPending;
 
     private void PrepareWhatsNew()
@@ -34,7 +34,8 @@ public sealed partial class MainWindow
         try
         {
             var content = new StackPanel { Spacing = 12 };
-            content.Children.Add(SettingsCard(L10n.Get("CheckForUpdates"), SettingsDescription(L10n.Get("WhatsNewUpdateSource"))));
+            content.Children.Add(SettingsCard(L10n.Get("CalendarView"), SettingsDescription(L10n.Get("WhatsNewPlanner"))));
+            content.Children.Add(SettingsCard(L10n.Get("NotesTitle"), SettingsDescription(L10n.Get("WhatsNewVersions"))));
             var dialog = new ContentDialog
             {
                 XamlRoot = Root.XamlRoot,

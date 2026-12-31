@@ -173,11 +173,11 @@ public sealed partial class MainWindow
         if (_allowWindowClose || _syncDisposedForUpdate) return;
         var hideToTray = _uiPreferences.CloseToTray && _tray?.EnsureVisible() == true;
         if (!hideToTray && _quickWindow is not null) { args.Cancel = true; _quickWindow.ShowAndFocus(); return; }
-        if (!hideToTray && !_detailDirty && !_savingDetail && !_dialogOpen && !_widgetWritePending) return;
+        if (!hideToTray && !_detailDirty && !_savingDetail && !_dialogOpen && !_widgetWritePending && _notesView?.HasPendingChanges != true) return;
 
         args.Cancel = true;
         var hadDraft = _detailDirty;
-        if (_savingDetail || _dialogOpen || !await ConfirmLeaveDetailAsync()) return;
+        if (_savingDetail || _dialogOpen || !await ConfirmLeaveDetailAsync() || !await ConfirmLeaveNotesAsync()) return;
         if (hadDraft) ShowDetail(_selected);
         if (hideToTray && _tray?.EnsureVisible() == true)
         {

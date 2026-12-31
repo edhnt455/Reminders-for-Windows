@@ -1049,9 +1049,6 @@ Subtugas apa pun juga akan dihapus.</value>
   <data name="InterfaceStyle" xml:space="preserve">
     <value>Gaya antarmuka</value>
   </data>
-  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
-    <value>Detailnya akan muncul di sini.</value>
-  </data>
   <data name="KeepICloud" xml:space="preserve">
     <value>Simpan iCloud</value>
   </data>
@@ -1493,9 +1490,6 @@ Subtugas apa pun juga akan dihapus.</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Pilih semua</value>
-  </data>
-  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
-    <value>Pilih pengingat</value>
   </data>
   <data name="SelectedChangesDiscarded" xml:space="preserve">
     <value>Perubahan yang dipilih dibuang</value>
@@ -2221,4 +2215,39 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewCalendar" xml:space="preserve"><value>Pilih hari di kalender pada bilah sisi untuk melihat atau menambah pengingat. Warna titik mengikuti warna daftar. Abu-abu berarti selesai.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Buka menu …, pilih pengingat dalam daftar, lalu tinjau pilihan Anda sebelum menyimpan.</value></data>
   <data name="WhatsNewUpdateSource" xml:space="preserve"><value>Aplikasi kini memeriksa versi baru di repositori GitHub proyek ini.</value></data>
+  <data name="NotesLibrary" xml:space="preserve"><value>Riwayat Catatan lokal</value></data>
+  <data name="NotesVersions" xml:space="preserve"><value>Riwayat versi</value></data>
+  <data name="NotesHistoryInfo" xml:space="preserve"><value>Hanya versi pribadi yang dapat diedit dan pernah dilihat di PC ini yang disimpan, tanpa lampiran. Menghapus cache juga menghapus riwayat ini.</value></data>
+  <data name="NotesSyncSource" xml:space="preserve"><value>Sinkronisasi</value></data>
+  <data name="NotesCurrent" xml:space="preserve"><value>Versi saat ini</value></data>
+  <data name="NotesDraft" xml:space="preserve"><value>Draf lokal</value></data>
+  <data name="NotesReplace" xml:space="preserve"><value>Ganti isi saat menyimpan</value></data>
+  <data name="NotesClearVersions" xml:space="preserve"><value>Hapus semua riwayat Catatan lokal</value></data>
+  <data name="WhatsNewVersions" xml:space="preserve"><value>Lihat dan pulihkan riwayat Catatan lokal. Perubahan pada paragraf berbeda dapat digabung otomatis.</value></data>
+  <data name="RecentNotes" xml:space="preserve"><value>Catatan terbaru</value></data>
+  <data name="NotesChangedToday" xml:space="preserve"><value>Catatan yang diedit hari itu</value></data>
+  <data name="NotesOpenToSync" xml:space="preserve"><value>Buka Catatan iCloud untuk menyinkronkan catatan.</value></data>
+  <data name="NotesNoneOnDay" xml:space="preserve"><value>Tidak ada catatan dalam cache yang diedit hari itu.</value></data>
+  <data name="NotesModifiedOn" xml:space="preserve"><value>Diedit {0:d}</value></data>
+  <data name="NotesUntitled" xml:space="preserve"><value>Catatan tanpa judul</value></data>
+  <data name="NotesToReminder" xml:space="preserve"><value>Buat pengingat dari judul catatan</value></data>
+  <data name="NotesSavePrompt" xml:space="preserve"><value>Simpan perubahan pada catatan ini?</value></data>
+  <data name="DeleteSampleNote" xml:space="preserve"><value>Hapus catatan contoh ini?</value></data>
+  <data name="SampleNotePlan" xml:space="preserve"><value>Tinjauan proyek
+
+Tinjau tata letak baru bersama pada hari Jumat.
+Bawa jadwal terbaru dan buat daftar pertanyaan yang belum terjawab.</value></data>
+  <data name="SampleNoteWeekend" xml:space="preserve"><value>Bersepeda di akhir pekan
+Susuri sungai sampai jembatan lama. Bertemu di kafe pukul sembilan.</value></data>
+  <data name="SampleNoteBook" xml:space="preserve"><value>Daftar bacaan
+Ambil buku pesanan di perpustakaan dalam perjalanan pulang.</value></data>
+  <data name="WhatsNewPlanner" xml:space="preserve"><value>Pilih tanggal untuk melihat pengingat dan catatan yang diedit hari itu. Buat pengingat dari judul catatan.</value></data>
+  <data name="SampleReview" xml:space="preserve"><value>Tinjau rencana proyek</value></data>
+  <data name="SampleReviewNotes" xml:space="preserve"><value>Siapkan catatan untuk rapat besok</value></data>
+  <data name="SampleChecklist" xml:space="preserve"><value>Periksa daftar tugas</value></data>
+  <data name="SampleChecklistNotes" xml:space="preserve"><value>Pastikan setiap tugas memiliki penanggung jawab.</value></data>
+  <data name="SampleEstimates" xml:space="preserve"><value>Perbarui perkiraan waktu</value></data>
+  <data name="SampleGroceries" xml:space="preserve"><value>Belanja bahan makanan</value></data>
+  <data name="SampleLibrary" xml:space="preserve"><value>Kembalikan buku ke perpustakaan</value></data>
+  <data name="SampleMockups" xml:space="preserve"><value>Kirim rancangan terbaru</value></data>
 </root>

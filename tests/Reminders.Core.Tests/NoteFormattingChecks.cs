@@ -32,6 +32,25 @@ internal static class NoteFormattingChecks
         check(changed.Text == ListText && changed.CanCheck && changed.Spans.SequenceEqual(list.Spans.Select(s =>
             s.List?.Id == Second ? s with { List = s.List with { Done = true } } : s)),
             "Only the second item changes across all its spans. IDs, order, styles and levels survive");
+        var phoneText = ListText.Replace("后记", "手机");
+        var phone = AppleDocument.EditNote(ListSample, NoteChanges.Between(ListText, list.Spans, phoneText, list.Spans));
+        var merged = AppleDocument.ParseNote(AppleDocument.EditNote(phone,
+            NoteMerge.Merge(list, changed, AppleDocument.ParseNote(phone))));
+        // The rewritten phone text can be a separate run from its original newline.
+        check(merged.Text == phoneText && NoteChanges.Expand(phoneText, merged.Spans)
+                .SequenceEqual(NoteChanges.Expand(phoneText, toggled)) &&
+            merged.Spans.Where(s => s.List?.Id == Second).SequenceEqual(toggled.Where(s => s.List?.Id == Second)),
+            "Merge a check with a remote edit to another paragraph");
+        foreach (var other in new[] {
+            list with { Text = ListText.Replace("乙", "另") },
+            list with { Spans = list.Spans.Select(s => s.List?.Id == Second ? s with { List = null } : s).ToArray() },
+            AppleDocument.ParseNote(AppleDocument.Encode("one line")),
+            list with { Valid = false }
+        })
+        {
+            try { NoteMerge.Merge(list, changed, other); check(false, "Unsafe automatic merge"); }
+            catch (CoreException ex) { check(ex.Code == "CONFLICT", "Reject overlapping, removed, restructured or unsupported items"); }
+        }
         var before = LiveCharacters(ListSample);
         var after = LiveCharacters(updated);
         check(after.Select(x => x.Id).SequenceEqual(before.Select(x => x.Id)) &&

@@ -293,6 +293,32 @@ public sealed partial class MainWindow
                 : L10n.Get("ClearCacheSettingsDescription")),
                 cacheWarning, clearCache));
 
+            if (!local && !auth.Flag("signed_out") && !string.IsNullOrEmpty(auth.Text("apple_id")))
+            {
+                try
+                {
+                    var storage = await _sync.CallAsync("note_storage", new { });
+                    var usage = SettingsDescription("");
+                    var clear = SettingsAction(L10n.Get("NotesClearVersions"));
+                    void RefreshUsage(JsonElement data)
+                    {
+                        usage.Text = $"{data.Number("total"):N0} · {data.Number("bytes") / 1024d:N1} KiB";
+                        clear.IsEnabled = data.Number("total") > 0;
+                    }
+                    RefreshUsage(storage);
+                    clear.Click += (_, _) => NotesView.ConfirmAction(clear, "NotesClearVersions", async () =>
+                    {
+                        try
+                        {
+                            RefreshUsage(await _sync.CallAsync("note_storage", new { scope = storage.Text("scope"), confirmed = true }));
+                        }
+                        catch (Exception ex) { usage.Text = L10n.Error(ex); }
+                    });
+                    syncPage.Children.Add(SettingsCard(L10n.Get("NotesLibrary"), SettingsDescription(L10n.Get("NotesHistoryInfo")), usage, clear));
+                }
+                catch (SyncException) { /* Settings remain available during an account transition. */ }
+            }
+
             var account = new StackPanel { Spacing = 12 };
             var accountName = local ? (_demo ? L10n.Get("SampleData") : L10n.Get("LocalAccount")) : auth.Text("apple_id", L10n.Get("ICloudAccount"));
             if (string.IsNullOrWhiteSpace(accountName)) accountName = L10n.Get("ICloudAccount");
@@ -579,7 +605,12 @@ public sealed partial class MainWindow
             if (action == "sign_out") { await SignOutAsync(); return; }
             if (action == "clear_cache") { await ClearCacheAsync(); return; }
             if (action == "setup") { ShowSetupGuide(); return; }
-            if (action == "tour") { ShowAppTour(); return; }
+            if (action == "tour")
+            {
+                if (IsNotes || IsCalendar) await SelectViewAsync(new(L10n.Get("Today"), "", NavKind.Smart, "today"));
+                if (!IsNotes && !IsCalendar) ShowAppTour();
+                return;
+            }
             if (action == "install_update") { await InstallUpdateAsync(); return; }
             if (result != ContentDialogResult.Primary || !double.IsFinite(sync.Value)) return;
             var themeValue = theme.SelectedIndex switch { 1 => "light", 2 => "dark", _ => "system" };
@@ -600,6 +631,7 @@ public sealed partial class MainWindow
                 AppLog.Error("Could not change the Windows startup setting", error);
             }
             SaveUiPreferences(); ApplyTheme(themeValue); ApplyInterfaceStyle();
+            _notesView?.SetSyncInterval(_settings.Number("sync_minutes"));
             UpdateDesktopWidget();
             if (WidgetSettings.Visible && CanShowWidget && !_widgetAttached)
                 ShowInfo(L10n.Get("DesktopWidget"), L10n.Get("DesktopAttachFailed"), InfoBarSeverity.Warning);

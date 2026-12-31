@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 namespace Reminders.Core;
 
 internal sealed record NoteRow(string Id, string Kind, string? Folder, string Title, string Body, string Snippet,
-    long Modified, string? Tag, bool Editable, bool Removed, string Document = "");
+    long Modified, string? Tag, bool Editable, bool Removed, string Document = "", bool Restricted = false);
 
 internal sealed class NotesSync(CloudKit cloud, Cache cache)
 {
@@ -28,6 +28,13 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
         var scope = cache.NotesScope(p.Required("scope"));
         try
         {
+            if (method == "latest_note")
+            {
+                var row = Parse(await Lookup(p.Required("id"), token));
+                cache.NotesScope(scope);
+                if (row.Removed || !row.Editable) throw Conflict();
+                return J.Node(new { body = row.Body, spans = AppleDocument.ParseNote(row.Document).Spans });
+            }
             if (method == "fetch_note")
             {
                 var cached = cache.ReadNote(p);
@@ -139,13 +146,19 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
         return new(id, kind, folder, title, locked ? "" : text ?? snippet, locked ? "" : snippet,
             CloudKit.Int(record, "ModificationDate"), tag, writable,
             folder == Trash || folders?.Any(f => f.Text("recordName") == Trash) == true,
-            locked || kind != "Note" || text == null ? "" : blob!);
+            locked || kind != "Note" || text == null ? "" : blob!, locked || record["share"] != null);
     }
 
-    private async Task<JsonNode> Lookup(string id, CancellationToken token)
+    private async Task<JsonNode> Lookup(string id, CancellationToken token) =>
+        await FindNote(id, token) ?? throw Conflict();
+
+    private async Task<JsonNode?> FindNote(string id, CancellationToken token)
     {
         var response = Check(await cloud.Post("records/lookup", J.Node(new { zoneID = Zone, records = new[] { new { recordName = id } } }), token, notes: true));
-        var record = Check(response.Array("records").FirstOrDefault());
+        if (response.Array("records") is not [{ } result]) throw Invalid();
+        if (result.Text("recordName") == id && result.Text("serverErrorCode") is "NOT_FOUND" or "UNKNOWN_ITEM")
+            return null;
+        var record = Check(result);
         if (record.Text("recordName") != id) throw Invalid();
         return record;
     }
@@ -161,6 +174,8 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
         var folder = create ? p.Required("folder") : Trash;
         JsonNode? current = null;
         NoteRow? remote = null;
+        string? basis = null;
+        var scope = p.Required("scope");
         if (create)
         {
             var target = cache.Query("SELECT editable FROM apple_notes WHERE kind='Folder' AND id=@p0", folder).FirstOrDefault();
@@ -174,10 +189,17 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
             if (!cached.Flag(delete ? "can_trash" : checks != null ? "can_check" : "editable")) throw ReadOnlyNote();
             current = await Lookup(id, token);
             remote = Parse(current);
-            if (remote.Kind != "Note" || remote.Removed || remote.Tag != tag || remote.Body != cached.Text("body")) throw Conflict();
+            if (remote.Kind != "Note" || remote.Removed) throw Conflict();
             if (!remote.Editable) throw ReadOnlyNote();
-            if (remote.Document != cache.Query("SELECT document FROM apple_notes WHERE id=@p0 AND tag=@p1", id, tag)
-                .FirstOrDefault().Text("document")) throw Conflict();
+            var cachedBlob = cache.Query("SELECT document FROM apple_notes WHERE id=@p0 AND tag=@p1", id, tag)
+                .FirstOrDefault().Text("document") ?? throw Conflict();
+            if (remote.Tag != tag)
+            {
+                if (delete || p["changes"] == null || !p.Flag("merge") || remote.Folder != cached.Text("folder")) throw Conflict();
+                basis = cachedBlob;
+                tag = remote.Tag;
+            }
+            else if (remote.Document != cachedBlob || remote.Body != cached.Text("body")) throw Conflict();
         }
 
         string? submittedText = null;
@@ -204,6 +226,11 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
                 else if (p["changes"] is { } changes)
                 {
                     var patch = changes.Deserialize<NoteChanges>(ChangeJson) ?? throw new InvalidDataException();
+                    if (basis != null)
+                    {
+                        var local = AppleDocument.ParseNote(AppleDocument.EditNote(basis, patch));
+                        patch = NoteMerge.Merge(AppleDocument.ParseNote(basis), local, AppleDocument.ParseNote(original));
+                    }
                     document = AppleDocument.EditNote(original, patch);
                 }
                 else
@@ -214,12 +241,27 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
             }
             catch (Exception ex) when (ex is InvalidDataException or JsonException or OverflowException or EncoderFallbackException)
             { throw ReadOnlyNote(); }
-            if (original == document) return J.Node(new { id });
+            if (original == document)
+            {
+                if (basis != null) cache.ApplyNotes([remote!], null, false, token, scope);
+                return J.Node(new { id });
+            }
             var savedDoc = AppleDocument.ParseNote(document);
             var text = savedDoc.Text;
             if (!(checks != null ? savedDoc.CanCheck : savedDoc.Editable) || string.IsNullOrWhiteSpace(text) ||
                 Encoding.UTF8.GetByteCount(text) > MaxTextBytes)
                 throw ReadOnlyNote();
+            if (create && cache.PendingCreate(scope, id))
+            {
+                if (await FindNote(id, token) is { } found)
+                {
+                    var existing = Parse(found);
+                    if (existing.Removed || !existing.Editable || existing.Folder != folder ||
+                        !NoteMerge.Equivalent(savedDoc, AppleDocument.ParseNote(existing.Document))) throw Conflict();
+                    cache.ApplyNotes([existing], null, false, token, scope);
+                    return J.Node(new { id });
+                }
+            }
             submittedText = text;
             var title = Limit(text.Split('\n', 2)[0], 76);
             var snippet = Limit(text[title.Length..].TrimStart().Split('\n', 2)[0], 500);
@@ -229,8 +271,8 @@ internal sealed class NotesSync(CloudKit cloud, Cache cache)
                 fields["SnippetEncrypted"] = Value(Convert.ToBase64String(Encoding.UTF8.GetBytes(snippet)));
             fields["TextDataEncrypted"] = Value(document);
         }
-        cache.NotesScope(p.Required("scope"));
         token.ThrowIfCancellationRequested();
+        cache.BeforeNoteWrite(scope, id, remote, delete);
         var operation = CloudKit.Operation(create ? "create" : "update", id, tag, fields, "Note", current?["parent"].Text("recordName"));
         var response = Check(await cloud.Post("records/modify", J.Node(new { zoneID = Zone, atomic = true, operations = new[] { operation } }), token, notes: true));
         var ack = Check(response.Array("records").FirstOrDefault());

@@ -45,3 +45,10 @@ CREATE TABLE IF NOT EXISTS apple_notes (
   tag TEXT, editable INTEGER NOT NULL, document TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_apple_notes_folder ON apple_notes(kind, folder, modified DESC);
+
+CREATE TABLE IF NOT EXISTS note_versions (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL, tag TEXT NOT NULL,
+  title TEXT NOT NULL, document TEXT NOT NULL, captured INTEGER NOT NULL,
+  source TEXT NOT NULL, UNIQUE(id,tag)
+);
+CREATE TABLE IF NOT EXISTS note_creates (id TEXT PRIMARY KEY);
